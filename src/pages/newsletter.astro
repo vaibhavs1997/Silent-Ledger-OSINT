@@ -1,0 +1,16 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import NewsletterIntroduction from '../components/NewsletterIntroduction.astro';
+---
+
+<ContentPage
+  title="Newsletter"
+  description="Newsletter status and information about future research digests from Silent Ledger."
+  eyebrow="Audience updates"
+  breadcrumbs={[{ label: 'Newsletter' }]}
+>
+  <NewsletterIntroduction />
+  <h2>Current status</h2>
+  <p>Newsletter collection is intentionally deferred. This page has no signup form, does not collect email addresses, and does not subscribe visitors to a mailing list.</p>
+  <p>Any future subscription workflow will require a disclosed provider, clear consent, and a way to withdraw consent before collection begins.</p>
+</ContentPage>

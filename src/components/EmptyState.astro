@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  message: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const { title, message, href, linkLabel } = Astro.props;
+---
+
+<div class="border border-dashed border-border bg-surface px-5 py-8" role="status">
+  <h3 class="font-serif text-xl text-ink">{title}</h3>
+  <p class="mt-2 max-w-2xl font-serif leading-7 text-muted">{message}</p>
+  {href && linkLabel && <a class="mt-4 inline-block font-mono text-xs text-amber hover:text-ink" href={href}>{linkLabel}</a>}
+</div>

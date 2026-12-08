@@ -1,0 +1,15 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import EmptyState from '../components/EmptyState.astro';
+---
+
+<ContentPage
+  title="Research Dossiers"
+  description="In-depth research will be listed here after evidence review and editorial completion."
+  eyebrow="Research"
+  breadcrumbs={[{ label: 'Research dossiers' }]}
+>
+  <EmptyState title="No dossiers published" message="No completed research dossiers are available. Paid reports and membership access are not offered." />
+  <h2>Publication standard</h2>
+  <p>Any future dossier will identify its scope, evidence base, limitations, and publication date. No paid research product is currently available.</p>
+</ContentPage>

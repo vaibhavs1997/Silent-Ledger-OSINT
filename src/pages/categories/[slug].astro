@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import IntelligenceCard from '../../components/IntelligenceCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { categories } from '../../lib/categories';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { slug: category.slug }, props: { category } }));
+}
+
+const { category } = Astro.props;
+const posts = (await getCollection('posts'))
+  .filter(({ data }) => data.status === 'published' && data.category === category.name)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout
+  title={`${category.name} · Silent Ledger OSINT`}
+  description={category.description}
+  breadcrumbs={[{ label: 'Categories', href: '/categories' }, { label: category.name }]}
+>
+  <section class="mb-10">
+    <p class="font-mono text-xs uppercase tracking-[0.3em] text-amber">Intelligence category</p>
+    <h1 class="mt-5 font-serif text-5xl text-ink">{category.name}</h1>
+    <p class="mt-4 max-w-2xl font-serif text-lg leading-8 text-muted">{category.description}</p>
+  </section>
+  <section aria-labelledby="published-briefs">
+    <SectionHeading title="Published briefs" />
+    {posts.length > 0
+      ? <div class="space-y-4">{posts.map((post) => <IntelligenceCard title={post.data.title} summary={post.data.executiveSummary} category={post.data.category} date={post.data.date} href={`/intelligence/${post.id.replace(/\.md$/, '')}`} />)}</div>
+      : <EmptyState title="No briefs in this category" message="There is no source-reviewed research published in this category yet." href="/intelligence" linkLabel="View all intelligence" />}
+  </section>
+</BaseLayout>

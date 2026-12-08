@@ -1,0 +1,16 @@
+---
+interface Props {
+  label: string;
+  value: string | number;
+  unit?: string;
+  source: string;
+}
+
+const { label, value, unit, source } = Astro.props;
+---
+
+<article class="border border-border bg-surface p-5">
+  <p class="font-mono text-xs uppercase tracking-wider text-muted">{label}</p>
+  <p class="mt-4 font-mono text-2xl font-bold text-amber">{value}{unit && <span class="ml-1 text-sm">{unit}</span>}</p>
+  <p class="mt-3 font-mono text-[10px] text-muted">SAMPLE VALUE · {source}</p>
+</article>

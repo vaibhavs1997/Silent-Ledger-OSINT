@@ -1,48 +1,42 @@
 # Test Strategy
 
-## Current validation baseline
+## Phase 3 validation coverage
 
-- Dependency install: executed successfully with `npm install`.
-- Dependency inventory: `npm ls --depth=0` completed successfully.
-- Production build: `npm run build` passed and generated four static pages.
-- Local startup: Astro dev server started successfully on an available local port.
-- Route smoke test: `/`, the sample article, `/vault`, `/about`, and `/data/metrics.json` all returned HTTP 200.
-- Type checking: no dedicated `astro check` or type-check script is configured; not reported as passed.
-- Linting: no lint script is configured; not reported as passed.
-- Automated tests: no test runner or test files are configured; not reported as passed.
+Run the repository checks:
 
-## Required future checks
+```text
+npm ls --depth=0
+npx astro sync
+npm run typecheck
+npm run astro:check
+npm run lint
+npm run format:check
+npm test
+npm run test:e2e
+npm run build
+```
 
-### Content and build
+The current Playwright suite verifies:
 
-- Schema validation for every brief.
-- Draft exclusion from public pages and feeds.
-- Broken-link and canonical URL checks.
-- Build reproducibility on CI.
+- All Phase 3 routes render with unique titles, descriptions, canonical URLs, Open Graph titles, and breadcrumb structured data.
+- Existing public URLs remain available and the withdrawn sample is a noindex notice.
+- Review-only legal/editorial pages are labelled draft and have `noindex`.
+- Rendered same-origin links resolve successfully.
+- Desktop/mobile navigation visibility and horizontal overflow at 375px, 768px, 1024px, and 1440px.
+- Keyboard tab order reaches the skip link and header, and the mobile menu can be opened and traversed without a pointer.
+- Unknown routes return the custom 404.
 
-### Accessibility
+The generated sitemap is parsed as XML and checked for exclusion of the withdrawn article and unapproved policy pages. Production metadata and routes must be reviewed again after setting the production `PUBLIC_SITE_URL`.
 
-- Keyboard navigation and visible focus.
-- Landmark, heading, link, table, contrast, and form checks.
-- Mobile and reduced-motion checks.
+## Current environment limitations
 
-### Performance
+- `npm run astro:check` currently fails before diagnostics because the local Astro language-server transformer reports `convertToTsx is not a function`. TypeScript strict check and production build pass.
+- The repository's Prettier script covers JS, MJS, CJS, JSON, TS, CSS, and YAML, but not `.astro` templates or Markdown.
+- Remote CI has not been rerun after adding `npx astro sync` ahead of typecheck; the fix must be pushed and observed in GitHub Actions before reporting a fresh remote result.
 
-- Core Web Vitals on representative mobile and desktop pages.
-- Font loading and image budget checks.
-- Static asset cache and compression checks.
+## Additional release checks
 
-### Data
-
-- Source, freshness, unit, range, duplicate, and license validation.
-- Failed-ingestion quarantine and last-known-good behavior.
-
-### Security
-
-- Dependency audit and update review.
-- Secret scanning.
-- Security headers and content policy review when deployment is selected.
-
-### Commercial
-
-- Entitlement, purchase, refund, and access-expiration tests before paid launch.
+- Validate source licences, freshness, and provenance before publishing data.
+- Complete keyboard, landmark, heading, contrast, and mobile review before launch.
+- Confirm production canonical host, robots and sitemap URLs, hosting logs, and privacy text after hosting selection.
+- Do not add auth, payments, subscriptions, analytics, live ingestion, or a full publishing workflow without approval for their designated phases.

@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { categories } from '../lib/categories';
+import type { Breadcrumb } from '../lib/navigation';
 import { siteUrl } from '../lib/env';
 
 interface Props {
@@ -7,15 +10,44 @@ interface Props {
   description?: string;
   canonicalURL?: string;
   image?: string;
+  breadcrumbs?: Breadcrumb[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
 }
 
 const {
   title = 'Silent Ledger OSINT',
-  description = 'An editorial intelligence dossier.',
+  description = 'Independent, evidence-led analysis of geopolitical and economic systems.',
   canonicalURL = new URL(Astro.url.pathname, siteUrl).href,
   image = new URL('/og-default.svg', siteUrl).href,
+  breadcrumbs = [],
+  noindex = false,
+  ogType = 'website',
 } = Astro.props;
 const pathname = Astro.url.pathname;
+const primaryLinks = [
+  { label: 'BRIEFING', href: '/', active: pathname === '/' },
+  { label: 'INTELLIGENCE', href: '/intelligence', active: pathname.startsWith('/intelligence') || pathname.startsWith('/archive') },
+  { label: 'CATEGORIES', href: '/categories', active: pathname.startsWith('/categories') },
+  { label: 'VAULT', href: '/vault', active: pathname.startsWith('/vault') },
+  { label: 'RESEARCH', href: '/research', active: pathname.startsWith('/research') },
+  { label: 'ABOUT', href: '/about', active: ['/about', '/methodology', '/editorial-policy', '/corrections'].includes(pathname) },
+];
+const breadcrumbData = breadcrumbs.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', siteUrl).href },
+        ...breadcrumbs.map((item, index) => ({
+          '@type': 'ListItem',
+          position: index + 2,
+          name: item.label,
+          ...(item.href ? { item: new URL(item.href, siteUrl).href } : {}),
+        })),
+      ],
+    }
+  : undefined;
 ---
 
 <!doctype html>
@@ -25,37 +57,84 @@ const pathname = Astro.url.pathname;
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    <meta property="og:type" content="website" />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Silent Ledger OSINT" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={image} />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+    {breadcrumbData && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
-  <body class="min-h-screen bg-[#0F1115] text-[#E2E8F0]">
+  <body class="min-h-screen bg-charcoal text-ink">
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <header class="border-b border-[#262A34]">
-      <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <a href="/" class="font-mono text-sm font-bold tracking-[0.2em] text-[#D97706]" aria-label="Silent Ledger home">SILENT LEDGER</a>
-        <div class="flex gap-5 font-mono text-xs text-[#94A3B8]" aria-label="Primary navigation">
-          <a href="/vault" class:list={{ 'text-[#D97706]': pathname.startsWith('/vault') }} class="hover:text-[#D97706]">VAULT</a>
-          <a href="/about" class:list={{ 'text-[#D97706]': pathname.startsWith('/about') }} class="hover:text-[#D97706]">ABOUT</a>
-        </div>
-      </nav>
+    <header class="border-b border-border">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5">
+        <a href="/" class="shrink-0 font-mono text-sm font-bold tracking-[0.2em] text-amber" aria-label="Silent Ledger home">SILENT LEDGER</a>
+        <nav class="hidden flex-wrap items-center justify-end gap-x-5 gap-y-3 font-mono text-xs md:flex" aria-label="Primary navigation">
+          {primaryLinks.map((link) => (
+            <a href={link.href} aria-current={link.active ? 'page' : undefined} class:list={['hover:text-amber', link.active && 'text-amber']}>{link.label}</a>
+          ))}
+        </nav>
+        <details class="relative md:hidden">
+          <summary class="cursor-pointer list-none border border-border px-3 py-2 font-mono text-xs text-ink focus-visible:outline-2 focus-visible:outline-amber">MENU</summary>
+          <nav class="absolute right-0 top-full z-20 mt-2 grid min-w-48 gap-4 border border-border bg-surface p-4 font-mono text-xs" aria-label="Mobile navigation">
+            {primaryLinks.map((link) => (
+              <a href={link.href} aria-current={link.active ? 'page' : undefined} class:list={['hover:text-amber', link.active && 'text-amber']}>{link.label}</a>
+            ))}
+          </nav>
+        </details>
+      </div>
     </header>
-    <main id="main-content" class="mx-auto w-full max-w-6xl px-6 py-12" tabindex="-1">
+    <main id="main-content" class="mx-auto w-full max-w-6xl px-6 py-10 md:py-12" tabindex="-1">
+      <Breadcrumbs items={breadcrumbs} />
       <slot />
     </main>
-    <footer class="mx-auto max-w-6xl border-t border-[#262A34] px-6 py-6 font-mono text-xs text-[#94A3B8]">
-      SILENT LEDGER OSINT · OPEN-SOURCE INTELLIGENCE DOSSIER
+    <footer class="border-t border-border">
+      <div class="mx-auto grid max-w-6xl gap-10 px-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <a href="/" class="font-mono text-xs font-bold tracking-[0.2em] text-amber">SILENT LEDGER</a>
+          <p class="mt-3 max-w-xs font-serif text-sm leading-6 text-muted">Independent, evidence-led analysis of geopolitical and economic systems.</p>
+        </div>
+        <nav aria-label="Explore" class="font-mono text-xs">
+          <h2 class="mb-4 text-ink">EXPLORE</h2>
+          <ul class="space-y-3 text-muted">
+            <li><a class="hover:text-amber" href="/intelligence">Intelligence</a></li>
+            <li><a class="hover:text-amber" href="/categories">Categories</a></li>
+            <li><a class="hover:text-amber" href="/archive">Archive</a></li>
+            <li><a class="hover:text-amber" href="/research">Research dossiers</a></li>
+            <li><a class="hover:text-amber" href="/vault">Data Vault</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Categories" class="font-mono text-xs">
+          <h2 class="mb-4 text-ink">CATEGORIES</h2>
+          <ul class="space-y-3 text-muted">
+            {categories.map((category) => <li><a class="hover:text-amber" href={`/categories/${category.slug}`}>{category.name}</a></li>)}
+          </ul>
+        </nav>
+        <nav aria-label="About and policies" class="font-mono text-xs">
+          <h2 class="mb-4 text-ink">ABOUT & POLICIES</h2>
+          <ul class="space-y-3 text-muted">
+            <li><a class="hover:text-amber" href="/about">About the Ledger</a></li>
+            <li><a class="hover:text-amber" href="/methodology">Methodology</a></li>
+            <li><a class="hover:text-amber" href="/editorial-policy">Editorial policy</a></li>
+            <li><a class="hover:text-amber" href="/corrections">Corrections</a></li>
+            <li><a class="hover:text-amber" href="/contact">Contact</a></li>
+            <li><a class="hover:text-amber" href="/privacy">Privacy</a></li>
+            <li><a class="hover:text-amber" href="/terms">Terms</a></li>
+            <li><a class="hover:text-amber" href="/disclaimer">Disclaimer</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="mx-auto max-w-6xl border-t border-border px-6 py-5 font-mono text-[10px] text-muted">SILENT LEDGER OSINT · PUBLIC RESEARCH</p>
     </footer>
   </body>
 </html>

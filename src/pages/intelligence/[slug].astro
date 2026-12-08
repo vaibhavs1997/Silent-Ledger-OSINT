@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from 'astro:content';
+import ExecSummary from '../../components/ExecSummary.astro';
+import SourceReferences from '../../components/SourceReferences.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = (await getCollection('posts')).filter(({ data }) => data.status === 'published');
+  return posts.map((post) => ({
+    params: { slug: post.id.replace(/\.md$/, '') },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={`${post.data.title} · Silent Ledger OSINT`}
+  description={post.data.executiveSummary}
+  breadcrumbs={[{ label: 'Intelligence', href: '/intelligence' }, { label: post.data.title }]}
+  ogType="article"
+>
+  <article class="mx-auto max-w-[680px]">
+    <p class="font-mono text-xs uppercase tracking-wider text-amber">{post.data.category} · {post.data.date.toISOString().slice(0, 10)}</p>
+    <h1 class="mt-5 font-serif text-4xl leading-tight text-ink">{post.data.title}</h1>
+    <ExecSummary summary={post.data.executiveSummary} />
+    <div class="prose prose-invert prose-headings:font-serif prose-p:font-serif prose-p:text-ink prose-a:text-amber"><Content /></div>
+    <SourceReferences sources={post.data.sources} />
+    <div class="mt-10 flex flex-wrap gap-2 font-mono text-xs text-muted">
+      {post.data.tags.map((tag) => <span class="border border-border px-2 py-1">#{tag}</span>)}
+    </div>
+  </article>
+</BaseLayout>

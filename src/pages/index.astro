@@ -1,38 +1,76 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import MetricCard from '../components/MetricCard.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import EmptyState from '../components/EmptyState.astro';
+import FeaturedArticleCard from '../components/FeaturedArticleCard.astro';
+import IntelligenceCard from '../components/IntelligenceCard.astro';
+import NewsletterIntroduction from '../components/NewsletterIntroduction.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { categories } from '../lib/categories';
 import { getCollection } from 'astro:content';
-import metrics from '../../public/data/metrics.json';
-import { parseMetrics } from '../lib/metrics';
 
-const parsedMetrics = parseMetrics(metrics);
-const posts = (await getCollection('posts')).filter(({ data }) => data.status === 'published').sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = (await getCollection('posts'))
+  .filter(({ data }) => data.status === 'published')
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const featuredPost = posts[0];
+const categoryCounts = new Map(
+  categories.map((category) => [
+    category.name,
+    posts.filter((post) => post.data.category === category.name).length,
+  ]),
+);
 ---
 
-<BaseLayout title="The Briefing · Silent Ledger OSINT">
+<BaseLayout
+  title="The Briefing · Silent Ledger OSINT"
+  description="The Silent Ledger briefing: independent analysis of geopolitical and economic systems, published when evidence is ready."
+>
   <section class="mb-14">
-    <p class="font-mono text-xs uppercase tracking-[0.3em] text-[#D97706]">Issue 001 · 08 December 2026</p>
-    <h1 class="mt-5 max-w-3xl font-serif text-5xl leading-tight text-[#E2E8F0]">The Briefing</h1>
-    <p class="mt-5 max-w-2xl font-serif text-lg leading-8 text-[#94A3B8]">Objective intelligence on the systems, signals, and strategic pressures reshaping the world.</p>
+    <p class="font-mono text-xs uppercase tracking-[0.3em] text-amber">Public research desk</p>
+    <h1 class="mt-5 max-w-3xl font-serif text-5xl leading-tight text-ink">The Briefing</h1>
+    <p class="mt-5 max-w-2xl font-serif text-lg leading-8 text-muted">Objective intelligence on the systems, signals, and strategic pressures reshaping the world. Analysis is published only when source material is available for review.</p>
   </section>
 
-  <section class="mb-14 grid gap-4 md:grid-cols-3" aria-label="Key indicators">
-    {parsedMetrics.map((metric) => <MetricCard {...metric} />)}
+  <section class="mb-14" aria-labelledby="featured-intelligence">
+    <SectionHeading title="Featured intelligence" />
+    {featuredPost
+      ? <FeaturedArticleCard title={featuredPost.data.title} summary={featuredPost.data.executiveSummary} category={featuredPost.data.category} date={featuredPost.data.date} href={`/intelligence/${featuredPost.id.replace(/\.md$/, '')}`} />
+      : <EmptyState title="No featured intelligence yet" message="There are no source-verified intelligence briefs available to feature." href="/intelligence" linkLabel="Browse intelligence" />}
+  </section>
+
+  <section class="mb-14" aria-labelledby="latest-intelligence-briefs">
+    <SectionHeading title="Latest intelligence briefs" href="/intelligence" linkLabel="All intelligence" />
+    {posts.length > 0
+      ? <div class="space-y-4">{posts.map((post) => <IntelligenceCard title={post.data.title} summary={post.data.executiveSummary} category={post.data.category} date={post.data.date} href={`/intelligence/${post.id.replace(/\.md$/, '')}`} />)}</div>
+      : <EmptyState title="No published briefs" message="The research archive is empty while source material and editorial review are completed. No illustrative or unverified entries are presented as intelligence." href="/methodology" linkLabel="Read the methodology" />}
+  </section>
+
+  <section class="mb-14" aria-labelledby="global-economic-indicators">
+    <SectionHeading title="Global economic indicators" description="Only verified, provenance-backed data will be presented here." />
+    <EmptyState title="No verified indicators available" message="The Data Vault currently contains demonstration values only. They are not current economic readings and are excluded from this briefing." href="/vault" linkLabel="View Data Vault disclosure" />
+  </section>
+
+  <section class="mb-14" aria-labelledby="intelligence-categories">
+    <SectionHeading title="Intelligence categories" href="/categories" linkLabel="All categories" />
+    <div class="grid gap-4 sm:grid-cols-2">{categories.map((category) => <CategoryCard category={category} count={categoryCounts.get(category.name) ?? 0} />)}</div>
+  </section>
+
+  <section class="mb-14" aria-labelledby="research-dossiers">
+    <SectionHeading title="Research dossiers" href="/research" linkLabel="Research desk" />
+    <EmptyState title="No dossiers published" message="There are no completed, source-reviewed research dossiers available yet." href="/research" linkLabel="About research dossiers" />
+  </section>
+
+  <section class="mb-14" aria-labelledby="emerging-signals">
+    <SectionHeading title="Emerging signals" />
+    <EmptyState title="No signals are being reported" message="Signal monitoring is not active. This section will only show developments supported by a documented source and review." />
+  </section>
+
+  <section class="mb-14">
+    <NewsletterIntroduction />
   </section>
 
   <section>
-    <div class="mb-5 flex items-center justify-between border-b border-[#262A34] pb-3">
-      <h2 class="font-mono text-sm uppercase tracking-[0.2em] text-[#E2E8F0]">Latest Briefs</h2>
-      <span class="font-mono text-xs text-[#94A3B8]">{posts.length.toString().padStart(2, '0')} FILES</span>
-    </div>
-    <div class="space-y-4">
-      {posts.map((post) => (
-        <a href={`/briefs/${post.id}`} class="block border border-[#262A34] bg-[#161920] p-5 hover:border-[#D97706]">
-          <p class="font-mono text-xs text-[#D97706]">{post.data.category} · {post.data.date.toISOString().slice(0, 10)}</p>
-          <h3 class="mt-3 font-serif text-2xl text-[#E2E8F0]">{post.data.title}</h3>
-          <p class="mt-2 max-w-3xl font-serif leading-7 text-[#94A3B8]">{post.data.executiveSummary}</p>
-        </a>
-      ))}
-    </div>
+    <SectionHeading title="Research methodology" href="/methodology" linkLabel="Read the methodology" />
+    <p class="max-w-3xl font-serif leading-7 text-muted">Our editorial standard separates sourced observation from interpretation, records uncertainty, and avoids presenting sample data as live evidence.</p>
   </section>
 </BaseLayout>

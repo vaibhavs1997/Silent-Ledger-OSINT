@@ -1,18 +1,168 @@
 import { expect, test } from '@playwright/test';
 
+const publicRoutes = [
+  ['/intelligence', 'Intelligence'],
+  ['/categories', 'Categories'],
+  ['/categories/geopolitics-strategy', 'Geopolitics & Strategy'],
+  ['/categories/global-economy-trade', 'Global Economy & Trade'],
+  ['/categories/technology-strategic-resources', 'Technology & Strategic Resources'],
+  ['/categories/india-south-asia', 'India & South Asia'],
+  ['/vault', 'Data Vault'],
+  ['/research', 'Research Dossiers'],
+  ['/archive', 'Intelligence Archive'],
+  ['/newsletter', 'Newsletter'],
+  ['/about', 'About the Ledger'],
+  ['/methodology', 'Research Methodology'],
+  ['/editorial-policy', 'Editorial Policy'],
+  ['/corrections', 'Corrections Policy'],
+  ['/contact', 'Contact'],
+  ['/privacy', 'Privacy Policy'],
+  ['/terms', 'Terms of Use'],
+  ['/disclaimer', 'Disclaimer'],
+] as const;
+
 test('briefing homepage preserves the public experience', async ({ page }) => {
   await page.goto('/');
 
   await expect(page).toHaveTitle(/The Briefing/);
   await expect(page.getByRole('heading', { name: 'The Briefing' })).toBeVisible();
-  await expect(page.getByRole('link', { name: /The New Geography/ })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'VAULT' })).toHaveAttribute('href', '/vault');
+  await expect(page.getByRole('heading', { name: 'No published briefs' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'No verified indicators available' }),
+  ).toBeVisible();
+  await expect(page.getByRole('link', { name: /The New Geography/ })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'VAULT', exact: true })).toHaveAttribute(
+    'href',
+    '/vault',
+  );
+  await expect(page.getByRole('link', { name: 'Skip to content' })).toHaveAttribute(
+    'href',
+    '#main-content',
+  );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /https?:\/\//);
 });
 
 test('existing public routes remain available', async ({ page }) => {
   for (const route of ['/vault', '/about', '/briefs/supply-chain-fragmentation.md']) {
     const response = await page.goto(route);
     expect(response?.ok(), `${route} should respond successfully`).toBeTruthy();
+  }
+
+  await expect(
+    page.getByRole('heading', { name: 'This sample entry is not published' }),
+  ).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
+});
+
+test('all Phase 3 public routes render', async ({ page }) => {
+  const approvalRequired = new Set([
+    '/methodology',
+    '/editorial-policy',
+    '/corrections',
+    '/privacy',
+    '/terms',
+    '/disclaimer',
+  ]);
+  const observedTitles = new Set<string>();
+
+  for (const [route, heading] of publicRoutes) {
+    const response = await page.goto(route);
+    expect(response?.ok(), `${route} should respond successfully`).toBeTruthy();
+    await expect(page.getByRole('heading', { name: heading, level: 1 })).toBeVisible();
+    const title = await page.title();
+    expect(observedTitles.has(title), `${route} should have a unique title`).toBe(false);
+    observedTitles.add(title);
+    await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', '');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /https?:\/\//);
+    await expect(page.locator('meta[property="og:title"]')).not.toHaveAttribute('content', '');
+    expect(await page.locator('script[type="application/ld+json"]').textContent()).toContain(
+      'BreadcrumbList',
+    );
+    if (approvalRequired.has(route)) {
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        'content',
+        'noindex,follow',
+      );
+      await expect(
+        page.getByText('Draft · stakeholder approval required', { exact: true }),
+      ).toBeVisible();
+    } else {
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    }
+  }
+});
+
+test('responsive navigation fits representative viewport widths', async ({ page }) => {
+  await page.goto('/');
+
+  for (const width of [375, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const desktopNavigation = page.getByRole('navigation', { name: 'Primary navigation' });
+    const mobileMenu = page.locator('details > summary');
+    if (width >= 768) {
+      await expect(desktopNavigation).toBeVisible();
+      await expect(mobileMenu).toBeHidden();
+    } else {
+      await expect(desktopNavigation).toBeHidden();
+      await expect(mobileMenu).toBeVisible();
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      `page should not overflow horizontally at ${width}px`,
+    ).toBe(true);
+  }
+});
+
+test('mobile navigation opens and moves focus using the keyboard', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 844 });
+  await page.goto('/');
+
+  const menu = page.locator('details');
+  const summary = menu.locator('summary');
+  const skipLink = page.getByRole('link', { name: 'Skip to content' });
+  const homeLink = page.getByRole('link', { name: 'Silent Ledger home' });
+
+  await page.keyboard.press('Tab');
+  await expect(skipLink).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(homeLink).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(summary).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(menu).toHaveAttribute('open', '');
+  await page.keyboard.press('Tab');
+  await expect(
+    menu
+      .getByRole('navigation', { name: 'Mobile navigation' })
+      .getByRole('link', { name: 'BRIEFING' }),
+  ).toBeFocused();
+  await expect(
+    menu
+      .getByRole('navigation', { name: 'Mobile navigation' })
+      .getByRole('link', { name: 'INTELLIGENCE' }),
+  ).toHaveAttribute('href', '/intelligence');
+});
+
+test('all rendered internal links resolve', async ({ page }) => {
+  for (const [route] of [['/', 'The Briefing'], ...publicRoutes]) {
+    const pageResponse = await page.goto(route);
+    expect(pageResponse?.ok(), `${route} should render before checking links`).toBeTruthy();
+
+    const hrefs = await page.locator('a[href^="/"]').evaluateAll((anchors) =>
+      Array.from(
+        new Set(
+          anchors
+            .map((anchor) => anchor.getAttribute('href'))
+            .filter((href): href is string => href !== null)
+            .map((href) => href.split(/[?#]/, 1)[0] ?? '/'),
+        ),
+      ),
+    );
+
+    for (const href of hrefs) {
+      const response = await page.request.get(new URL(href, page.url()).href);
+      expect(response.ok(), `${route} links to unavailable route ${href}`).toBeTruthy();
+    }
   }
 });
 

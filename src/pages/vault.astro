@@ -1,22 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EconomicIndicatorCard from '../components/EconomicIndicatorCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import metrics from '../../public/data/metrics.json';
 import { parseMetrics } from '../lib/metrics';
 
 const parsedMetrics = parseMetrics(metrics);
 ---
 
-<BaseLayout title="Data Vault · Silent Ledger OSINT">
+<BaseLayout
+  title="Data Vault · Silent Ledger OSINT"
+  description="A transparent catalog of the indicators under consideration; current values are demonstration fixtures, not verified readings."
+  breadcrumbs={[{ label: 'Data Vault' }]}
+>
   <section class="mb-10">
-    <p class="font-mono text-xs uppercase tracking-[0.3em] text-[#D97706]">Structured Data</p>
-    <h1 class="mt-5 font-serif text-5xl text-[#E2E8F0]">Data Vault</h1>
-    <p class="mt-4 max-w-2xl font-serif text-lg leading-8 text-[#94A3B8]">A compact register of the indicators currently under observation.</p>
+    <p class="font-mono text-xs uppercase tracking-[0.3em] text-amber">Structured data</p>
+    <h1 class="mt-5 font-serif text-5xl text-ink">Data Vault</h1>
+    <p class="mt-4 max-w-2xl font-serif text-lg leading-8 text-muted">A compact register of indicators being considered for future tracking.</p>
   </section>
-  <div class="overflow-x-auto border border-[#262A34]">
-    <table class="w-full text-left font-mono text-sm">
-      <caption class="sr-only">Current tracked indicators</caption>
-      <thead class="border-b border-[#262A34] text-xs uppercase text-[#94A3B8]"><tr><th class="px-5 py-4" scope="col">Indicator</th><th class="px-5 py-4" scope="col">Latest</th><th class="px-5 py-4" scope="col">Source</th></tr></thead>
-      <tbody>{parsedMetrics.map((metric) => <tr class="border-b border-[#262A34] last:border-0"><td class="px-5 py-4 text-[#E2E8F0]">{metric.label}</td><td class="px-5 py-4 text-[#D97706]">{metric.value}{metric.unit && ` ${metric.unit}`}</td><td class="px-5 py-4 text-[#94A3B8]">{metric.source}</td></tr>)}</tbody>
-    </table>
-  </div>
+  <aside class="mb-8 border-l-2 border-amber bg-surface px-5 py-4" role="note">
+    <p class="font-mono text-xs uppercase tracking-wider text-amber">Demonstration values only</p>
+    <p class="mt-2 font-serif leading-7 text-ink">The figures below are sample fixtures, not current economic readings. They have not been independently verified and should not be used as evidence or for decision-making.</p>
+  </aside>
+  <section aria-labelledby="sample-indicator-records">
+    <SectionHeading title="Sample indicator records" />
+    <div class="grid gap-4 md:grid-cols-3">
+      {parsedMetrics.map((metric) => <EconomicIndicatorCard {...metric} />)}
+    </div>
+  </section>
 </BaseLayout>

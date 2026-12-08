@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import IntelligenceCard from '../../components/IntelligenceCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('posts'))
+  .filter(({ data }) => data.status === 'published')
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout
+  title="Intelligence · Silent Ledger OSINT"
+  description="Source-reviewed public intelligence briefs from Silent Ledger."
+  breadcrumbs={[{ label: 'Intelligence' }]}
+>
+  <section class="mb-10">
+    <p class="font-mono text-xs uppercase tracking-[0.3em] text-amber">Public research</p>
+    <h1 class="mt-5 font-serif text-5xl text-ink">Intelligence</h1>
+    <p class="mt-4 max-w-2xl font-serif text-lg leading-8 text-muted">Briefs are listed only after editorial review and source documentation.</p>
+  </section>
+  <section aria-labelledby="published-briefs">
+    <SectionHeading title="Published briefs" />
+    {posts.length > 0
+      ? <div class="space-y-4">{posts.map((post) => <IntelligenceCard title={post.data.title} summary={post.data.executiveSummary} category={post.data.category} date={post.data.date} href={`/intelligence/${post.id.replace(/\.md$/, '')}`} />)}</div>
+      : <EmptyState title="No intelligence briefs published" message="There are no source-verified briefs available at this time. Illustrative and unverified material is excluded." href="/categories" linkLabel="Browse categories" />}
+  </section>
+</BaseLayout>
