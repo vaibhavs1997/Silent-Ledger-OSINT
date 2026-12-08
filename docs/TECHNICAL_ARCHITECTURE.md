@@ -41,3 +41,13 @@ Astro static site generation renders pages from Markdown content collections and
 - Preserve static output where it reduces operational risk.
 - Treat external data as untrusted until schema, range, freshness, and provenance checks pass.
 - Keep secret values in deployment-managed environment variables, never in content or public assets.
+
+## Phase 1 foundation
+
+- TypeScript strict mode is enabled through `tsconfig.json`.
+- ESLint and Prettier provide repository-wide static quality checks.
+- Vitest validates pure data/schema behavior; Playwright validates public-route smoke behavior.
+- Astro sitemap integration, canonical metadata, Open Graph/Twitter metadata, `robots.txt`, and a custom 404 are present.
+- `PUBLIC_SITE_URL` is validated at runtime/build time with Zod and defaults to the local development URL.
+- CI runs dependency installation, type checking, linting, formatting, unit tests, browser tests, and the production build.
+- Deployment and rollback procedure is documented in `DEPLOYMENT_AND_ROLLBACK.md`.

@@ -1,12 +1,21 @@
 ---
 import '../styles/global.css';
+import { siteUrl } from '../lib/env';
 
 interface Props {
   title?: string;
   description?: string;
+  canonicalURL?: string;
+  image?: string;
 }
 
-const { title = 'Silent Ledger OSINT', description = 'An editorial intelligence dossier.' } = Astro.props;
+const {
+  title = 'Silent Ledger OSINT',
+  description = 'An editorial intelligence dossier.',
+  canonicalURL = new URL(Astro.url.pathname, siteUrl).href,
+  image = new URL('/og-default.svg', siteUrl).href,
+} = Astro.props;
+const pathname = Astro.url.pathname;
 ---
 
 <!doctype html>
@@ -15,22 +24,34 @@ const { title = 'Silent Ledger OSINT', description = 'An editorial intelligence 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Silent Ledger OSINT" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
   <body class="min-h-screen bg-[#0F1115] text-[#E2E8F0]">
+    <a href="#main-content" class="skip-link">Skip to content</a>
     <header class="border-b border-[#262A34]">
       <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <a href="/" class="font-mono text-sm font-bold tracking-[0.2em] text-[#D97706]">SILENT LEDGER</a>
-        <div class="flex gap-5 font-mono text-xs text-[#94A3B8]">
-          <a href="/vault" class="hover:text-[#D97706]">VAULT</a>
-          <a href="/about" class="hover:text-[#D97706]">ABOUT</a>
+        <a href="/" class="font-mono text-sm font-bold tracking-[0.2em] text-[#D97706]" aria-label="Silent Ledger home">SILENT LEDGER</a>
+        <div class="flex gap-5 font-mono text-xs text-[#94A3B8]" aria-label="Primary navigation">
+          <a href="/vault" class:list={{ 'text-[#D97706]': pathname.startsWith('/vault') }} class="hover:text-[#D97706]">VAULT</a>
+          <a href="/about" class:list={{ 'text-[#D97706]': pathname.startsWith('/about') }} class="hover:text-[#D97706]">ABOUT</a>
         </div>
       </nav>
     </header>
-    <main class="mx-auto w-full max-w-6xl px-6 py-12">
+    <main id="main-content" class="mx-auto w-full max-w-6xl px-6 py-12" tabindex="-1">
       <slot />
     </main>
     <footer class="mx-auto max-w-6xl border-t border-[#262A34] px-6 py-6 font-mono text-xs text-[#94A3B8]">

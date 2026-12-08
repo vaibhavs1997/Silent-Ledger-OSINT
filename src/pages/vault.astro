@@ -1,11 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import metrics from '../../public/data/metrics.json';
+import { parseMetrics } from '../lib/metrics';
 
-const metrics = [
-  { name: 'Global Food Price Index', value: '118.4 pts', status: 'TRACKING' },
-  { name: 'Baltic Dry Index', value: '1842 pts', status: 'TRACKING' },
-  { name: 'US 10Y Treasury Yield', value: '4.21%', status: 'TRACKING' },
-];
+const parsedMetrics = parseMetrics(metrics);
 ---
 
 <BaseLayout title="Data Vault · Silent Ledger OSINT">
@@ -16,8 +14,9 @@ const metrics = [
   </section>
   <div class="overflow-x-auto border border-[#262A34]">
     <table class="w-full text-left font-mono text-sm">
-      <thead class="border-b border-[#262A34] text-xs uppercase text-[#94A3B8]"><tr><th class="px-5 py-4">Indicator</th><th class="px-5 py-4">Latest</th><th class="px-5 py-4">Status</th></tr></thead>
-      <tbody>{metrics.map((metric) => <tr class="border-b border-[#262A34] last:border-0"><td class="px-5 py-4 text-[#E2E8F0]">{metric.name}</td><td class="px-5 py-4 text-[#D97706]">{metric.value}</td><td class="px-5 py-4 text-[#94A3B8]">{metric.status}</td></tr>)}</tbody>
+      <caption class="sr-only">Current tracked indicators</caption>
+      <thead class="border-b border-[#262A34] text-xs uppercase text-[#94A3B8]"><tr><th class="px-5 py-4" scope="col">Indicator</th><th class="px-5 py-4" scope="col">Latest</th><th class="px-5 py-4" scope="col">Source</th></tr></thead>
+      <tbody>{parsedMetrics.map((metric) => <tr class="border-b border-[#262A34] last:border-0"><td class="px-5 py-4 text-[#E2E8F0]">{metric.label}</td><td class="px-5 py-4 text-[#D97706]">{metric.value}{metric.unit && ` ${metric.unit}`}</td><td class="px-5 py-4 text-[#94A3B8]">{metric.source}</td></tr>)}</tbody>
     </table>
   </div>
 </BaseLayout>

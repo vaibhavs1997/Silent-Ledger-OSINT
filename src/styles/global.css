@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 html {
-  background: #0F1115;
-  color: #E2E8F0;
+  background: #0f1115;
+  color: #e2e8f0;
 }
 
 body {
@@ -13,4 +13,16 @@ body {
 
 a {
   @apply transition-colors;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-4 outline-[#D97706];
+}
+
+.skip-link {
+  @apply sr-only fixed left-4 top-4 z-50 bg-[#D97706] px-4 py-2 font-mono text-xs text-[#0F1115];
+}
+
+.skip-link:focus {
+  @apply not-sr-only;
 }

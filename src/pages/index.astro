@@ -3,7 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import MetricCard from '../components/MetricCard.astro';
 import { getCollection } from 'astro:content';
 import metrics from '../../public/data/metrics.json';
+import { parseMetrics } from '../lib/metrics';
 
+const parsedMetrics = parseMetrics(metrics);
 const posts = (await getCollection('posts')).filter(({ data }) => data.status === 'published').sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
@@ -15,7 +17,7 @@ const posts = (await getCollection('posts')).filter(({ data }) => data.status ==
   </section>
 
   <section class="mb-14 grid gap-4 md:grid-cols-3" aria-label="Key indicators">
-    {metrics.map((metric) => <MetricCard {...metric} />)}
+    {parsedMetrics.map((metric) => <MetricCard {...metric} />)}
   </section>
 
   <section>

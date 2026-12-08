@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Silent Ledger OSINT</title>
+  <desc id="desc">Open-source intelligence dossier</desc>
+  <rect width="1200" height="630" fill="#0F1115"/>
+  <rect x="72" y="72" width="1056" height="486" fill="#161920" stroke="#262A34"/>
+  <text x="120" y="190" fill="#D97706" font-family="monospace" font-size="28" letter-spacing="8">SILENT LEDGER</text>
+  <text x="120" y="330" fill="#E2E8F0" font-family="Georgia, serif" font-size="68">Open-source intelligence</text>
+  <text x="120" y="400" fill="#94A3B8" font-family="monospace" font-size="24">AN EDITORIAL INTELLIGENCE DOSSIER</text>
+</svg>

@@ -6,7 +6,16 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "typecheck": "tsc --noEmit",
+    "astro:check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{js,mjs,cjs,json,ts,css,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{js,mjs,cjs,json,ts,css,yml,yaml}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
     "@astrojs/tailwind": "^6.0.2",
@@ -16,7 +25,16 @@
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/sitemap": "^3.7.7",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@rollup/wasm-node": "^4.70.0",
-    "typescript": "^5.8.3"
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
   }
 }
