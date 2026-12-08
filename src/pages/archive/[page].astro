@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import IntelligenceCard from '../../components/IntelligenceCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { getPublishedContent } from '../../lib/content';
+import { ARCHIVE_PAGE_SIZE, getContentUrl, paginateEntries } from '../../lib/content-utils';
+
+export async function getStaticPaths() {
+  const pages = paginateEntries(await getPublishedContent(), ARCHIVE_PAGE_SIZE);
+  return pages.slice(1).map((entries, index) => ({
+    params: { page: String(index + 2) },
+    props: { entries, pageNumber: index + 2, pageCount: pages.length },
+  }));
+}
+
+const { entries, pageNumber, pageCount } = Astro.props;
+---
+
+<BaseLayout
+  title={`Intelligence Archive · Page ${pageNumber} · Silent Ledger OSINT`}
+  description={`Published intelligence archive, page ${pageNumber} of ${pageCount}.`}
+  breadcrumbs={[{ label: 'Archive', href: '/archive' }, { label: `Page ${pageNumber}` }]}
+>
+  <header class="mb-10">
+    <p class="font-mono text-xs uppercase tracking-[0.3em] text-amber">Chronological record</p>
+    <h1 class="mt-5 font-serif text-5xl text-ink">Intelligence Archive</h1>
+  </header>
+  <section aria-labelledby="published-entries">
+    <SectionHeading title={`Published entries · page ${pageNumber}`} />
+    <div class="space-y-4">
+      {entries.map(({ data, slug }) => (
+        <IntelligenceCard
+          title={data.title}
+          summary={data.executiveSummary ?? data.summary}
+          category={data.category}
+          date={data.publicationDate}
+          href={getContentUrl(data.contentType, slug)}
+        />
+      ))}
+    </div>
+    <nav class="mt-8 flex justify-between" aria-label="Archive pagination">
+      <a class="border border-border px-4 py-2 font-mono text-xs text-amber hover:border-amber" href={pageNumber === 2 ? '/archive' : `/archive/${pageNumber - 1}`}>Previous page</a>
+      {pageNumber < pageCount && <a class="border border-border px-4 py-2 font-mono text-xs text-amber hover:border-amber" href={`/archive/${pageNumber + 1}`}>Next page</a>}
+    </nav>
+  </section>
+</BaseLayout>

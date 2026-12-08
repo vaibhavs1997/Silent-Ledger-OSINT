@@ -23,7 +23,14 @@ Status: implementation and local validation complete; awaiting stakeholder appro
 
 ## Phase 4 — publishing workflow
 
-Status: not started. Do not begin until stakeholders approve Phase 3, source standards, editorial ownership, and policy copy.
+Status: implementation and local validation complete in the current uncommitted worktree, authorized by the Phase 4 request. Phase 2 remains deferred.
+
+- Astro content collections and validated metadata for five editorial content types.
+- Approval-gated publication listings, detail routes, archive, category/tag filters, and sitemap generation.
+- Shared article template with findings, citations, limitations, TOC, revision history, related content, and sharing.
+- File-based workflow and citation standards documented; no CMS, database, access controls, or publishing dashboard.
+- The legacy sample remains withdrawn at its existing noindex URL.
+- No commit or push without explicit approval. Phase 5 has not started.
 
 ## Phase 5 — live data and monitoring
 
@@ -39,4 +46,4 @@ Paid dossiers, memberships, advertising, corporate workflows, and other commerci
 
 ## Approval gate
 
-Wait for stakeholder approval of Phase 3 and the draft legal/editorial policies. Do not commit, push, or start Phase 4 without explicit approval.
+Stakeholder approval is still required for draft legal/editorial policies, editorial ownership, and production source standards. These are publication prerequisites, not blockers to the requested Phase 4 implementation. Do not commit or push Phase 4 changes without explicit approval.

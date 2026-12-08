@@ -4,12 +4,14 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { categories } from '../lib/categories';
 import type { Breadcrumb } from '../lib/navigation';
 import { siteUrl } from '../lib/env';
+import { serializeJsonLd } from '../lib/seo';
 
 interface Props {
   title?: string;
   description?: string;
   canonicalURL?: string;
   image?: string;
+  structuredData?: Record<string, unknown>;
   breadcrumbs?: Breadcrumb[];
   noindex?: boolean;
   ogType?: 'website' | 'article';
@@ -20,6 +22,7 @@ const {
   description = 'Independent, evidence-led analysis of geopolitical and economic systems.',
   canonicalURL = new URL(Astro.url.pathname, siteUrl).href,
   image = new URL('/og-default.svg', siteUrl).href,
+  structuredData,
   breadcrumbs = [],
   noindex = false,
   ogType = 'website',
@@ -27,7 +30,15 @@ const {
 const pathname = Astro.url.pathname;
 const primaryLinks = [
   { label: 'BRIEFING', href: '/', active: pathname === '/' },
-  { label: 'INTELLIGENCE', href: '/intelligence', active: pathname.startsWith('/intelligence') || pathname.startsWith('/archive') },
+  {
+    label: 'INTELLIGENCE',
+    href: '/intelligence',
+    active:
+      pathname.startsWith('/intelligence') ||
+      pathname.startsWith('/archive') ||
+      pathname.startsWith('/signals') ||
+      pathname.startsWith('/tags'),
+  },
   { label: 'CATEGORIES', href: '/categories', active: pathname.startsWith('/categories') },
   { label: 'VAULT', href: '/vault', active: pathname.startsWith('/vault') },
   { label: 'RESEARCH', href: '/research', active: pathname.startsWith('/research') },
@@ -68,7 +79,8 @@ const breadcrumbData = breadcrumbs.length
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
-    {breadcrumbData && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />}
+    {breadcrumbData && <script type="application/ld+json" set:html={serializeJsonLd(breadcrumbData)} />}
+    {structuredData && <script type="application/ld+json" set:html={serializeJsonLd(structuredData)} />}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
@@ -110,6 +122,7 @@ const breadcrumbData = breadcrumbs.length
             <li><a class="hover:text-amber" href="/intelligence">Intelligence</a></li>
             <li><a class="hover:text-amber" href="/categories">Categories</a></li>
             <li><a class="hover:text-amber" href="/archive">Archive</a></li>
+            <li><a class="hover:text-amber" href="/signals">Emerging signals</a></li>
             <li><a class="hover:text-amber" href="/research">Research dossiers</a></li>
             <li><a class="hover:text-amber" href="/vault">Data Vault</a></li>
           </ul>

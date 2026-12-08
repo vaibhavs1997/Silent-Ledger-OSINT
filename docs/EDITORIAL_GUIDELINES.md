@@ -30,3 +30,9 @@
 ## Editorial status
 
 `draft` content is internal and must not appear in public routes, feeds, search indexes, or data exports. `published` content is public only after source and quality review.
+
+## Publishing metadata and approval
+
+The Astro collections validate the required fields and workflow stage. A public entry must have `status: published`, `workflowStage: publication` (or `corrections` for an already-published item), at least one source, at least one key finding, stated limitations, and `approvedBy`/`approvedAt` metadata. Sponsored work additionally needs a visible disclosure. Premium metadata is reserved for future use and cannot be published without access controls; no access protection currently exists.
+
+The public gate prevents drafts, unapproved entries, premium entries, and withdrawn entries from generating public detail pages or appearing in listings and the sitemap. There is currently no feed endpoint. See `PUBLISHING_WORKFLOW.md` for the manual file-based process and `CITATION_STANDARD.md` for source formatting.

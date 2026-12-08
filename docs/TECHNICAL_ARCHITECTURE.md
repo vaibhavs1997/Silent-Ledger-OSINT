@@ -3,8 +3,10 @@
 ## Current implementation
 
 - Astro static-site generation with Tailwind CSS; existing dark editorial identity retained.
-- Markdown content collection with Zod validation. Categories are sourced from `src/lib/categories.ts`; content statuses distinguish `draft`, `published`, and `withdrawn`.
-- Published content generates intelligence detail pages. Drafts are excluded; the withdrawn legacy sample URL is retained with a noindex notice and excluded from the sitemap.
+- Astro Markdown content collections with Zod schemas for briefs, analysis, dossiers, data insights, and emerging signals. Categories are sourced from `src/lib/categories.ts`; entries carry status, workflow, approval, source, confidence, revision, and access metadata.
+- A single publication gate requires published status, completed publication/corrections stage, source references, explicit approval, free access, and any required sponsorship disclosure. Only eligible content generates public routes and listings.
+- Content-specific detail routes, tag filtering, category filtering, related content, and a paginated archive use Astro's generated content slug. Draft and withdrawn entries do not generate article pages; the withdrawn legacy sample URL remains a noindex notice.
+- Article bodies use Markdown with responsive table overflow and support for authored image/figure charts; no charting package or live data visualization is configured.
 - Static JSON remains the source for Data Vault demonstration fixtures. No live data integration is configured.
 - Shared layout, navigation, breadcrumbs, semantic page sections, card components, and empty states are implemented in Astro components.
 - Canonical, description, Open Graph, Twitter, robots, breadcrumb JSON-LD, and sitemap behavior are handled at build time.
@@ -13,7 +15,7 @@
 
 ## Boundaries
 
-There is no authentication, database, payment service, CMS, full publishing workflow, live data integration, analytics, search, newsletter collection, or deployment adapter. These are not Phase 3 deliverables.
+There is no authentication, database, payment service, CMS, publishing dashboard, live data integration, analytics, search, newsletter collection, RSS/feed endpoint, or deployment adapter. Publishing is a reviewed file-based process; no interactive workflow or content API exists.
 
 ## Styling and component boundaries
 
@@ -21,7 +23,8 @@ Tailwind's existing `charcoal`, `surface`, `border`, `ink`, `muted`, and `amber`
 
 ## Indexing and content safety
 
-- Draft and withdrawn content is not included in intelligence listings.
+- Draft and withdrawn content is not included in public listings, detail routes, or the generated sitemap. No feed endpoint is configured.
+- The Phase 4 draft fixture is stored only to test exclusion; it is not publicly routed.
 - The legacy sample article remains at its existing URL as a noindex withdrawal notice.
 - Methodology, editorial, corrections, privacy, terms, and disclaimer pages are draft review copies. They carry `noindex` and are filtered from the sitemap pending stakeholder approval.
 - Demonstration metrics remain explicitly labelled as sample values and are not presented on the homepage as verified indicators.
@@ -29,13 +32,13 @@ Tailwind's existing `charcoal`, `surface`, `border`, `ink`, `muted`, and `amber`
 ## Phase boundaries
 
 - **Phase 2:** intentionally deferred; no search, newsletter workflow, analytics, or consent flow.
-- **Phase 3:** public website and information architecture implemented; awaiting stakeholder approval.
-- **Phase 4:** full publishing workflow not started.
+- **Phase 3:** public website and information architecture implemented.
+- **Phase 4:** file-based publishing system implemented locally; validation and stakeholder decisions are documented in the Phase 4 completion report.
 - **Phase 5:** live data integrations and signal monitoring not started.
 - **Phase 6:** newsletter subscriptions not started.
 
-Do not begin Phase 4 without explicit stakeholder approval.
+Do not begin Phase 5 without explicit stakeholder approval.
 
 ## Validation notes
 
-TypeScript strict check, ESLint, supported-format Prettier, Vitest, Playwright, dependency inventory, and production build are locally available. `astro check` is blocked in this Windows environment by the Astro language-server transformer error `convertToTsx is not a function`; see the Phase 3 completion report.
+TypeScript strict check, `astro check`, ESLint, supported-format Prettier, Vitest, Playwright, dependency inventory, and production build are locally available. See the Phase 4 completion report for the current run.

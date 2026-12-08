@@ -1,0 +1,16 @@
+---
+interface Props {
+  findings: string[];
+}
+
+const { findings } = Astro.props;
+---
+
+{findings.length > 0 && (
+  <section class="my-8" aria-labelledby="key-findings-heading">
+    <h2 id="key-findings-heading" class="font-mono text-sm uppercase tracking-[0.2em] text-ink">Key findings</h2>
+    <ul class="mt-4 list-disc space-y-2 pl-6 font-serif leading-7 text-ink">
+      {findings.map((finding) => <li>{finding}</li>)}
+    </ul>
+  </section>
+)}

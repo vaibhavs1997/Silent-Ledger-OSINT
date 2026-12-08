@@ -1,13 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EmptyState from '../components/EmptyState.astro';
 import IntelligenceCard from '../components/IntelligenceCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import { getPublishedContent } from '../lib/content';
+import { ARCHIVE_PAGE_SIZE, getContentUrl, paginateEntries } from '../lib/content-utils';
 
-const posts = (await getCollection('posts'))
-  .filter(({ data }) => data.status === 'published')
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const posts = await getPublishedContent();
+const pages = paginateEntries(posts, ARCHIVE_PAGE_SIZE);
+const page = pages[0] ?? [];
 ---
 
 <BaseLayout
@@ -22,8 +23,13 @@ const posts = (await getCollection('posts'))
   </section>
   <section aria-labelledby="published-entries">
     <SectionHeading title="Published entries" />
-    {posts.length > 0
-      ? <div class="space-y-4">{posts.map((post) => <IntelligenceCard title={post.data.title} summary={post.data.executiveSummary} category={post.data.category} date={post.data.date} href={`/intelligence/${post.id.replace(/\.md$/, '')}`} />)}</div>
+    {page.length > 0
+      ? <div class="space-y-4">{page.map((post) => <IntelligenceCard title={post.data.title} summary={post.data.executiveSummary ?? post.data.summary} category={post.data.category} date={post.data.publicationDate} href={getContentUrl(post.data.contentType, post.slug)} />)}</div>
       : <EmptyState title="The archive is empty" message="No source-verified intelligence has been published yet." href="/methodology" linkLabel="Read the methodology" />}
+    {pages.length > 1 && (
+      <nav class="mt-8 flex justify-end" aria-label="Archive pagination">
+        <a class="border border-border px-4 py-2 font-mono text-xs text-amber hover:border-amber" href="/archive/2">Next page</a>
+      </nav>
+    )}
   </section>
 </BaseLayout>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  url: string;
+}
+
+const { title, url } = Astro.props;
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+---
+
+<nav class="mt-8 border-t border-border pt-5" aria-label="Share this article">
+  <p class="mb-3 font-mono text-xs uppercase tracking-wider text-muted">Share</p>
+  <ul class="flex flex-wrap gap-4 font-mono text-xs">
+    <li><a class="text-amber underline hover:text-ink" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} rel="noreferrer">LinkedIn</a></li>
+    <li><a class="text-amber underline hover:text-ink" href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`} rel="noreferrer">X</a></li>
+    <li><a class="text-amber underline hover:text-ink" href={`mailto:?subject=${encodedTitle}&body=${encodedUrl}`}>Email</a></li>
+  </ul>
+</nav>

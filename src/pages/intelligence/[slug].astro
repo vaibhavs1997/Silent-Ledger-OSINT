@@ -1,35 +1,67 @@
 ---
-import { getCollection, render } from 'astro:content';
-import ExecSummary from '../../components/ExecSummary.astro';
-import SourceReferences from '../../components/SourceReferences.astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import { render } from 'astro:content';
+import EditorialArticle from '../../components/EditorialArticle.astro';
+import { getPublishedContent } from '../../lib/content';
+import type { EditorialEntry } from '../../lib/content';
+import { createContentSchema } from '../../lib/content-schema';
+import { getInlineCitationHref, getRelatedContent } from '../../lib/content-utils';
 
-export async function getStaticPaths() {
-  const posts = (await getCollection('posts')).filter(({ data }) => data.status === 'published');
-  return posts.map((post) => ({
-    params: { slug: post.id.replace(/\.md$/, '') },
-    props: { post },
-  }));
+interface Props {
+  entry?: EditorialEntry;
+  citationFixture?: boolean;
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
+export async function getStaticPaths() {
+  const entries = (await getPublishedContent()).filter(({ data }) =>
+    ['intelligence-brief', 'strategic-analysis'].includes(data.contentType),
+  );
+  const paths = entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+  return import.meta.env.DEV
+    ? [...paths, { params: { slug: '__citation-render-test' }, props: { citationFixture: true } }]
+    : paths;
+}
+
+const { entry, citationFixture = false } = Astro.props as Props;
+const rendered = entry ? await render(entry) : undefined;
+const allPublished = await getPublishedContent();
+const related = entry
+  ? getRelatedContent(entry, allPublished)
+  : [];
+const fixtureSource = {
+    id: 'iana-example-domains',
+    title: 'Example Domains',
+    publisher: 'Internet Assigned Numbers Authority',
+    url: 'https://www.iana.org/domains/reserved',
+    accessedAt: new Date('2026-12-09T00:00:00Z'),
+    sourceType: 'primary',
+} as const;
+const fixtureData = createContentSchema('intelligence-brief').parse({
+    contentType: 'intelligence-brief',
+    title: 'Citation renderer test fixture',
+    slug: 'citation-render-test',
+    summary: 'Development-only test content. This is not a research publication.',
+    category: 'Geopolitics & Strategy',
+    publicationDate: '2026-12-09',
+    readingTimeMinutes: 1,
+    keyFindings: ['This is a test-only finding.'],
+    researchLimitations: ['This fixture contains no research.'],
+    sources: [fixtureSource],
+    status: 'published',
+    workflowStage: 'publication',
+    approvedBy: 'Automated test fixture',
+    approvedAt: '2026-12-09',
+});
 ---
 
-<BaseLayout
-  title={`${post.data.title} · Silent Ledger OSINT`}
-  description={post.data.executiveSummary}
-  breadcrumbs={[{ label: 'Intelligence', href: '/intelligence' }, { label: post.data.title }]}
-  ogType="article"
->
-  <article class="mx-auto max-w-[680px]">
-    <p class="font-mono text-xs uppercase tracking-wider text-amber">{post.data.category} · {post.data.date.toISOString().slice(0, 10)}</p>
-    <h1 class="mt-5 font-serif text-4xl leading-tight text-ink">{post.data.title}</h1>
-    <ExecSummary summary={post.data.executiveSummary} />
-    <div class="prose prose-invert prose-headings:font-serif prose-p:font-serif prose-p:text-ink prose-a:text-amber"><Content /></div>
-    <SourceReferences sources={post.data.sources} />
-    <div class="mt-10 flex flex-wrap gap-2 font-mono text-xs text-muted">
-      {post.data.tags.map((tag) => <span class="border border-border px-2 py-1">#{tag}</span>)}
-    </div>
-  </article>
-</BaseLayout>
+{citationFixture ? (
+  <EditorialArticle data={fixtureData} slug="__citation-render-test" headings={[]} related={[]} noindex>
+    <p>
+      Development-only citation rendering fixture; not research. Citation:{' '}
+      <a aria-label="Citation 1" href={getInlineCitationHref(fixtureSource.id)}>[1]</a>
+    </p>
+  </EditorialArticle>
+) : entry && rendered ? (
+  <EditorialArticle data={entry.data} slug={entry.slug} headings={rendered.headings} related={related}>
+    <rendered.Content />
+  </EditorialArticle>
+) : null}

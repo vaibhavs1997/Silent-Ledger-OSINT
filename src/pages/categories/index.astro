@@ -3,9 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CategoryCard from '../../components/CategoryCard.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import { categories } from '../../lib/categories';
-import { getCollection } from 'astro:content';
+import { getPublishedContent } from '../../lib/content';
 
-const posts = (await getCollection('posts')).filter(({ data }) => data.status === 'published');
+const posts = await getPublishedContent();
 ---
 
 <BaseLayout

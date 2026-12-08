@@ -1,12 +1,9 @@
 ---
-interface Source {
-  title: string;
-  url?: string;
-  accessed?: Date;
-}
+import { getSourceAnchor } from '../lib/content-utils';
+import type { SourceReference } from '../lib/content-schema';
 
 interface Props {
-  sources: Source[];
+  sources: SourceReference[];
 }
 
 const { sources } = Astro.props;
@@ -16,12 +13,13 @@ const { sources } = Astro.props;
   <h2 id="sources-heading" class="font-mono text-sm uppercase tracking-[0.2em] text-ink">Source references</h2>
   {sources.length > 0 ? (
     <ol class="mt-4 space-y-3 font-serif leading-7 text-muted">
-      {sources.map((source) => (
+      {sources.map((source, index) => (
         <li>
-          {source.url
-            ? <a class="text-amber underline" href={source.url} rel="noreferrer">{source.title}</a>
-            : source.title}
-          {source.accessed && <span class="ml-2 font-mono text-xs">Accessed {source.accessed.toISOString().slice(0, 10)}</span>}
+          <span class="mr-2 font-mono text-xs text-ink">[{index + 1}]</span>
+          <a id={getSourceAnchor(source.id)} class="text-amber underline" href={source.url} rel="noreferrer">{source.title}</a>
+          <span class="ml-2">{source.publisher} · {source.sourceType}</span>
+          <span class="ml-2 font-mono text-xs">Accessed {source.accessedAt.toISOString().slice(0, 10)}</span>
+          {source.license && <span class="ml-2 font-mono text-xs">License: {source.license}</span>}
         </li>
       ))}
     </ol>

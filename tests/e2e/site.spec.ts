@@ -10,6 +10,7 @@ const publicRoutes = [
   ['/vault', 'Data Vault'],
   ['/research', 'Research Dossiers'],
   ['/archive', 'Intelligence Archive'],
+  ['/signals', 'Emerging Signals'],
   ['/newsletter', 'Newsletter'],
   ['/about', 'About the Ledger'],
   ['/methodology', 'Research Methodology'],
@@ -52,6 +53,57 @@ test('existing public routes remain available', async ({ page }) => {
     page.getByRole('heading', { name: 'This sample entry is not published' }),
   ).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
+});
+
+test('draft entries are not publicly routable or listed', async ({ page }) => {
+  const draftResponse = await page.request.get('/intelligence/phase4-draft-fixture');
+  expect(draftResponse.status()).toBe(404);
+
+  for (const route of [
+    '/',
+    '/intelligence',
+    '/categories',
+    '/archive',
+    '/research',
+    '/vault',
+    '/signals',
+  ]) {
+    await page.goto(route);
+    await expect(page.getByText('Phase 4 Draft Exclusion Fixture', { exact: false })).toHaveCount(
+      0,
+    );
+    await expect(page.locator('a[href*="phase4-draft-fixture"]')).toHaveCount(0);
+  }
+});
+
+test('article citation links resolve to source references and expose article metadata', async ({
+  page,
+}) => {
+  await page.goto('/intelligence/__citation-render-test');
+
+  await expect(page.getByRole('heading', { name: 'Citation renderer test fixture' })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /\/intelligence\/__citation-render-test$/,
+  );
+  const structuredDataTypes = await page
+    .locator('script[type="application/ld+json"]')
+    .evaluateAll((scripts) =>
+      scripts.map(
+        (script) => (JSON.parse(script.textContent ?? '{}') as { '@type'?: string })['@type'],
+      ),
+    );
+  expect(structuredDataTypes).toContain('Article');
+
+  const citation = page.getByRole('link', { name: 'Citation 1' });
+  await expect(citation).toHaveAttribute('href', '#source-iana-example-domains');
+  await citation.click();
+  await expect(page).toHaveURL(/#source-iana-example-domains$/);
+  await expect(page.locator('#source-iana-example-domains')).toHaveAttribute(
+    'href',
+    'https://www.iana.org/domains/reserved',
+  );
 });
 
 test('all Phase 3 public routes render', async ({ page }) => {

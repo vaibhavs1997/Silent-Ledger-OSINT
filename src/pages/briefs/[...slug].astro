@@ -1,45 +1,27 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ExecSummary from '../../components/ExecSummary.astro';
-import SourceReferences from '../../components/SourceReferences.astro';
 
 export async function getStaticPaths() {
-  const posts = (await getCollection('posts')).filter(({ data }) => data.status === 'published' || data.status === 'withdrawn');
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const withdrawnLegacyEntry = (await getCollection('briefs')).find(
+    ({ slug, data }) => slug === 'supply-chain-fragmentation' && data.status === 'withdrawn',
+  );
+  return withdrawnLegacyEntry
+    ? [{ params: { slug: `${withdrawnLegacyEntry.slug}.md` } }]
+    : [];
 }
-
-const { post } = Astro.props;
-const { Content } = await render(post);
-const withdrawn = post.data.status === 'withdrawn';
 ---
 
 <BaseLayout
-  title={`${withdrawn ? 'Withdrawn entry' : post.data.title} · Silent Ledger OSINT`}
-  description={withdrawn ? 'This legacy URL is retained, but its illustrative content has been withdrawn and is not published as intelligence.' : post.data.executiveSummary}
-  breadcrumbs={withdrawn ? [{ label: 'Withdrawn entry' }] : [{ label: 'Intelligence', href: '/intelligence' }, { label: post.data.title }]}
-  noindex={withdrawn}
-  ogType="article"
+  title="Withdrawn entry · Silent Ledger OSINT"
+  description="This legacy URL is retained, but its illustrative content has been withdrawn and is not published as intelligence."
+  breadcrumbs={[{ label: 'Withdrawn entry' }]}
+  noindex
 >
-  {withdrawn ? (
-    <section class="mx-auto max-w-[680px]" aria-labelledby="withdrawn-title">
-      <p class="font-mono text-xs uppercase tracking-wider text-[#D97706]">Withdrawn · Legacy URL retained</p>
-      <h1 id="withdrawn-title" class="mt-5 font-serif text-4xl leading-tight text-[#E2E8F0]">This sample entry is not published</h1>
-      <p class="mt-5 font-serif text-lg leading-8 text-[#94A3B8]">The earlier illustrative text did not have documented source references and has been withdrawn. It should not be treated as intelligence or factual reporting.</p>
-      <a class="mt-8 inline-block font-mono text-xs text-[#D97706] hover:text-[#E2E8F0]" href="/intelligence">Return to intelligence</a>
-    </section>
-  ) : (
-    <article class="mx-auto max-w-[680px]">
-    <p class="font-mono text-xs uppercase tracking-wider text-[#D97706]">{post.data.category} · {post.data.date.toISOString().slice(0, 10)}</p>
-    <h1 class="mt-5 font-serif text-4xl leading-tight text-[#E2E8F0]">{post.data.title}</h1>
-    <ExecSummary summary={post.data.executiveSummary} />
-    <div class="prose prose-invert prose-headings:font-serif prose-p:font-serif prose-p:text-[#E2E8F0] prose-a:text-[#D97706]">
-      <Content />
-    </div>
-    <SourceReferences sources={post.data.sources} />
-    <div class="mt-10 flex flex-wrap gap-2 font-mono text-xs text-[#94A3B8]">
-      {post.data.tags.map((tag) => <span class="border border-[#262A34] px-2 py-1">#{tag}</span>)}
-    </div>
-    </article>
-  )}
+  <section class="mx-auto max-w-[680px]" aria-labelledby="withdrawn-title">
+    <p class="font-mono text-xs uppercase tracking-wider text-amber">Withdrawn · Legacy URL retained</p>
+    <h1 id="withdrawn-title" class="mt-5 font-serif text-4xl leading-tight text-ink">This sample entry is not published</h1>
+    <p class="mt-5 font-serif text-lg leading-8 text-muted">The earlier illustrative text did not have documented source references and has been withdrawn. It should not be treated as intelligence or factual reporting.</p>
+    <a class="mt-8 inline-block font-mono text-xs text-amber hover:text-ink" href="/intelligence">Return to intelligence</a>
+  </section>
 </BaseLayout>

@@ -5,14 +5,19 @@ import EmptyState from '../components/EmptyState.astro';
 import FeaturedArticleCard from '../components/FeaturedArticleCard.astro';
 import IntelligenceCard from '../components/IntelligenceCard.astro';
 import NewsletterIntroduction from '../components/NewsletterIntroduction.astro';
+import ResearchDossierCard from '../components/ResearchDossierCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import { categories } from '../lib/categories';
-import { getCollection } from 'astro:content';
+import { getPublishedContent } from '../lib/content';
+import { getContentUrl } from '../lib/content-utils';
 
-const posts = (await getCollection('posts'))
-  .filter(({ data }) => data.status === 'published')
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const featuredPost = posts[0];
+const posts = await getPublishedContent();
+const featuredPost = posts.find(({ data }) => data.isFeatured);
+const briefs = posts.filter(({ data }) =>
+  ['intelligence-brief', 'strategic-analysis'].includes(data.contentType),
+);
+const dossiers = posts.filter(({ data }) => data.contentType === 'research-dossier');
+const signals = posts.filter(({ data }) => data.contentType === 'emerging-signal');
 const categoryCounts = new Map(
   categories.map((category) => [
     category.name,
@@ -34,14 +39,14 @@ const categoryCounts = new Map(
   <section class="mb-14" aria-labelledby="featured-intelligence">
     <SectionHeading title="Featured intelligence" />
     {featuredPost
-      ? <FeaturedArticleCard title={featuredPost.data.title} summary={featuredPost.data.executiveSummary} category={featuredPost.data.category} date={featuredPost.data.date} href={`/intelligence/${featuredPost.id.replace(/\.md$/, '')}`} />
+      ? <FeaturedArticleCard title={featuredPost.data.title} summary={featuredPost.data.executiveSummary ?? featuredPost.data.summary} category={featuredPost.data.category} date={featuredPost.data.publicationDate} href={getContentUrl(featuredPost.data.contentType, featuredPost.slug)} />
       : <EmptyState title="No featured intelligence yet" message="There are no source-verified intelligence briefs available to feature." href="/intelligence" linkLabel="Browse intelligence" />}
   </section>
 
   <section class="mb-14" aria-labelledby="latest-intelligence-briefs">
     <SectionHeading title="Latest intelligence briefs" href="/intelligence" linkLabel="All intelligence" />
-    {posts.length > 0
-      ? <div class="space-y-4">{posts.map((post) => <IntelligenceCard title={post.data.title} summary={post.data.executiveSummary} category={post.data.category} date={post.data.date} href={`/intelligence/${post.id.replace(/\.md$/, '')}`} />)}</div>
+    {briefs.length > 0
+      ? <div class="space-y-4">{briefs.map((post) => <IntelligenceCard title={post.data.title} summary={post.data.executiveSummary ?? post.data.summary} category={post.data.category} date={post.data.publicationDate} href={getContentUrl(post.data.contentType, post.slug)} />)}</div>
       : <EmptyState title="No published briefs" message="The research archive is empty while source material and editorial review are completed. No illustrative or unverified entries are presented as intelligence." href="/methodology" linkLabel="Read the methodology" />}
   </section>
 
@@ -57,12 +62,16 @@ const categoryCounts = new Map(
 
   <section class="mb-14" aria-labelledby="research-dossiers">
     <SectionHeading title="Research dossiers" href="/research" linkLabel="Research desk" />
-    <EmptyState title="No dossiers published" message="There are no completed, source-reviewed research dossiers available yet." href="/research" linkLabel="About research dossiers" />
+    {dossiers.length > 0
+      ? <div class="space-y-4">{dossiers.map(({ data, slug }) => <ResearchDossierCard title={data.title} summary={data.executiveSummary ?? data.summary} href={getContentUrl(data.contentType, slug)} {...(data.modifiedDate ? { updated: data.modifiedDate } : {})} />)}</div>
+      : <EmptyState title="No dossiers published" message="There are no completed, source-reviewed research dossiers available yet." href="/research" linkLabel="About research dossiers" />}
   </section>
 
   <section class="mb-14" aria-labelledby="emerging-signals">
-    <SectionHeading title="Emerging signals" />
-    <EmptyState title="No signals are being reported" message="Signal monitoring is not active. This section will only show developments supported by a documented source and review." />
+    <SectionHeading title="Emerging signals" href="/signals" linkLabel="Signal archive" />
+    {signals.length > 0
+      ? <div class="space-y-4">{signals.map(({ data, slug }) => <IntelligenceCard title={data.title} summary={data.executiveSummary ?? data.summary} category={data.category} date={data.publicationDate} href={getContentUrl(data.contentType, slug)} />)}</div>
+      : <EmptyState title="No signals are being reported" message="Signal monitoring is not active. This section will only show developments supported by a documented source and review." />}
   </section>
 
   <section class="mb-14">

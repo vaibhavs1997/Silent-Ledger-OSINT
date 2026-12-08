@@ -2,10 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EconomicIndicatorCard from '../components/EconomicIndicatorCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import IntelligenceCard from '../components/IntelligenceCard.astro';
 import metrics from '../../public/data/metrics.json';
 import { parseMetrics } from '../lib/metrics';
+import { getPublishedContent } from '../lib/content';
+import { getContentUrl } from '../lib/content-utils';
 
 const parsedMetrics = parseMetrics(metrics);
+const insights = (await getPublishedContent()).filter(({ data }) => data.contentType === 'data-insight');
 ---
 
 <BaseLayout
@@ -25,7 +29,32 @@ const parsedMetrics = parseMetrics(metrics);
   <section aria-labelledby="sample-indicator-records">
     <SectionHeading title="Sample indicator records" />
     <div class="grid gap-4 md:grid-cols-3">
-      {parsedMetrics.map((metric) => <EconomicIndicatorCard {...metric} />)}
+      {parsedMetrics.map((metric) => (
+        <EconomicIndicatorCard
+          label={metric.label}
+          value={metric.value}
+          source={metric.source}
+          {...(metric.unit ? { unit: metric.unit } : {})}
+        />
+      ))}
     </div>
+  </section>
+  <section class="mt-12" aria-labelledby="published-data-insights">
+    <SectionHeading title="Published data insights" />
+    {insights.length > 0 ? (
+      <div class="space-y-4">
+        {insights.map(({ data, slug }) => (
+          <IntelligenceCard
+            title={data.title}
+            summary={data.executiveSummary ?? data.summary}
+            category={data.category}
+            date={data.publicationDate}
+            href={getContentUrl(data.contentType, slug)}
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="font-serif leading-7 text-muted">No source-verified data insights have been published.</p>
+    )}
   </section>
 </BaseLayout>

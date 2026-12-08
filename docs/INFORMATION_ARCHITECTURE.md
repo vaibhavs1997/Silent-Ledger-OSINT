@@ -8,9 +8,16 @@
 │   └── [slug]/              Published intelligence detail
 ├── categories/
 │   └── [slug]/              Centralized category listings
-├── vault/                   Demonstration indicator records
-├── research/                Dossier availability and standards
-├── archive/                 Chronological published intelligence
+├── vault/                   Demonstration indicators and published data insights
+│   └── [slug]/              Published data insight
+├── research/                Published dossiers and standards
+│   └── [slug]/              Published dossier
+├── archive/                 Paginated chronological publication archive
+│   └── [page]/              Later archive pages
+├── signals/                 Emerging signal index and detail pages
+│   └── [slug]/
+├── tags/
+│   └── [tag]/               Published content by tag
 ├── newsletter/              Status only; no subscription collection
 ├── about/
 ├── methodology/             Draft; stakeholder approval required
@@ -26,12 +33,12 @@ The route inventory, indexability, and legacy URLs are recorded in `ROUTE_INVENT
 
 ## Initial categories
 
-| Category | Stable slug |
-|---|---|
-| Geopolitics & Strategy | `geopolitics-strategy` |
-| Global Economy & Trade | `global-economy-trade` |
+| Category                         | Stable slug                      |
+| -------------------------------- | -------------------------------- |
+| Geopolitics & Strategy           | `geopolitics-strategy`           |
+| Global Economy & Trade           | `global-economy-trade`           |
 | Technology & Strategic Resources | `technology-strategic-resources` |
-| India & South Asia | `india-south-asia` |
+| India & South Asia               | `india-south-asia`               |
 
 Category definitions live in `src/lib/categories.ts` and are reused by the content schema, pages, navigation, and footer.
 
@@ -52,6 +59,7 @@ No URL normalization or redirects were introduced. See `ROUTE_INVENTORY.md` for 
 - Breadcrumbs appear on interior pages and emit `BreadcrumbList` JSON-LD.
 - Draft policy pages remain accessible by direct route for stakeholder review but are `noindex` and omitted from the sitemap.
 - Intelligence detail routes are generated only for published content. The listing and archive show explicit empty states until verified material is available.
+- All five content types use the same schema and publication gate; each type has a stable route namespace. Tag, category, and related-content discovery uses only eligible published entries.
 
 ## Phase 2 dependencies
 
@@ -61,4 +69,6 @@ Audience-growth features remain deferred. No search, newsletter subscription, co
 
 - Do not present illustrative or unverified material as intelligence.
 - Exclude draft and withdrawn entries from public listings and sitemap.
+- Public content requires editorial approval metadata, source references, findings, and explicit limitations.
+- Astro derives the public slug from the content file; filename/frontmatter slugs should be treated as stable URLs.
 - Preserve existing public URLs unless an explicit redirect plan is approved.

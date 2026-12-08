@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import KeyFindings from './KeyFindings.astro';
+import RelatedContent from './RelatedContent.astro';
+import ResearchLimitations from './ResearchLimitations.astro';
+import RevisionHistory from './RevisionHistory.astro';
+import SectionHeading from './SectionHeading.astro';
+import ShareLinks from './ShareLinks.astro';
+import SourceReferences from './SourceReferences.astro';
+import TableOfContents from './TableOfContents.astro';
+import type { EditorialContent } from '../lib/content-schema';
+import type { EditorialRecord } from '../lib/content-utils';
+import { getContentUrl, getTagSlug } from '../lib/content-utils';
+import { siteUrl } from '../lib/env';
+
+interface Props {
+  data: EditorialContent;
+  slug: string;
+  headings: Array<{ depth: number; slug: string; text: string }>;
+  related: EditorialRecord[];
+  noindex?: boolean;
+}
+
+const { data, slug, headings, related, noindex = false } = Astro.props;
+const canonicalURL = new URL(getContentUrl(data.contentType, slug), siteUrl).href;
+const image = data.featuredImage ? new URL(data.featuredImage.src, siteUrl).href : undefined;
+const description = data.executiveSummary ?? data.summary;
+const sectionDetails = {
+  'intelligence-brief': { label: 'Intelligence', href: '/intelligence' },
+  'strategic-analysis': { label: 'Intelligence', href: '/intelligence' },
+  'research-dossier': { label: 'Research', href: '/research' },
+  'data-insight': { label: 'Data Vault', href: '/vault' },
+  'emerging-signal': { label: 'Emerging Signals', href: '/signals' },
+}[data.contentType];
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': data.contentType === 'research-dossier' ? 'Report' : 'Article',
+  headline: data.title,
+  description,
+  datePublished: data.publicationDate.toISOString(),
+  ...(data.modifiedDate ? { dateModified: data.modifiedDate.toISOString() } : {}),
+  ...(image ? { image: [image] } : {}),
+  author: { '@type': data.authorType, name: data.author },
+  articleSection: data.category,
+  keywords: data.tags,
+  mainEntityOfPage: canonicalURL,
+  isAccessibleForFree: data.access === 'free',
+};
+---
+
+<BaseLayout
+  title={`${data.title} · Silent Ledger OSINT`}
+  description={description}
+  canonicalURL={canonicalURL}
+  breadcrumbs={[{ label: sectionDetails.label, href: sectionDetails.href }, { label: data.title }]}
+  ogType="article"
+  noindex={noindex}
+  structuredData={articleJsonLd}
+  {...(image ? { image } : {})}
+>
+  <article class="mx-auto max-w-[760px]">
+    <header>
+      <p class="font-mono text-xs uppercase tracking-wider text-amber">{data.category} · {data.publicationDate.toISOString().slice(0, 10)}</p>
+      <h1 class="mt-5 font-serif text-4xl leading-tight text-ink md:text-5xl">{data.title}</h1>
+      <p class="mt-4 font-serif text-lg leading-8 text-muted">{description}</p>
+      <div class="mt-5 flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs text-muted">
+        <span>BY {data.author}</span>
+        <span>{data.readingTimeMinutes} MIN READ</span>
+        <span>CONFIDENCE: {data.confidenceLevel}</span>
+        {data.modifiedDate && <span>UPDATED {data.modifiedDate.toISOString().slice(0, 10)}</span>}
+      </div>
+      {data.isSponsored && data.sponsorshipDisclosure && (
+        <aside class="mt-5 border-l-2 border-amber bg-surface px-4 py-3" role="note">
+          <p class="font-mono text-xs uppercase text-amber">Sponsored research</p>
+          <p class="mt-2 font-serif leading-7 text-ink">{data.sponsorshipDisclosure}</p>
+        </aside>
+      )}
+      {data.featuredImage && (
+        <figure class="mt-8">
+          <img class="h-auto w-full" src={data.featuredImage.src} alt={data.featuredImage.alt} />
+          <figcaption class="mt-2 font-mono text-xs text-muted">{data.featuredImage.alt}</figcaption>
+        </figure>
+      )}
+    </header>
+
+    <section class="my-8 border-l-2 border-amber bg-surface px-5 py-4" aria-labelledby="executive-summary">
+      <h2 id="executive-summary" class="font-mono text-xs uppercase tracking-[0.2em] text-amber">Executive summary</h2>
+      <p class="mt-2 font-serif leading-7 text-ink">{description}</p>
+    </section>
+
+    <KeyFindings findings={data.keyFindings} />
+    <TableOfContents headings={headings} />
+
+    <div class="overflow-x-auto">
+      <div class="prose prose-invert max-w-none prose-headings:font-serif prose-headings:text-ink prose-p:font-serif prose-p:leading-7 prose-p:text-ink prose-a:text-amber prose-figure:my-8 prose-figcaption:text-muted prose-table:font-mono prose-th:text-ink prose-td:text-muted">
+        <slot />
+      </div>
+    </div>
+
+    <ResearchLimitations limitations={data.researchLimitations} />
+    <SourceReferences sources={data.sources} />
+    <RevisionHistory revisions={data.revisionHistory} />
+
+    <section class="mt-8" aria-label="Article tags">
+      <SectionHeading title="Topics" />
+      <ul class="flex flex-wrap gap-2 font-mono text-xs text-muted">
+        {data.tags.filter((tag) => getTagSlug(tag)).map((tag) => (
+          <li><a class="border border-border px-2 py-1 hover:border-amber hover:text-amber" href={`/tags/${getTagSlug(tag)}`}>#{tag}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <RelatedContent entries={related} />
+    <ShareLinks title={data.title} url={canonicalURL} />
+  </article>
+</BaseLayout>

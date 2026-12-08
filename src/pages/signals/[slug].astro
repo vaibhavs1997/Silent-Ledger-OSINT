@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import EditorialArticle from '../../components/EditorialArticle.astro';
+import { getPublishedContent } from '../../lib/content';
+import { getRelatedContent } from '../../lib/content-utils';
+
+export async function getStaticPaths() {
+  const entries = (await getPublishedContent()).filter(
+    ({ data }) => data.contentType === 'emerging-signal',
+  );
+  return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const related = getRelatedContent(entry, await getPublishedContent());
+---
+
+<EditorialArticle data={entry.data} slug={entry.slug} headings={headings} related={related}>
+  <Content />
+</EditorialArticle>

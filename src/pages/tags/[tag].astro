@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import IntelligenceCard from '../../components/IntelligenceCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { getPublishedContent } from '../../lib/content';
+import { getContentUrl, getTagSlug } from '../../lib/content-utils';
+
+export async function getStaticPaths() {
+  const entries = await getPublishedContent();
+  const tags = new Map<string, string>();
+  for (const { data } of entries) {
+    for (const tag of data.tags) {
+      const slug = getTagSlug(tag);
+      if (slug) tags.set(slug, tag);
+    }
+  }
+  return Array.from(tags, ([slug, tag]) => ({
+    params: { tag: slug },
+    props: { tag, entries: entries.filter(({ data }) => data.tags.some((item) => getTagSlug(item) === slug)) },
+  }));
+}
+
+const { tag, entries } = Astro.props;
+---
+
+<BaseLayout
+  title={`Topic: ${tag} · Silent Ledger OSINT`}
+  description={`Published, source-verified research tagged ${tag}.`}
+  breadcrumbs={[{ label: 'Intelligence', href: '/intelligence' }, { label: tag }]}
+>
+  <header class="mb-10">
+    <p class="font-mono text-xs uppercase tracking-[0.3em] text-amber">Topic filter</p>
+    <h1 class="mt-5 font-serif text-5xl text-ink">#{tag}</h1>
+  </header>
+  <section aria-labelledby="topic-entries">
+    <SectionHeading title="Matching publications" />
+    {entries.length ? (
+      <div class="space-y-4">
+        {entries.map(({ data, slug }) => (
+          <IntelligenceCard
+            title={data.title}
+            summary={data.executiveSummary ?? data.summary}
+            category={data.category}
+            date={data.publicationDate}
+            href={getContentUrl(data.contentType, slug)}
+          />
+        ))}
+      </div>
+    ) : (
+      <EmptyState title="No matching publications" message="No published material is available for this topic." />
+    )}
+  </section>
+</BaseLayout>
