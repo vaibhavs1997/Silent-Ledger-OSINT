@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExecSummary from '../../components/ExecSummary.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${post.data.title} · Silent Ledger OSINT`}>
+  <article class="mx-auto max-w-[680px]">
+    <p class="font-mono text-xs uppercase tracking-wider text-[#D97706]">{post.data.category} · {post.data.date.toISOString().slice(0, 10)}</p>
+    <h1 class="mt-5 font-serif text-4xl leading-tight text-[#E2E8F0]">{post.data.title}</h1>
+    <ExecSummary summary={post.data.executiveSummary} />
+    <div class="prose prose-invert prose-headings:font-serif prose-p:font-serif prose-p:text-[#E2E8F0] prose-a:text-[#D97706]">
+      <Content />
+    </div>
+    <div class="mt-10 flex flex-wrap gap-2 font-mono text-xs text-[#94A3B8]">
+      {post.data.tags.map((tag) => <span class="border border-[#262A34] px-2 py-1">#{tag}</span>)}
+    </div>
+  </article>
+</BaseLayout>

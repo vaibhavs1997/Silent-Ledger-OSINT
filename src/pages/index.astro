@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MetricCard from '../components/MetricCard.astro';
+import { getCollection } from 'astro:content';
+import metrics from '../../public/data/metrics.json';
+
+const posts = (await getCollection('posts')).filter(({ data }) => data.status === 'published').sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="The Briefing · Silent Ledger OSINT">
+  <section class="mb-14">
+    <p class="font-mono text-xs uppercase tracking-[0.3em] text-[#D97706]">Issue 001 · 08 December 2026</p>
+    <h1 class="mt-5 max-w-3xl font-serif text-5xl leading-tight text-[#E2E8F0]">The Briefing</h1>
+    <p class="mt-5 max-w-2xl font-serif text-lg leading-8 text-[#94A3B8]">Objective intelligence on the systems, signals, and strategic pressures reshaping the world.</p>
+  </section>
+
+  <section class="mb-14 grid gap-4 md:grid-cols-3" aria-label="Key indicators">
+    {metrics.map((metric) => <MetricCard {...metric} />)}
+  </section>
+
+  <section>
+    <div class="mb-5 flex items-center justify-between border-b border-[#262A34] pb-3">
+      <h2 class="font-mono text-sm uppercase tracking-[0.2em] text-[#E2E8F0]">Latest Briefs</h2>
+      <span class="font-mono text-xs text-[#94A3B8]">{posts.length.toString().padStart(2, '0')} FILES</span>
+    </div>
+    <div class="space-y-4">
+      {posts.map((post) => (
+        <a href={`/briefs/${post.id}`} class="block border border-[#262A34] bg-[#161920] p-5 hover:border-[#D97706]">
+          <p class="font-mono text-xs text-[#D97706]">{post.data.category} · {post.data.date.toISOString().slice(0, 10)}</p>
+          <h3 class="mt-3 font-serif text-2xl text-[#E2E8F0]">{post.data.title}</h3>
+          <p class="mt-2 max-w-3xl font-serif leading-7 text-[#94A3B8]">{post.data.executiveSummary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
