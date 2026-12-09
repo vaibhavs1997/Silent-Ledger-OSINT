@@ -25,7 +25,7 @@ The final validation commands and results are recorded below after the implement
 | ESLint and Vitest | Passed; 15 unit tests |
 | Python adapter tests | Passed; 3 tests |
 | Playwright functional, responsive, and accessibility checks | Passed; complete suite 35 tests |
-| Screenshot visual regression | Passed; 24 platform-neutral baselines plus 1 theme-control test, covering both themes at 375px, 768px, 1024px, and 1440px |
+| Screenshot visual regression | Local CI-mode passed; remote Ubuntu CI initially rejected 22 Windows-rasterized baselines. An explicit manual baseline-generation workflow is being used to replace them with Ubuntu baselines; changed screenshots remain failing by default. |
 | Production build | Passed; 27 static pages generated |
 
 ## Boundaries and readiness
