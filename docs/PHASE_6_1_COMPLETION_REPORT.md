@@ -20,9 +20,13 @@ Implementation and local validation are complete for stakeholder review. No comm
 | Formatting, typecheck, Astro check, lint, unit tests | Passed; 15 unit tests passed. |
 | Python adapter tests | Passed; 3 tests passed, with the existing requests dependency warning only. |
 | Playwright functional suite | Passed; 13 tests passed, including canonical host, RSS, robots, and draft safeguards. |
-| Visual regression suite | Existing Linux baselines cannot be compared faithfully on this Windows runner. The visual test now blocks remote font variability, waits for fonts, and settles before screenshots; thresholds and baseline acceptance remain unchanged. CI rerun is required after stakeholder-approved push. |
+| Visual regression suite | Remote CI run 48301586808 failed: 40 screenshots differed after external fonts were blocked; local Windows cannot compare reliably against Linux snapshots. This identifies renderer/font mismatch as systemic. No thresholds were weakened and no screenshots were auto-accepted. The updated run after push is being checked. |
 | Production build and metadata guard | Passed with the canonical production default; the explicit `http://localhost:4321` build path was rejected by the environment schema before public pages were generated. |
-| Draft exclusion | Preserved and verified by the functional suite and existing publication-gate implementation; production build generated no draft routes or sitemap entries. |
+| Draft exclusion | Preserved and verified by the functional suite and existing publication-gate implementation; live sitemap and RSS contain no draft fixture. |
+
+## Live production verification
+
+Verified on `https://www.silentledger.co.in`: homepage, sitemap index, and RSS return HTTP 200. Canonical and Open Graph URLs use the `www.silentledger.co.in` host; structured data is generated from the same configured origin. Sitemap and RSS have no localhost URLs; RSS links to the canonical root and omits the draft fixture. The production sitemap at `/sitemap-0.xml` omits `/search`.
 
 ## Vercel scripts failure
 
