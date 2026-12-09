@@ -28,9 +28,8 @@ test('briefing homepage preserves the public experience', async ({ page }) => {
   await expect(page).toHaveTitle(/The Briefing/);
   await expect(page.getByRole('heading', { name: 'The Briefing' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No published briefs' })).toBeVisible();
-  await expect(
-    page.getByRole('heading', { name: 'No verified indicators available' }),
-  ).toBeVisible();
+  await expect(page.getByText('U.S. Treasury marketable debt average rate')).toBeVisible();
+  await expect(page.getByText('Verified snapshot').first()).toBeVisible();
   await expect(page.getByRole('link', { name: /The New Geography/ })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'VAULT', exact: true })).toHaveAttribute(
     'href',
@@ -53,6 +52,31 @@ test('existing public routes remain available', async ({ page }) => {
     page.getByRole('heading', { name: 'This sample entry is not published' }),
   ).toBeVisible();
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
+});
+
+test('Data Vault exposes verified details, history, filtering, and unavailable states', async ({
+  page,
+}) => {
+  await page.goto('/vault');
+  await expect(page.getByRole('heading', { name: 'Data Vault' })).toBeVisible();
+  await expect(page.getByText('India consumer price inflation')).toBeVisible();
+  await expect(page.getByText('Global Food Price Index')).toBeVisible();
+  await page.getByRole('link', { name: 'View indicator' }).first().click();
+  await expect(page.getByRole('heading', { name: /Treasury marketable/ })).toBeVisible();
+  await expect(page.getByRole('img', { name: /trend/i })).toBeVisible();
+  await expect(page.getByRole('table')).toBeVisible();
+  await page.getByLabel('Period').selectOption('5');
+  await expect(page.locator('[data-observation-row]:visible')).toHaveCount(5);
+
+  await page.goto('/vault?category=shipping-and-trade');
+  await expect(page.getByText('Baltic Dry Index')).toBeVisible();
+  await page
+    .locator('[data-indicator-card][data-category="shipping-and-trade"]')
+    .getByRole('link', { name: 'View indicator' })
+    .click();
+  await expect(
+    page.getByText('No redistribution licence or permission is available'),
+  ).toBeVisible();
 });
 
 test('draft entries are not publicly routable or listed', async ({ page }) => {

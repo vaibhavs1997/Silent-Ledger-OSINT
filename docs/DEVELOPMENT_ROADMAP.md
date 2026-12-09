@@ -34,7 +34,13 @@ Status: implementation and local validation complete in the current uncommitted 
 
 ## Phase 5 — live data and monitoring
 
-Status: not started. Requires approved data sources, licences, provenance, update cadence, and validation rules.
+Status: implemented locally; validation and stakeholder review remain required. No commit or push has been performed.
+
+- Approved Treasury and World Bank adapters with static JSON snapshots, source registry, validation gates, freshness states, historical charts, and CSV downloads where permitted.
+- FAO Food Price Index and Baltic Dry Index remain unavailable pending licensing and redistribution approval.
+- Scheduled refresh generates reviewed artifacts and preserves the last known good snapshot; it does not commit or push automatically.
+
+See `DATA_ARCHITECTURE.md`, `DATA_INGESTION_GUIDE.md`, `DATA_SOURCE_REGISTRY.md`, and `PHASE_5_COMPLETION_REPORT.md`.
 
 ## Phase 6 — newsletter subscriptions
 

@@ -1,20 +1,20 @@
 [
   {
-    "label": "Global Food Price Index",
-    "value": 118.4,
-    "unit": "pts",
-    "source": "Sample / FAO"
-  },
-  {
-    "label": "Baltic Dry Index",
-    "value": 1842,
-    "unit": "pts",
-    "source": "Sample / Baltic Exchange"
-  },
-  {
-    "label": "US 10Y Treasury Yield",
-    "value": 4.21,
+    "label": "U.S. Treasury marketable debt average rate",
+    "value": 3.625,
     "unit": "%",
-    "source": "Sample / Treasury"
+    "source": "U.S. Treasury Fiscal Data"
+  },
+  {
+    "label": "India consumer price inflation",
+    "value": 2.3988495418,
+    "unit": "%",
+    "source": "World Bank World Development Indicators"
+  },
+  {
+    "label": "Global Food Price Index",
+    "value": "Unavailable",
+    "unit": "",
+    "source": "FAO · licensing review pending"
   }
 ]

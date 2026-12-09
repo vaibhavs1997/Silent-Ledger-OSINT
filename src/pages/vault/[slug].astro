@@ -1,21 +1,213 @@
 ---
-import { render } from 'astro:content';
-import EditorialArticle from '../../components/EditorialArticle.astro';
-import { getPublishedContent } from '../../lib/content';
-import { getRelatedContent } from '../../lib/content-utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DataStatus from '../../components/DataStatus.astro';
+import TrendChart from '../../components/TrendChart.astro';
+import {
+  calculatePercentageChange,
+  formatIndicatorValue,
+  getIndicatorSource,
+  getLatestObservation,
+  isStale,
+  dataVault,
+} from '../../lib/data';
 
-export async function getStaticPaths() {
-  const entries = (await getPublishedContent()).filter(
-    ({ data }) => data.contentType === 'data-insight',
-  );
-  return entries.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+export function getStaticPaths() {
+  return dataVault.indicators.map((indicator) => ({
+    params: { slug: indicator.slug },
+    props: { indicator },
+  }));
 }
 
-const { entry } = Astro.props;
-const { Content, headings } = await render(entry);
-const related = getRelatedContent(entry, await getPublishedContent());
+const { indicator } = Astro.props;
+const source = getIndicatorSource(indicator);
+const latest = getLatestObservation(indicator);
+const previousChange = calculatePercentageChange(indicator);
+const status =
+  indicator.status === 'unavailable' ? 'unavailable' : isStale(indicator) ? 'stale' : 'available';
+const csv = indicator.observations
+  .map(({ period, value, retrievedAt }) => `${period},${value},${retrievedAt.toISOString()}`)
+  .join('\n');
+const csvHref = `data:text/csv;charset=utf-8,period,value,retrievedAt%0A${encodeURIComponent(csv)}`;
 ---
 
-<EditorialArticle data={entry.data} slug={entry.slug} headings={headings} related={related}>
-  <Content />
-</EditorialArticle>
+<BaseLayout
+  title={`${indicator.name} · Data Vault`}
+  description={indicator.description}
+  breadcrumbs={[{ label: 'Data Vault', href: '/vault' }, { label: indicator.shortName }]}
+>
+  <section class="mb-8">
+    <p class="font-mono text-xs uppercase tracking-[0.3em] text-amber">Data Vault indicator</p>
+    <h1 class="mt-5 max-w-3xl font-serif text-5xl text-ink">{indicator.name}</h1>
+    <p class="mt-4 max-w-3xl font-serif text-lg leading-8 text-muted">{indicator.description}</p>
+  </section>
+
+  <DataStatus
+    status={status}
+    {...latest ? { latestPeriod: latest.period, retrievedAt: latest.retrievedAt } : {}}
+    {...indicator.unavailableReason ? { unavailableReason: indicator.unavailableReason } : {}}
+  />
+
+  {
+    status !== 'unavailable' && latest ? (
+      <>
+        <section class="mt-8 grid gap-4 sm:grid-cols-3" aria-label="Latest indicator values">
+          <div class="border border-border bg-surface p-5">
+            <p class="font-mono text-xs uppercase tracking-wider text-muted">Latest value</p>
+            <p class="mt-3 font-mono text-3xl font-bold text-amber">
+              {formatIndicatorValue(latest.value, indicator.unit)} {indicator.unit}
+            </p>
+          </div>
+          <div class="border border-border bg-surface p-5">
+            <p class="font-mono text-xs uppercase tracking-wider text-muted">Frequency</p>
+            <p class="mt-3 font-mono text-xl font-bold text-ink">{indicator.frequency}</p>
+          </div>
+          <div class="border border-border bg-surface p-5">
+            <p class="font-mono text-xs uppercase tracking-wider text-muted">Change vs prior</p>
+            <p class="mt-3 font-mono text-xl font-bold text-ink">
+              {previousChange === undefined ? 'Not available' : `${previousChange.toFixed(2)}%`}
+            </p>
+          </div>
+        </section>
+
+        <section class="mt-10" aria-labelledby="historical-trend">
+          <div class="mb-4 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2
+                id="historical-trend"
+                class="font-mono text-sm uppercase tracking-[0.2em] text-ink"
+              >
+                Historical trend
+              </h2>
+              <p class="mt-2 text-sm text-muted">
+                Select a period to focus the observation table and chart.
+              </p>
+            </div>
+            <label class="font-mono text-xs uppercase tracking-wider text-muted">
+              Period
+              <select
+                class="ml-2 border border-border bg-surface px-3 py-2 text-ink"
+                data-period-select
+              >
+                <option value="all">All observations</option>
+                <option value="5">Last 5 observations</option>
+                <option value="10">Last 10 observations</option>
+              </select>
+            </label>
+          </div>
+          <TrendChart
+            observations={indicator.observations}
+            unit={indicator.unit}
+            label={indicator.name}
+          />
+          <div class="mt-6 overflow-x-auto">
+            <table
+              class="w-full min-w-[34rem] border-collapse text-left text-sm"
+              data-observation-table
+            >
+              <caption class="sr-only">Historical observations for {indicator.name}</caption>
+              <thead>
+                <tr class="border-b border-border font-mono text-xs uppercase tracking-wider text-muted">
+                  <th class="px-3 py-3">Period</th>
+                  <th class="px-3 py-3">Value</th>
+                  <th class="px-3 py-3">Retrieved</th>
+                </tr>
+              </thead>
+              <tbody>
+                {indicator.observations.toReversed().map((observation) => (
+                  <tr
+                    class="border-b border-border"
+                    data-observation-row
+                    data-period={observation.period}
+                  >
+                    <td class="px-3 py-3 font-mono">{observation.period}</td>
+                    <td class="px-3 py-3 font-mono">
+                      {formatIndicatorValue(observation.value, indicator.unit)} {indicator.unit}
+                    </td>
+                    <td class="px-3 py-3 text-muted">
+                      {observation.retrievedAt.toISOString().slice(0, 10)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </>
+    ) : null
+  }
+
+  <section class="mt-10 border-t border-border pt-6" aria-labelledby="source-methodology">
+    <h2 id="source-methodology" class="font-mono text-sm uppercase tracking-[0.2em] text-ink">
+      Source and methodology
+    </h2>
+    <p class="mt-4 max-w-3xl font-serif leading-7 text-muted">
+      {source.dataset}. {source.transformation}
+    </p>
+    <dl class="mt-5 grid gap-4 text-sm sm:grid-cols-2">
+      <div>
+        <dt class="font-mono text-xs uppercase tracking-wider text-muted">Publisher</dt><dd
+          class="mt-1 text-ink"
+        >
+          {source.publisher}
+        </dd>
+      </div>
+      <div>
+        <dt class="font-mono text-xs uppercase tracking-wider text-muted">License</dt><dd
+          class="mt-1 text-ink"
+        >
+          {source.license}
+        </dd>
+      </div>
+      <div>
+        <dt class="font-mono text-xs uppercase tracking-wider text-muted">Validation</dt><dd
+          class="mt-1 text-ink"
+        >
+          {source.validation.join('; ')}
+        </dd>
+      </div>
+      <div>
+        <dt class="font-mono text-xs uppercase tracking-wider text-muted">Official source</dt><dd
+          class="mt-1"
+        >
+          <a class="text-amber underline" href={source.sourceUrl}>{source.sourceUrl}</a>
+        </dd>
+      </div>
+    </dl>
+    {
+      indicator.status === 'available' && indicator.observations.length > 0 && (
+        <a
+          class="mt-6 inline-block border border-border px-4 py-3 font-mono text-xs uppercase tracking-wider text-amber"
+          href={csvHref}
+          download={`${indicator.slug}.csv`}
+        >
+          Download CSV
+        </a>
+      )
+    }
+  </section>
+
+  <script>
+    const select = document.querySelector<HTMLSelectElement>('[data-period-select]');
+    const rows = [...document.querySelectorAll<HTMLTableRowElement>('[data-observation-row]')];
+    const points = [...document.querySelectorAll<SVGCircleElement>('[data-chart-point]')];
+    const segments = [...document.querySelectorAll<SVGLineElement>('[data-chart-segment]')];
+    select?.addEventListener('change', () => {
+      const count = select.value === 'all' ? rows.length : Number(select.value);
+      const visiblePeriods = new Set(rows.slice(0, count).map((row) => row.dataset.period));
+      rows.forEach((row) => {
+        row.hidden = !visiblePeriods.has(row.dataset.period ?? '');
+      });
+      points.forEach((point) => {
+        if (visiblePeriods.has(point.dataset.period ?? '')) point.removeAttribute('display');
+        else point.setAttribute('display', 'none');
+      });
+      segments.forEach((segment) => {
+        const visible =
+          visiblePeriods.has(segment.dataset.period ?? '') &&
+          visiblePeriods.has(segment.dataset.nextPeriod ?? '');
+        if (visible) segment.removeAttribute('display');
+        else segment.setAttribute('display', 'none');
+      });
+    });
+  </script>
+</BaseLayout>

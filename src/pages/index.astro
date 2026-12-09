@@ -7,9 +7,17 @@ import IntelligenceCard from '../components/IntelligenceCard.astro';
 import NewsletterIntroduction from '../components/NewsletterIntroduction.astro';
 import ResearchDossierCard from '../components/ResearchDossierCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
+import DataIndicatorCard from '../components/DataIndicatorCard.astro';
 import { categories } from '../lib/categories';
 import { getPublishedContent } from '../lib/content';
 import { getContentUrl } from '../lib/content-utils';
+import {
+  formatIndicatorValue,
+  getIndicators,
+  getIndicatorSource,
+  getLatestObservation,
+  isStale,
+} from '../lib/data';
 
 const posts = await getPublishedContent();
 const featuredPost = posts.find(({ data }) => data.isFeatured);
@@ -18,6 +26,7 @@ const briefs = posts.filter(({ data }) =>
 );
 const dossiers = posts.filter(({ data }) => data.contentType === 'research-dossier');
 const signals = posts.filter(({ data }) => data.contentType === 'emerging-signal');
+const indicators = getIndicators();
 const categoryCounts = new Map(
   categories.map((category) => [
     category.name,
@@ -94,14 +103,37 @@ const categoryCounts = new Map(
   <section class="mb-14" aria-labelledby="global-economic-indicators">
     <SectionHeading
       title="Global economic indicators"
-      description="Only verified, provenance-backed data will be presented here."
+      description="Verified snapshots with source provenance; refreshed periodically, not real-time."
     />
-    <EmptyState
-      title="No verified indicators available"
-      message="The Data Vault currently contains demonstration values only. They are not current economic readings and are excluded from this briefing."
-      href="/vault"
-      linkLabel="View Data Vault disclosure"
-    />
+    <div class="grid gap-4 md:grid-cols-2">
+      {
+        indicators.slice(0, 2).map((indicator) => {
+          const latest = getLatestObservation(indicator);
+          const source = getIndicatorSource(indicator);
+          const status =
+            indicator.status === 'unavailable'
+              ? 'unavailable'
+              : isStale(indicator)
+                ? 'stale'
+                : 'available';
+          return (
+            <DataIndicatorCard
+              href={`/vault/${indicator.slug}`}
+              label={indicator.name}
+              value={latest ? formatIndicatorValue(latest.value, indicator.unit) : undefined}
+              unit={latest ? indicator.unit : undefined}
+              source={source.publisher}
+              status={status}
+              {...(latest ? { retrievedAt: latest.retrievedAt } : {})}
+            />
+          );
+        })
+      }
+    </div>
+    <a
+      class="mt-5 inline-block font-mono text-xs uppercase tracking-wider text-amber underline"
+      href="/vault">Browse the full Data Vault</a
+    >
   </section>
 
   <section class="mb-14" aria-labelledby="intelligence-categories">

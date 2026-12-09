@@ -1,0 +1,896 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-09T10:31:16Z",
+  "indicators": [
+    {
+      "id": "us-treasury-marketable-average-rate",
+      "slug": "us-treasury-marketable-average-rate",
+      "name": "U.S. Treasury marketable debt average rate",
+      "shortName": "Treasury marketable average rate",
+      "description": "Average interest rate reported for total marketable U.S. Treasury securities.",
+      "category": "monetary-conditions",
+      "unit": "%",
+      "frequency": "monthly",
+      "sourceId": "us-treasury-fiscal-data",
+      "status": "available",
+      "observations": [
+        {
+          "period": "2018-08-31",
+          "value": 2.337,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2018-09-30",
+          "value": 2.365,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2018-10-31",
+          "value": 2.402,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2018-11-30",
+          "value": 2.429,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2018-12-31",
+          "value": 2.455,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2019-01-31",
+          "value": 2.479,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2019-02-28",
+          "value": 2.488,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2019-03-31",
+          "value": 2.501,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2019-04-30",
+          "value": 2.507,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2019-05-31",
+          "value": 2.508,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2019-06-30",
+          "value": 2.507,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2019-07-31",
+          "value": 2.492,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2019-08-31",
+          "value": 2.463,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2019-09-30",
+          "value": 2.436,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2019-10-31",
+          "value": 2.404,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2019-11-30",
+          "value": 2.378,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2019-12-31",
+          "value": 2.36,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2020-01-31",
+          "value": 2.344,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2020-02-29",
+          "value": 2.32,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2020-03-31",
+          "value": 2.213,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2020-04-30",
+          "value": 1.964,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2020-05-31",
+          "value": 1.843,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2020-06-30",
+          "value": 1.753,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2020-07-31",
+          "value": 1.714,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2020-08-31",
+          "value": 1.661,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2020-09-30",
+          "value": 1.635,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2020-10-31",
+          "value": 1.625,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2020-11-30",
+          "value": 1.583,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2020-12-31",
+          "value": 1.552,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2021-01-31",
+          "value": 1.541,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2021-02-28",
+          "value": 1.512,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2021-03-31",
+          "value": 1.499,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2021-04-30",
+          "value": 1.491,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2021-05-31",
+          "value": 1.485,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2021-06-30",
+          "value": 1.472,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2021-07-31",
+          "value": 1.476,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2021-08-31",
+          "value": 1.458,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2021-09-30",
+          "value": 1.47,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2021-10-31",
+          "value": 1.455,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2021-11-30",
+          "value": 1.437,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2021-12-31",
+          "value": 1.432,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2022-01-31",
+          "value": 1.424,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2022-02-28",
+          "value": 1.436,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2022-03-31",
+          "value": 1.482,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2022-04-30",
+          "value": 1.528,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2022-05-31",
+          "value": 1.607,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2022-06-30",
+          "value": 1.693,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2022-07-31",
+          "value": 1.777,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2022-08-31",
+          "value": 1.886,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2022-09-30",
+          "value": 1.994,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2022-10-31",
+          "value": 2.104,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2022-11-30",
+          "value": 2.237,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2022-12-31",
+          "value": 2.32,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2023-01-31",
+          "value": 2.434,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2023-02-28",
+          "value": 2.519,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2023-03-31",
+          "value": 2.576,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2023-04-30",
+          "value": 2.6,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2023-05-31",
+          "value": 2.691,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2023-06-30",
+          "value": 2.792,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2023-07-31",
+          "value": 2.873,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2023-08-31",
+          "value": 2.962,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2023-09-30",
+          "value": 3.016,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2023-10-31",
+          "value": 3.096,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2023-11-30",
+          "value": 3.155,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2023-12-31",
+          "value": 3.174,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2024-01-31",
+          "value": 3.211,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2024-02-29",
+          "value": 3.259,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2024-03-31",
+          "value": 3.277,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2024-04-30",
+          "value": 3.297,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2024-05-31",
+          "value": 3.334,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2024-06-30",
+          "value": 3.344,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2024-07-31",
+          "value": 3.391,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2024-08-31",
+          "value": 3.415,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2024-09-30",
+          "value": 3.392,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2024-10-31",
+          "value": 3.363,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2024-11-30",
+          "value": 3.355,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2024-12-31",
+          "value": 3.336,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2025-01-31",
+          "value": 3.337,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2025-02-28",
+          "value": 3.346,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2025-03-31",
+          "value": 3.347,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2025-04-30",
+          "value": 3.354,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2025-05-31",
+          "value": 3.362,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2025-06-30",
+          "value": 3.375,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2025-07-31",
+          "value": 3.399,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2025-08-31",
+          "value": 3.415,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2025-09-30",
+          "value": 3.406,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2025-10-31",
+          "value": 3.393,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2025-11-30",
+          "value": 3.382,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2025-12-31",
+          "value": 3.362,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2026-01-31",
+          "value": 3.348,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2026-02-28",
+          "value": 3.355,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2026-03-31",
+          "value": 3.365,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2026-04-30",
+          "value": 3.373,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2026-05-31",
+          "value": 3.386,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2026-06-30",
+          "value": 3.411,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2026-07-31",
+          "value": 3.443,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2026-08-31",
+          "value": 3.475,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2026-09-30",
+          "value": 3.518,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2026-10-31",
+          "value": 3.57,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2026-11-30",
+          "value": 3.625,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        }
+      ],
+      "staleAfterDays": 120
+    },
+    {
+      "id": "india-consumer-price-inflation",
+      "slug": "india-consumer-price-inflation",
+      "name": "India consumer price inflation",
+      "shortName": "India CPI inflation",
+      "description": "Annual percentage change in consumer prices for India.",
+      "category": "food-and-agriculture",
+      "unit": "%",
+      "frequency": "annual",
+      "sourceId": "world-bank-wdi",
+      "status": "available",
+      "observations": [
+        {
+          "period": "1960",
+          "value": 1.7798778467739,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1961",
+          "value": 1.69521293914432,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1962",
+          "value": 3.63221497106987,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1963",
+          "value": 2.94616135685225,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1964",
+          "value": 13.3552611508153,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1965",
+          "value": 9.47475859170695,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1966",
+          "value": 10.801848348934,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1967",
+          "value": 13.0622024777969,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1968",
+          "value": 3.23741242627507,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1969",
+          "value": -0.584136610466281,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1970",
+          "value": 5.09226161997544,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1971",
+          "value": 3.07993868406546,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1972",
+          "value": 6.44209746158234,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1973",
+          "value": 16.9408159791736,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1974",
+          "value": 28.5987340775089,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1975",
+          "value": 5.74843029767442,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1976",
+          "value": -7.6339476339288,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1977",
+          "value": 8.30747009171166,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1978",
+          "value": 2.52304875695178,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1979",
+          "value": 6.27568336762337,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1980",
+          "value": 11.3460734795095,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1981",
+          "value": 13.1125468976419,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1982",
+          "value": 7.89074279377487,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1983",
+          "value": 11.8680812986733,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1984",
+          "value": 8.31890711860072,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1985",
+          "value": 5.55642423236554,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1986",
+          "value": 8.72972072702581,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1987",
+          "value": 8.80112581251833,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1988",
+          "value": 9.38347186185335,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1989",
+          "value": 7.07428002942296,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1990",
+          "value": 8.97123250273255,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1991",
+          "value": 13.8702461773683,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1992",
+          "value": 11.7878170418133,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1993",
+          "value": 6.32689048779867,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1994",
+          "value": 10.2479355556118,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1995",
+          "value": 10.2248861637545,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1996",
+          "value": 8.97715233826452,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1997",
+          "value": 7.16425211462721,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1998",
+          "value": 13.2308389767977,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "1999",
+          "value": 4.66982038037589,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2000",
+          "value": 4.0094359104519,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2001",
+          "value": 3.77929312235637,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2002",
+          "value": 4.29715203929561,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2003",
+          "value": 3.80585899528852,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2004",
+          "value": 3.76725173477517,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2005",
+          "value": 4.24634362031923,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2006",
+          "value": 5.79652337561633,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2007",
+          "value": 6.37288135593231,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2008",
+          "value": 8.34926704907574,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2009",
+          "value": 10.8823529411764,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2010",
+          "value": 11.9893899204244,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2011",
+          "value": 8.9117933648336,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2012",
+          "value": 9.47899691419792,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2013",
+          "value": 10.0178784746104,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2014",
+          "value": 6.66565671867899,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2015",
+          "value": 4.90697344127249,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2016",
+          "value": 4.94821634062134,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2017",
+          "value": 3.32817337461304,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2018",
+          "value": 3.93882646691642,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2019",
+          "value": 3.72950573539123,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2020",
+          "value": 6.62343677628529,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2021",
+          "value": 5.13140747176363,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2022",
+          "value": 6.69903414079857,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2023",
+          "value": 5.64914318907925,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2024",
+          "value": 4.9530355097366,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        },
+        {
+          "period": "2025",
+          "value": 2.39884954182294,
+          "retrievedAt": "2026-12-09T10:31:16Z"
+        }
+      ],
+      "staleAfterDays": 800
+    },
+    {
+      "id": "global-food-price-index",
+      "slug": "global-food-price-index",
+      "name": "Global Food Price Index",
+      "shortName": "Global food price index",
+      "description": "FAO benchmark under licensing review; no observations are displayed until redistribution permission is confirmed.",
+      "category": "food-and-agriculture",
+      "unit": "index points",
+      "frequency": "monthly",
+      "sourceId": "fao-food-price-monitoring",
+      "status": "unavailable",
+      "observations": [],
+      "staleAfterDays": 90,
+      "unavailableReason": "Dataset-level commercial and redistribution terms have not been approved."
+    },
+    {
+      "id": "baltic-dry-index",
+      "slug": "baltic-dry-index",
+      "name": "Baltic Dry Index",
+      "shortName": "Baltic Dry Index",
+      "description": "Baltic Exchange benchmark withheld because public redistribution requires a licence.",
+      "category": "shipping-and-trade",
+      "unit": "index points",
+      "frequency": "daily",
+      "sourceId": "baltic-exchange",
+      "status": "unavailable",
+      "observations": [],
+      "staleAfterDays": 7,
+      "unavailableReason": "No redistribution licence or permission is available for this project."
+    }
+  ]
+}

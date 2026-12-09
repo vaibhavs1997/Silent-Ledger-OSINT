@@ -7,7 +7,7 @@ An editorial intelligence dossier built with Astro and Tailwind CSS. The project
 - Astro with static site generation
 - Tailwind CSS with `@tailwindcss/typography`
 - Astro Content Collections with Zod frontmatter validation
-- Python data-fetching stub for scheduled indicator updates
+- Python adapters for approved scheduled indicator updates with validation and last-known-good preservation
 
 ## Local development
 
@@ -57,4 +57,4 @@ Allowed categories are `Geopolitics & Strategy`, `Economic Warfare`, and `Histor
 
 ## Data automation
 
-The scheduled GitHub Actions workflow runs `scripts/fetch_data.py` every 24 hours. The script is currently a stub and writes no external data yet; indicators are represented by the sample file at `public/data/metrics.json`.
+The scheduled GitHub Actions workflow runs `scripts/fetch_data.py` every 24 hours. It fetches approved Treasury and World Bank data into a validated static snapshot, uploads the candidate snapshot/report as an artifact, and does not commit or push automatically. Restricted or unapproved indicators remain unavailable.

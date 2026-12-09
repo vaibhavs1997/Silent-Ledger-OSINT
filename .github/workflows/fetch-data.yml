@@ -8,10 +8,22 @@ on:
 jobs:
   fetch-data:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
       - run: pip install -r scripts/requirements.txt
+      - run: python -m unittest discover -s scripts/tests
       - run: python scripts/fetch_data.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: data-vault-refresh-${{ github.run_id }}
+          path: |
+            public/data/data-vault.json
+            scripts/reports/ingestion-report.json
+          if-no-files-found: error
+          retention-days: 14

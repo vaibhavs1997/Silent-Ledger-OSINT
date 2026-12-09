@@ -9,7 +9,7 @@
 | `/intelligence/[slug]` | Intelligence detail  | Generated only for published content; no eligible entries currently exist.        |
 | `/categories`          | Categories           | Indexed; lists the four initial categories.                                       |
 | `/categories/[slug]`   | Category details     | Indexed; valid initial slugs render; content empty until briefs are published.    |
-| `/vault`               | Data Vault           | Indexed; fixture values are labelled demonstration-only.                          |
+| `/vault`               | Data Vault           | Indexed; verified snapshots, source-linked historical observations, and explicit unavailable/stale states. |
 | `/research`            | Research dossiers    | Indexed; no published dossiers or commercial controls.                            |
 | `/archive`             | Intelligence archive | Indexed; empty until source-reviewed content is published.                        |
 | `/newsletter`          | Newsletter status    | Indexed; informational page only, no signup or email collection.                  |
@@ -28,7 +28,7 @@
 | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | `/`                                     | Preserved as The Briefing.                                                                                            |
 | `/briefs/supply-chain-fragmentation.md` | Preserved as a noindex withdrawal notice; excluded from sitemap because the sample content has no documented sources. |
-| `/vault`                                | Preserved; values clearly labelled as fixtures, not current indicators.                                               |
+| `/vault`                                | Preserved; verified snapshots are periodically refreshed and clearly distinguished from real-time data.             |
 | `/about`                                | Preserved.                                                                                                            |
 | `/data/metrics.json`                    | Preserved as the existing sample JSON resource.                                                                       |
 | `/robots.txt`                           | Preserved and points to the generated sitemap index.                                                                  |

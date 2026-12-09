@@ -1,0 +1,29 @@
+---
+interface Props {
+  status: 'available' | 'stale' | 'unavailable';
+  latestPeriod?: string;
+  retrievedAt?: Date;
+  unavailableReason?: string;
+}
+
+const { status, latestPeriod, retrievedAt, unavailableReason } = Astro.props;
+const labels = {
+  available: 'Verified snapshot',
+  stale: 'Stale snapshot',
+  unavailable: 'Unavailable',
+};
+---
+
+<aside class="border-l-2 border-amber bg-surface px-5 py-4" role="status">
+  <p class="font-mono text-xs uppercase tracking-wider text-amber">{labels[status]}</p>
+  {
+    status === 'unavailable' ? (
+      <p class="mt-2 font-serif leading-7 text-ink">{unavailableReason}</p>
+    ) : (
+      <p class="mt-2 font-serif leading-7 text-ink">
+        Latest period: {latestPeriod}. Retrieved {retrievedAt?.toISOString().slice(0, 10)}. This is
+        periodically refreshed data, not real-time.
+      </p>
+    )
+  }
+</aside>

@@ -7,7 +7,7 @@
 - A single publication gate requires published status, completed publication/corrections stage, source references, explicit approval, free access, and any required sponsorship disclosure. Only eligible content generates public routes and listings.
 - Content-specific detail routes, tag filtering, category filtering, related content, and a paginated archive use Astro's generated content slug. Draft and withdrawn entries do not generate article pages; the withdrawn legacy sample URL remains a noindex notice.
 - Article bodies use Markdown with responsive table overflow and support for authored image/figure charts; no charting package or live data visualization is configured.
-- Static JSON remains the source for Data Vault demonstration fixtures. No live data integration is configured.
+- Static JSON remains the source for the Data Vault snapshot. Approved Treasury and World Bank adapters refresh candidate data through a scheduled, reviewed workflow; the site does not claim real-time data.
 - Shared layout, navigation, breadcrumbs, semantic page sections, card components, and empty states are implemented in Astro components.
 - Canonical, description, Open Graph, Twitter, robots, breadcrumb JSON-LD, and sitemap behavior are handled at build time.
 - `PUBLIC_SITE_URL` is used for canonical/sitemap origins. The local default must be replaced with the canonical production origin before deployment.
@@ -27,17 +27,17 @@ Tailwind's existing `charcoal`, `surface`, `border`, `ink`, `muted`, and `amber`
 - The Phase 4 draft fixture is stored only to test exclusion; it is not publicly routed.
 - The legacy sample article remains at its existing URL as a noindex withdrawal notice.
 - Methodology, editorial, corrections, privacy, terms, and disclaimer pages are draft review copies. They carry `noindex` and are filtered from the sitemap pending stakeholder approval.
-- Demonstration metrics remain explicitly labelled as sample values and are not presented on the homepage as verified indicators.
+- Homepage indicators are verified source snapshots with retrieval dates and links to detail pages. Unavailable and stale states remain explicit.
 
 ## Phase boundaries
 
 - **Phase 2:** intentionally deferred; no search, newsletter workflow, analytics, or consent flow.
 - **Phase 3:** public website and information architecture implemented.
 - **Phase 4:** file-based publishing system implemented locally; validation and stakeholder decisions are documented in the Phase 4 completion report.
-- **Phase 5:** live data integrations and signal monitoring not started.
+- **Phase 5:** local Data Vault integration implemented; source licensing, review, and promotion remain governed by the Phase 5 completion report.
 - **Phase 6:** newsletter subscriptions not started.
 
-Do not begin Phase 5 without explicit stakeholder approval.
+Do not publish a changed snapshot or begin Phase 6 without explicit stakeholder approval.
 
 ## Validation notes
 

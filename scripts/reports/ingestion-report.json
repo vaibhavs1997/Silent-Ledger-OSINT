@@ -1,0 +1,6 @@
+{
+  "status": "success",
+  "retrievedAt": "2026-12-09T10:31:16Z",
+  "sources": ["us-treasury-fiscal-data", "world-bank-wdi"],
+  "errors": []
+}

@@ -9,7 +9,7 @@
 | Article detail template                | Implemented, no eligible entries      | Phase 4           | Findings, TOC, citations, sources, limitations, revisions, related content, sharing, and article/report JSON-LD.                             |
 | Initial category taxonomy              | Implemented                           | Phase 3           | Four stable slugs centrally defined and shared with schema.                                                                                  |
 | Intelligence archive                   | Implemented, empty                    | Phase 4           | Chronological listings with 12-entry pages; draft and withdrawn content excluded.                                                            |
-| Data Vault                             | Demonstration only                    | Phase 3           | Fixture values are explicitly labelled, not live or verified.                                                                                |
+| Data Vault                             | Implemented locally                   | Phase 5           | Approved Treasury and World Bank snapshots, source registry, historical charts, category filtering, freshness states, unavailable records, and permitted CSV downloads. |
 | Research dossiers                      | Content-ready, empty                  | Phase 4           | Dossier collection and article route; no dossier, paywall, or membership controls.                                                           |
 | Newsletter                             | Status page only                      | Phase 6           | No form, provider, email collection, or consent flow.                                                                                        |
 | Emerging signals                       | Content-ready, empty                  | Phase 4 / Phase 5 | File-published signal entries supported; no live data integration or monitoring.                                                             |
@@ -20,10 +20,10 @@
 | Legal and editorial policies           | Draft, noindex                        | Approval gate     | Stakeholder approval required before treating as final or indexable.                                                                         |
 | Contact channel                        | Not configured                        | Future decision   | Page explains no monitored channel or form exists.                                                                                           |
 | Authentication, database, payments     | Not implemented                       | Out of scope      | Explicitly excluded from Phase 4.                                                                                                            |
-| Live data integrations                 | Not implemented                       | Phase 5           | No external fetching or live economic values.                                                                                                |
+| Live data integrations                 | Not implemented                       | Phase 5           | Scheduled candidate refresh exists; the public site uses reviewed static snapshots and does not claim real-time data.                        |
 | Analytics and editorial dashboards     | Not implemented                       | Deferred          | Requires privacy, ownership, and measurement decisions.                                                                                      |
 | Advertising and sponsored content      | Not implemented                       | Future            | No inactive controls or commercial placements are displayed.                                                                                 |
 
 ## Prioritization
 
-Trust, evidence provenance, stakeholder approval, accessibility, and stable public URLs precede audience growth or monetization. Phase 2 remains deferred; Phase 5 has not started.
+Trust, evidence provenance, stakeholder approval, accessibility, and stable public URLs precede audience growth or monetization. Phase 2 remains deferred; Phase 6 has not started.

@@ -1,14 +1,21 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EconomicIndicatorCard from '../components/EconomicIndicatorCard.astro';
+import DataIndicatorCard from '../components/DataIndicatorCard.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import IntelligenceCard from '../components/IntelligenceCard.astro';
-import metrics from '../../public/data/metrics.json';
-import { parseMetrics } from '../lib/metrics';
+import {
+  formatIndicatorValue,
+  getLatestObservation,
+  getIndicators,
+  getIndicatorSource,
+  isStale,
+} from '../lib/data';
+import type { IndicatorCategory } from '../lib/data-schema';
 import { getPublishedContent } from '../lib/content';
 import { getContentUrl } from '../lib/content-utils';
 
-const parsedMetrics = parseMetrics(metrics);
+const category = Astro.url.searchParams.get('category') as IndicatorCategory | null;
+const indicators = getIndicators(category ?? undefined);
 const insights = (await getPublishedContent()).filter(
   ({ data }) => data.contentType === 'data-insight',
 );
@@ -16,38 +23,84 @@ const insights = (await getPublishedContent()).filter(
 
 <BaseLayout
   title="Data Vault · Silent Ledger OSINT"
-  description="A transparent catalog of the indicators under consideration; current values are demonstration fixtures, not verified readings."
+  description="Verified, source-linked economic indicators with historical observations and explicit freshness states."
   breadcrumbs={[{ label: 'Data Vault' }]}
 >
   <section class="mb-10">
     <p class="font-mono text-xs uppercase tracking-[0.3em] text-amber">Structured data</p>
     <h1 class="mt-5 font-serif text-5xl text-ink">Data Vault</h1>
     <p class="mt-4 max-w-2xl font-serif text-lg leading-8 text-muted">
-      A compact register of indicators being considered for future tracking.
+      A compact register of source-reviewed indicators. Values are periodically refreshed snapshots,
+      not real-time readings.
     </p>
   </section>
   <aside class="mb-8 border-l-2 border-amber bg-surface px-5 py-4" role="note">
-    <p class="font-mono text-xs uppercase tracking-wider text-amber">Demonstration values only</p>
+    <p class="font-mono text-xs uppercase tracking-wider text-amber">
+      Source and freshness disclosure
+    </p>
     <p class="mt-2 font-serif leading-7 text-ink">
-      The figures below are sample fixtures, not current economic readings. They have not been
-      independently verified and should not be used as evidence or for decision-making.
+      Each available value links to its official source, retrieval timestamp, methodology, and
+      validation status. Missing or restricted indicators remain unavailable.
     </p>
   </aside>
-  <section aria-labelledby="sample-indicator-records">
-    <SectionHeading title="Sample indicator records" />
-    <div class="grid gap-4 md:grid-cols-3">
+  <nav class="mb-8 flex flex-wrap gap-3" aria-label="Indicator categories">
+    <a
+      class="border border-border px-3 py-2 font-mono text-xs uppercase tracking-wider text-amber"
+      href="/vault">All indicators</a
+    >
+    <a
+      class="border border-border px-3 py-2 font-mono text-xs uppercase tracking-wider text-amber"
+      href="/vault?category=monetary-conditions">Monetary conditions</a
+    >
+    <a
+      class="border border-border px-3 py-2 font-mono text-xs uppercase tracking-wider text-amber"
+      href="/vault?category=food-and-agriculture">Food and agriculture</a
+    >
+    <a
+      class="border border-border px-3 py-2 font-mono text-xs uppercase tracking-wider text-amber"
+      href="/vault?category=shipping-and-trade">Shipping and trade</a
+    >
+  </nav>
+  <section aria-labelledby="indicator-records">
+    <SectionHeading
+      title={category ? `Indicators · ${category.replaceAll('-', ' ')}` : 'Indicator records'}
+    />
+    <div class="grid gap-4 md:grid-cols-2">
       {
-        parsedMetrics.map((metric) => (
-          <EconomicIndicatorCard
-            label={metric.label}
-            value={metric.value}
-            source={metric.source}
-            {...(metric.unit ? { unit: metric.unit } : {})}
-          />
-        ))
+        indicators.map((indicator) => {
+          const latest = getLatestObservation(indicator);
+          const source = getIndicatorSource(indicator);
+          const status =
+            indicator.status === 'unavailable'
+              ? 'unavailable'
+              : isStale(indicator)
+                ? 'stale'
+                : 'available';
+          return (
+            <div data-indicator-card data-category={indicator.category}>
+              <DataIndicatorCard
+                href={`/vault/${indicator.slug}`}
+                label={indicator.name}
+                value={latest ? formatIndicatorValue(latest.value, indicator.unit) : undefined}
+                unit={latest ? indicator.unit : undefined}
+                source={source.publisher}
+                status={status}
+                {...(latest ? { retrievedAt: latest.retrievedAt } : {})}
+              />
+            </div>
+          );
+        })
       }
     </div>
   </section>
+  <script>
+    const requestedCategory = new URLSearchParams(window.location.search).get('category');
+    if (requestedCategory) {
+      document.querySelectorAll<HTMLElement>('[data-indicator-card]').forEach((card) => {
+        card.hidden = card.dataset.category !== requestedCategory;
+      });
+    }
+  </script>
   <section class="mt-12" aria-labelledby="published-data-insights">
     <SectionHeading title="Published data insights" />
     {

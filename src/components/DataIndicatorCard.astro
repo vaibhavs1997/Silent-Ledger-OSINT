@@ -1,0 +1,47 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  value?: string | number | undefined;
+  unit?: string | undefined;
+  source: string;
+  status: 'available' | 'unavailable' | 'stale';
+  retrievedAt?: Date | undefined;
+}
+
+const { href, label, value, unit, source, status, retrievedAt } = Astro.props;
+const statusLabel =
+  status === 'available'
+    ? 'Verified snapshot'
+    : status === 'stale'
+      ? 'Stale snapshot'
+      : 'Unavailable';
+---
+
+<article class="border border-border bg-surface p-5">
+  <p class="font-mono text-xs uppercase tracking-wider text-muted">{label}</p>
+  {
+    status === 'unavailable' ? (
+      <p class="mt-4 font-mono text-lg font-bold text-muted">Unavailable</p>
+    ) : (
+      <p class="mt-4 font-mono text-2xl font-bold text-amber">
+        {value}
+        {unit && <span class="ml-1 text-sm">{unit}</span>}
+      </p>
+    )
+  }
+  <p class="mt-3 font-mono text-[10px] uppercase tracking-wider text-muted">
+    {statusLabel} · {source}
+  </p>
+  {
+    retrievedAt && (
+      <p class="mt-2 text-xs text-muted">Retrieved {retrievedAt.toISOString().slice(0, 10)}</p>
+    )
+  }
+  <a
+    class="mt-4 inline-block font-mono text-xs uppercase tracking-wider text-amber underline"
+    href={href}
+  >
+    View indicator
+  </a>
+</article>

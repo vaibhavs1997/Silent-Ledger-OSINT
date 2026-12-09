@@ -7,6 +7,7 @@ describe('metrics data', () => {
     const parsed = parseMetrics(metrics);
 
     expect(parsed).toHaveLength(3);
-    expect(parsed.every((metric) => metric.source.startsWith('Sample /'))).toBe(true);
+    expect(parsed[0]?.source).toBe('U.S. Treasury Fiscal Data');
+    expect(parsed[2]?.value).toBe('Unavailable');
   });
 });
