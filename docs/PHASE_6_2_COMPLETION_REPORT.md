@@ -8,7 +8,7 @@
 
 The Phase 6.2 editorial, policy, integration, and launch-readiness materials are prepared for stakeholder review. Four article drafts have completed source and usage-rights review and each has an individual publication approval package. The CBAM draft remains on hold for qualified legal review. All five drafts remain non-public; no policy or article was published, no external integration was activated, and no Phase 7 work was started.
 
-The dependency advisory remediation and Astro 7 Content Layer migration are complete in the working branch. The clean dependency audit reports zero findings, but full build, test, visual, and production validation remain pending because the local Windows WASI resolver cannot handle repository paths. No baselines have been changed; Ubuntu CI and production smoke checks are the next validation gates.
+The dependency advisory remediation and Astro 7 Content Layer migration are merged into `main`. Post-merge Ubuntu CI, production route and metadata smoke checks, and both npm audit modes have passed. No visual baselines were changed. Publication, policy, and integration decisions remain separate stakeholder gates.
 
 ## Deliverables
 
@@ -65,14 +65,20 @@ The initial clean install reported eight npm findings (2 low, 2 moderate, 3 high
 - The Rollup WASM alias is `rollup: npm:@rollup/wasm-node@^4.70.2`; Astro 7 additionally uses Rolldown's WASI package for local Windows validation where native bindings are blocked.
 - No `npm audit fix` or automatic/breaking remediation command was used. Both `npm audit` and `npm audit --omit=dev` report zero vulnerabilities.
 
-## Technical validation status
+## Post-merge technical validation
+
+Local `main` was fast-forwarded to `origin/main` at merge commit `499516e73a32bd22a6c0b39c61f2cb816c7ab1cc` on 9 December 2026. The working tree was clean before this report update.
 
 - A clean `npm ci --cpu=wasm32` completed and both audit modes reported zero vulnerabilities. The Rollup alias resolves to `@rollup/wasm-node` 4.70.2.
 - `npm run typecheck`, `npm run lint`, and Prettier checks for the files changed in this task passed.
-- The Windows-only `astro:check`, unit-test, and build attempts remain blocked by Rolldown WASI path resolution. The Windows checkout's repository-wide format check flags seven untouched CRLF files (`core.autocrlf=true`); the clean Ubuntu check passed.
+- The Windows-only `astro:check`, unit-test, and build attempts remain blocked by Rolldown WASI path resolution. The Windows checkout's repository-wide format check flags seven untouched CRLF files (`core.autocrlf=true`); the clean Ubuntu checks passed.
 - Ubuntu CI passed for commit `10f0509` in [run 48362678453](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48362678453): typecheck, Astro check (0 errors, 0 warnings), lint, format, 15 unit tests, 3 Python tests, build (28 pages and metadata validation), 13 Playwright E2E tests, and all 42 visual tests. The generated route list excludes the five article slugs. The first run exposed an undeclared `autoprefixer` used by PostCSS; it is now a direct development dependency.
-- The Vercel preview for `silent-ledger-osint` completed successfully. A separate Vercel check labelled `scripts` remains failed; its deployment dashboard requires team authentication, so its failure cause could not be verified. No production deployment was initiated.
-- Live production smoke checks returned HTTP 200 for the canonical homepage and local Merriweather/JetBrains Mono WOFF2 assets. The browser loaded those self-hosted fonts; no Google Fonts request was observed. The canonical URL is `https://www.silentledger.co.in/`, and a proposed article route returned 404. No visual baselines were updated.
+- The [main push CI run 48364978287](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48364978287) completed successfully for merge commit `499516e`: install, typecheck, Astro check, lint, formatting, unit and Python tests, build, Playwright E2E, and visual tests all passed.
+- GitHub records a successful `Vercel – silent-ledger-osint` status for `499516e` ([deployment record](https://vercel.com/test-forge/silent-ledger-osint/DSWxBX4Y4SBE6KnGT61FstGiaoNz)). The live canonical domain returned HTTP 200 with `Server: Vercel` and a post-merge `Last-Modified` of 9 December 2026 17:52:44 UTC. The separate `Vercel – scripts` status is failed; the Vercel app connection requires reauthentication, so its cause and the deployment dashboard could not be inspected independently.
+- Production route smoke checks returned HTTP 200 for the homepage, intelligence, categories, Data Vault, research, archive, newsletter, search, about, contact, signals, RSS, sitemap, and all six draft policy/methodology pages. Search and the draft policy/methodology pages carry `noindex,follow`; the withdrawn sample route is also `noindex,follow`. All five new draft article routes returned HTTP 404.
+- Production homepage canonical, Open Graph, and Twitter metadata are present; an inner page emits `BreadcrumbList` JSON-LD. The sitemap index resolves to `sitemap-0.xml`, which excludes the draft articles, draft policy/methodology pages, search, and the withdrawn sample. RSS contains zero items.
+- All four self-hosted Merriweather and JetBrains Mono WOFF2 assets returned HTTP 200; the homepage HTML contains no Google Fonts references. The production Data Vault JSON returned HTTP 200 with Treasury and World Bank indicators available and FAO and Baltic Dry Index indicators unavailable. The inflation detail page renders source and historical information.
+- On merged `main`, both `npm audit` and `npm audit --omit=dev` report zero vulnerabilities across all severities. No dependency changes were made during post-merge validation.
 
 ## Open stakeholder gates
 
@@ -83,4 +89,4 @@ The initial clean install reported eight npm findings (2 low, 2 moderate, 3 high
 
 ## Completion boundary
 
-Phase 6.2 deliverables are prepared for stakeholder review, but Phase 6.2 is **not marked complete** while publication, policy, and activation approvals remain pending. The technical changes are committed and pushed on `phase-6-2/security-and-validation` in [PR #3](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/3); it has not been merged. No content or policy has been published, no integration or advertising has been activated, and no payments have been introduced. Phase 7 has not started.
+Phase 6.2 preparation and post-merge technical validation are complete. [PR #3](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/3) is merged into `main`; Phase 6.2 publication and activation remain **pending stakeholder approval**. No article or policy has been published, CBAM remains on qualified-counsel hold, no integration or advertising has been activated, and no payments have been introduced. Phase 7 has not started.

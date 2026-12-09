@@ -2,7 +2,7 @@
 
 ## Current reconciliation
 
-Phases 0–5 are completed and documented. Phase 2 is the approved design-system implementation, not audience growth. Phase 6.1 is complete, merged, and production-validated. Phase 6.2 preparation and technical validation are in progress; publication, policy approval, and external integrations remain gated on stakeholder approval. Phase 7 has not started.
+Phases 0–5 are completed and documented. Phase 2 is the approved design-system implementation, not audience growth. Phase 6.1 is complete, merged, and production-validated. Phase 6.2 preparation and post-merge technical validation are complete; publication, policy approval, and external integrations remain gated on stakeholder approval. Phase 7 has not started.
 
 ## Phase 0 — discovery and audit
 
@@ -48,15 +48,15 @@ See `DATA_ARCHITECTURE.md`, `DATA_INGESTION_GUIDE.md`, `DATA_SOURCE_REGISTRY.md`
 
 ## Phase 6 — audience growth
 
-Status: Phase 6.1 complete; Phase 6.2 not started.
+Status: Phase 6.1 complete; Phase 6.2 preparation and technical validation complete, with publication and activation pending approval.
 
 ### Phase 6.1 — production SEO, typography, and visual stabilization
 
 Status: complete and production-validated. PR #2 was merged into `main` as `781d248`; Ubuntu CI passed in [run 48338002794](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48338002794), and Vercel production deployment completed. Two approved toolbar-contaminated visual baselines were replaced; 38 others and the 1% threshold were preserved. Canonical/Open Graph metadata, BreadcrumbList JSON-LD, sitemap/RSS, and all four self-hosted font assets were verified in production.
 
-### Phase 6.2 — audience-growth integrations
+### Phase 6.2 — content and integration activation readiness
 
-Not started. Search, RSS, consent controls, newsletter preview, reader-feedback state, and documentation are present. Provider credentials, analytics, subscriber collection, feedback submission, and measurement remain disabled pending separate stakeholder approval.
+Preparation and post-merge technical validation are complete. [PR #3](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/3) merged as `499516e`; [main CI run 48364978287](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48364978287) passed, the production site and draft exclusions were smoke-tested, and both npm audits report zero vulnerabilities. Five articles and all proposed policies remain drafts. CBAM remains on qualified-counsel hold. Provider credentials, analytics, subscriber collection, feedback submission, advertising, and payments remain inactive pending separate stakeholder approval. See `PHASE_6_2_COMPLETION_REPORT.md` for validation evidence and open gates.
 
 See `AUDIENCE_GROWTH_STRATEGY.md`, `ANALYTICS_GUIDE.md`, `NEWSLETTER_INTEGRATION_GUIDE.md`, and `PHASE_6_COMPLETION_REPORT.md`.
 
@@ -66,4 +66,4 @@ Paid dossiers, memberships, advertising, corporate workflows, and other commerci
 
 ## Approval gate
 
-Stakeholder approval is required for draft legal/editorial policies, editorial ownership, production source standards, newsletter provider and consent, analytics, and feedback ownership. Do not start Phase 6.2 or Phase 7 without explicit approval.
+Stakeholder approval is required for draft legal/editorial policies, editorial ownership, production source standards, newsletter provider and consent, analytics, and feedback ownership. Do not publish articles or policies, activate integrations, or start Phase 7 without the relevant approval.
