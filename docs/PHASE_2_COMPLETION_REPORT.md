@@ -37,4 +37,6 @@ No credentials, restricted datasets, new intelligence articles, unapproved sourc
 - Phase 2 commit: `f7fc407`; CI portability correction: `747d4ce`.
 - Initial quality run `48287995952` correctly failed because Windows-rendered baselines differed from Ubuntu Chromium; no screenshots were accepted automatically.
 - Manual Ubuntu baseline generation run `48288638968` passed and its 24 baselines are now committed for normal remote comparison.
-- Final quality CI and Vercel deployment verification are recorded after the corrective baseline commit completes.
+- Final quality CI run `48288991118` passed on commit `068eb61`, including the remote Ubuntu visual regression suite.
+- Primary Vercel deployment completed successfully for `068eb61`; live checks passed on `https://silent-ledger-osint.vercel.app/`, `/vault/`, and `/design-system/` in both dark and light themes. The design-system route returned `noindex,follow`.
+- GitHub also reports a separate `Vercel – scripts` context failure for the repository. It is outside the primary `silent-ledger-osint` deployment and was not changed as part of Phase 2.
