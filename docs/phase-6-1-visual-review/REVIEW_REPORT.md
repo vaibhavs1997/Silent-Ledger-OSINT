@@ -22,13 +22,14 @@ Visual inspection across the four contact sheets found no text clipping, collisi
 
 The remaining mismatches are deterministic on repeated Ubuntu runs, not per-run animation or dynamic-content drift:
 
-- `intelligence-light-375.png` reported the same 7,351-pixel difference across repeated capture and retry executions.
-- `intelligence-light-1440.png` reported the same 22,110-pixel difference across repeated capture and retry executions.
-- The affected candidates contain a floating Astro development-toolbar asset that is absent from the tracked originals. This is consistent with the toolbar remaining visible in development-server screenshots even though the toolbar configuration disables it.
+- `intelligence-light-375.png` has 14,746 differing pixels (2.33%) in the preview candidate comparison.
+- `intelligence-light-1440.png` has 60,138 differing pixels (3.98%) in the preview candidate comparison.
+- Direct inspection shows the tracked baselines contain a floating Astro development-toolbar asset in these two captures. The production-preview candidates do not contain it.
+- Repeated development-server runs reproduced the same mismatch counts. Production-preview captures reproduced the same affected pair and reduced the difference source to the baseline toolbar contamination.
 - The intelligence route has no live indicator, clock, date-dependent publication, or animation-dependent content. The route is server-rendered empty-state content and is stable after local fonts load.
-- Font differences are present, but the toolbar overlay is a separate development-environment artifact rather than application layout content.
+- No clipping, wrapping, overlap, or page-level layout shift is present. Font rendering is stable; the only visual inconsistency is the development toolbar state.
 
-The permanent capture fix is to run visual and functional E2E tests against the built production preview instead of `astro dev`, add reduced-motion emulation and two animation frames after font readiness, and preserve the existing 1% threshold. This was implemented in the capture configuration. It removes development-only tooling from captures and creates a stable production representation.
+The permanent capture fix is to isolate visual tests from functional E2E tests and run visual captures against the built production preview instead of `astro dev`. The visual setup also adds reduced-motion emulation and two animation frames after font readiness, while preserving the existing 1% threshold. This prevents development-only tooling from contaminating captures.
 
 ## Review files
 
