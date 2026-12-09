@@ -69,9 +69,10 @@ The initial clean install reported eight npm findings (2 low, 2 moderate, 3 high
 
 - A clean `npm ci --cpu=wasm32` completed and both audit modes reported zero vulnerabilities. The Rollup alias resolves to `@rollup/wasm-node` 4.70.2.
 - `npm run typecheck`, `npm run lint`, and Prettier checks for the files changed in this task passed.
-- `npm run astro:check`, `npm test`, and `npm run build` could not complete in this Windows environment. Rolldown's WASI resolver cannot resolve the repository's Windows-drive paths (`vitest.config.ts` and `src/lib/content-schema`); these commands require verification on the Ubuntu CI runner. No Windows native binding was enabled or bypassed.
-- The repository-wide `npm run format:check` flags seven untouched files in the Windows checkout. They use CRLF because `core.autocrlf=true`; the Ubuntu clean checkout must confirm the CI formatting result.
-- Live production smoke checks returned HTTP 200 for the canonical homepage and local Merriweather/JetBrains Mono WOFF2 assets. The browser loaded those self-hosted fonts; no Google Fonts request was observed. The canonical URL is `https://www.silentledger.co.in/`, and a proposed article route returned 404. The first Ubuntu PR run reached the production build and found that `autoprefixer` was referenced by PostCSS but undeclared; it is now an explicit development dependency. The updated Ubuntu run and visual regression remain pending. No visual baselines were updated.
+- The Windows-only `astro:check`, unit-test, and build attempts remain blocked by Rolldown WASI path resolution. The Windows checkout's repository-wide format check flags seven untouched CRLF files (`core.autocrlf=true`); the clean Ubuntu check passed.
+- Ubuntu CI passed for commit `10f0509` in [run 48362678453](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48362678453): typecheck, Astro check (0 errors, 0 warnings), lint, format, 15 unit tests, 3 Python tests, build (28 pages and metadata validation), 13 Playwright E2E tests, and all 42 visual tests. The generated route list excludes the five article slugs. The first run exposed an undeclared `autoprefixer` used by PostCSS; it is now a direct development dependency.
+- The Vercel preview for `silent-ledger-osint` completed successfully. A separate Vercel check labelled `scripts` remains failed; its deployment dashboard requires team authentication, so its failure cause could not be verified. No production deployment was initiated.
+- Live production smoke checks returned HTTP 200 for the canonical homepage and local Merriweather/JetBrains Mono WOFF2 assets. The browser loaded those self-hosted fonts; no Google Fonts request was observed. The canonical URL is `https://www.silentledger.co.in/`, and a proposed article route returned 404. No visual baselines were updated.
 
 ## Open stakeholder gates
 
@@ -82,4 +83,4 @@ The initial clean install reported eight npm findings (2 low, 2 moderate, 3 high
 
 ## Completion boundary
 
-Phase 6.2 deliverables are prepared for stakeholder review, but Phase 6.2 is **not marked complete** while publication, policy, and activation approvals remain pending. No content or policy has been published, no integration or advertising has been activated, and no payments have been introduced. Changes remain uncommitted and unpushed. Phase 7 has not started.
+Phase 6.2 deliverables are prepared for stakeholder review, but Phase 6.2 is **not marked complete** while publication, policy, and activation approvals remain pending. The technical changes are committed and pushed on `phase-6-2/security-and-validation` in [PR #3](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/3); it has not been merged. No content or policy has been published, no integration or advertising has been activated, and no payments have been introduced. Phase 7 has not started.
