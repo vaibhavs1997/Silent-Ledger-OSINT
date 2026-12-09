@@ -57,8 +57,15 @@ for (const [route, name] of routes) {
         await page.addInitScript((selectedTheme) => {
           localStorage.setItem('silent-ledger-theme', selectedTheme);
         }, theme);
+        await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.goto(route);
         await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(
+          () =>
+            new Promise<void>((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+            ),
+        );
         await page.waitForTimeout(250);
         await expect(page).toHaveScreenshot(`${name}-${theme}-${width}.png`, {
           fullPage: true,

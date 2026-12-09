@@ -13,6 +13,7 @@ const stakeholderApprovalRequired = new Set([
 const canonicalProductionUrl = 'https://www.silentledger.co.in';
 
 export default defineConfig({
+  devToolbar: { enabled: false },
   site: process.env.PUBLIC_SITE_URL || canonicalProductionUrl,
   integrations: [
     tailwind(),

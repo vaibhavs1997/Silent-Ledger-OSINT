@@ -2,7 +2,7 @@
 
 ## Status
 
-Implementation and local validation are complete for stakeholder review. No commit or push was performed. External integrations remain disabled.
+Implementation, branch reconciliation, PR creation, Ubuntu CI validation, and visual candidate review are complete. The toolbar fix is in PR #2. External integrations remain disabled. Stakeholder approval was granted for the two contaminated intelligence light baselines, and no merge has occurred.
 
 ## Delivered
 
@@ -21,7 +21,11 @@ Implementation and local validation are complete for stakeholder review. No comm
 | Formatting, typecheck, Astro check, lint, unit tests | Passed; formatting, TypeScript, Astro diagnostics (0 errors/warnings/hints), ESLint, and 15 unit tests passed. |
 | Python adapter tests | Passed; 3 tests passed, with the existing requests dependency warning only. |
 | Playwright functional suite | Passed; 13 tests passed, including canonical host, RSS, robots, and draft safeguards. |
-| Visual regression suite | Local Windows run: font-loading and theme-persistence checks passed; 38 screenshot comparisons differed from Ubuntu baselines, generally 2–3% (above the unchanged 1% threshold). Ubuntu candidate generation passed on branch commit `2cdfc8e` in [workflow run 48305648939](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48305648939). Its 40 PNG candidate artifact is available as `linux-visual-baselines`. Tracked baselines were not changed. Three consecutive CI runs await manual candidate approval and the later baseline commit. |
+| Visual regression suite | Fresh Ubuntu candidates were reviewed against the tracked baselines at the unchanged 1% threshold. Thirty-eight captures match pixel-identically; `intelligence-light-375.png` differs by 2.33% and `intelligence-light-1440.png` differs by 3.98%. The differences show no clipping or geometry shift. Stakeholder approval replaced these two baselines only. |
+| PR and Ubuntu CI | PR #2 was created after reconciling the feature branch with the latest main. Ubuntu candidate review isolated contamination in `intelligence-light-375.png` and `intelligence-light-1440.png`. Those two approved baselines were replaced with verified production-preview candidates; all other baselines remain unchanged. |
+| Approved baseline replacements | Stakeholder approval was granted only for `intelligence-light-375.png` and `intelligence-light-1440.png`. Commit `fae2718` replaced them with verified Ubuntu production-preview candidates. The remaining 38 tracked baselines and the 1% comparison threshold remain unchanged. |
+| Three-run validation | Ubuntu CI run [48316223809](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48316223809) completed three consecutive successful attempts after baseline approval: initial attempt and two reruns. Each attempt passed typecheck, Astro check, lint, formatting, unit tests, Python tests, build, functional E2E tests, and the visual suite. |
+| Remaining screenshot root cause | Direct preview comparison confirmed that the tracked `intelligence-light-375.png` and `intelligence-light-1440.png` baselines contained a floating Astro development toolbar, while production-preview captures do not. The page has no dynamic clock or animated content and 38 of 40 preview comparisons are pixel-identical. Capture infrastructure now isolates visual tests and uses the built production preview, reduced-motion emulation, and two post-font animation frames; the 1% threshold is unchanged. Only the two approved baselines were replaced. |
 | Self-hosted typography | Passed in Chromium. Merriweather 400/700 and JetBrains Mono 400/700 loaded from local WOFF2 files; browser test observed no external requests. |
 | Production build and metadata guard | Passed; 28 static pages generated and public metadata validation passed. Explicit localhost rejection was verified in the prior validation run. |
 | Draft exclusion | Preserved and verified by the functional suite and existing publication-gate implementation; live sitemap and RSS contain no draft fixture. |
