@@ -2,12 +2,14 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { editorialSlugSchema, isPubliclyPublishable } from './content-schema';
 import { getContentUrl } from './content-utils';
 
-export type EditorialEntry =
+type EditorialCollectionEntry =
   | CollectionEntry<'briefs'>
   | CollectionEntry<'analysis'>
   | CollectionEntry<'dossiers'>
   | CollectionEntry<'insights'>
   | CollectionEntry<'signals'>;
+
+export type EditorialEntry = EditorialCollectionEntry & { slug: string };
 
 export async function getAllContentEntries(): Promise<EditorialEntry[]> {
   const [briefs, analysis, dossiers, insights, signals] = await Promise.all([
@@ -17,7 +19,13 @@ export async function getAllContentEntries(): Promise<EditorialEntry[]> {
     getCollection('insights'),
     getCollection('signals'),
   ]);
-  const entries: EditorialEntry[] = [...briefs, ...analysis, ...dossiers, ...insights, ...signals];
+  const entries: EditorialEntry[] = [
+    ...briefs,
+    ...analysis,
+    ...dossiers,
+    ...insights,
+    ...signals,
+  ].map((entry) => ({ ...entry, slug: entry.id }));
   const seenUrls = new Set<string>();
 
   for (const entry of entries) {

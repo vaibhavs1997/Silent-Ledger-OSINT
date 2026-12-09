@@ -1,13 +1,32 @@
 import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
 import { createContentSchema } from './lib/content-schema';
 
+const briefs = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/briefs' }),
+  schema: createContentSchema('intelligence-brief'),
+});
+const analysis = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/analysis' }),
+  schema: createContentSchema('strategic-analysis'),
+});
+const dossiers = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/dossiers' }),
+  schema: createContentSchema('research-dossier'),
+});
+const insights = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/insights' }),
+  schema: createContentSchema('data-insight'),
+});
+const signals = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/signals' }),
+  schema: createContentSchema('emerging-signal'),
+});
+
 export const collections = {
-  briefs: defineCollection({ type: 'content', schema: createContentSchema('intelligence-brief') }),
-  analysis: defineCollection({
-    type: 'content',
-    schema: createContentSchema('strategic-analysis'),
-  }),
-  dossiers: defineCollection({ type: 'content', schema: createContentSchema('research-dossier') }),
-  insights: defineCollection({ type: 'content', schema: createContentSchema('data-insight') }),
-  signals: defineCollection({ type: 'content', schema: createContentSchema('emerging-signal') }),
+  briefs,
+  analysis,
+  dossiers,
+  insights,
+  signals,
 };

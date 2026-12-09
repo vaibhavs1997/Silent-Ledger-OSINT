@@ -1,0 +1,85 @@
+# Phase 6.2 — Content & Integration Activation
+
+**Status:** Prepared for stakeholder review; not approved for publication or activation
+
+**Review snapshot:** 9 December 2026
+
+## Summary
+
+The Phase 6.2 editorial, policy, integration, and launch-readiness materials are prepared for stakeholder review. Four article drafts have completed source and usage-rights review and each has an individual publication approval package. The CBAM draft remains on hold for qualified legal review. All five drafts remain non-public; no policy or article was published, no external integration was activated, and no Phase 7 work was started.
+
+The dependency advisory remediation and Astro 7 Content Layer migration are complete in the working branch. The clean dependency audit reports zero findings, but full build, test, visual, and production validation remain pending because the local Windows WASI resolver cannot handle repository paths. No baselines have been changed; Ubuntu CI and production smoke checks are the next validation gates.
+
+## Deliverables
+
+### Editorial calendar and article drafts
+
+The proposed [30-day content calendar](./phase-6-2/30_DAY_CONTENT_CALENDAR.md) covers 10 December 2026 through 8 January 2027. It schedules research, verification, editorial/legal review, approval gates, and readiness checkpoints. Dates and order are proposals, not publication authorization.
+
+| Draft | Collection / type | Body words | Editorial status |
+|---|---|---:|---|
+| [India inflation: price level vs. inflation](../src/content/insights/india-inflation-price-level-vs-inflation.md) | Data insight | 1,119 | Source and rights review complete; moderate confidence; individual approval pending — [package](./phase-6-2/approval-packages/INDIA_INFLATION_APPROVAL.md) |
+| [Red Sea / Suez rerouting shock](../src/content/briefs/red-sea-suez-rerouting-shock.md) | Intelligence brief | 1,067 | Source and rights review complete; moderate confidence; individual approval pending — [package](./phase-6-2/approval-packages/RED_SEA_SUEZ_APPROVAL.md) |
+| [Critical-mineral refining concentration](../src/content/analysis/critical-mineral-refining-concentration.md) | Strategic analysis | 1,113 | Public executive-summary review complete; moderate confidence; individual approval pending — [package](./phase-6-2/approval-packages/CRITICAL_MINERALS_APPROVAL.md) |
+| [CBAM 2026 exporter implications](../src/content/analysis/cbam-2026-exporter-implications.md) | Strategic analysis | 1,138 | Editorial review only; not cleared; qualified counsel hold |
+| [India semiconductor pipeline to operational output](../src/content/briefs/india-semiconductor-pipeline-to-operational-output.md) | Intelligence brief | 1,017 | Official status source reviewed; moderate confidence; individual approval pending — [package](./phase-6-2/approval-packages/INDIA_SEMICONDUCTORS_APPROVAL.md) |
+
+The [source verification register](./phase-6-2/SOURCE_VERIFICATION_REGISTER.md) records URLs, source and access dates, evidence checked, rights notes, and remaining actions. Inline citation IDs were checked against each draft's source IDs. The drafts distinguish reported facts, calculations, forecasts, and analytical assessments and state their limitations.
+
+### Source review and publication decisions
+
+1. **India inflation:** The World Bank API observations through 2025 and WDI Data Catalog record were checked. The dataset record identifies CC BY 4.0; the compounded 2020–25 estimate is labeled as an independent calculation. MoSPI's October 2026 CPI figure (6.09%, provisional, 2024 base) is kept separate from the World Bank annual series.
+2. **Red Sea / Suez:** UNCTAD's *Review of Maritime Transport 2024* report page and Chapter III were checked. The 0.6% consumer-price effect is described as a projection, not an observed result. UNCTAD's all-rights-reserved notice was reviewed; the draft paraphrases facts and reproduces no report text, chart, table, or image.
+3. **Critical minerals:** The IEA executive summary was checked directly. It reports the 2020–24 aggregate top-three refining-country share rising from about 82% to 86%, and concentrated refined-supply growth for specified minerals. The draft stays within the public summary, attributes the findings, reproduces no chart or extended passage, and disclaims IEA endorsement. The full report PDF and underlying data were not independently reanalyzed.
+4. **CBAM:** Current Commission guidance and the Regulation (EU) 2023/956 reference were reviewed. The Commission page reports a December 2026 EEA decision. Counsel must verify the decision's legal effect, scope, dates, current consolidated law, thresholds, and implementing measures before the draft can be cleared.
+5. **Semiconductors:** The live India Semiconductor Mission homepage and its embedded 3 November 2026 official post were checked. The five-project commercial-production statement is attributed to the Mission; no facility output, yield, utilization, customer qualification, or shipment figures are asserted.
+
+The four packages request separate stakeholder decisions and explicitly state that approval does not itself authorize a release. CBAM is not delayed as a prerequisite to those independent decisions.
+
+### Policy and operating readiness
+
+- The [policy drafts](./phase-6-2/POLICY_DRAFTS_FOR_APPROVAL.md) contain proposed editorial, corrections, privacy, terms, and sponsorship/conflict text. The [approval checklist](./phase-6-2/POLICY_APPROVAL_CHECKLIST.md) records pending owners, legal/privacy review, contact route, and approval gates. None is approved for publication.
+- The draft privacy page at [privacy.astro](../src/pages/privacy.astro) now reflects self-hosted fonts, disabled newsletter submission and feedback, inactive GA4, local-only preferences, and known Vercel hosting. It remains `noindex`; account-specific logging, retention, access, region, and subprocessors still need confirmation.
+- The [integration activation checklist](./phase-6-2/INTEGRATION_ACTIVATION_CHECKLIST.md) contains gated Search Console, GA4, and newsletter runbooks. No property, provider, credentials, DNS record, tag, or endpoint was configured or activated. The local analytics choice does not currently load GA4 or transmit consent.
+- [Audience and monetization readiness metrics](./phase-6-2/AUDIENCE_AND_MONETIZATION_READINESS_METRICS.md) define measures without inventing measured baselines.
+- The [AdSense assessment](./phase-6-2/ADSENSE_READINESS_ASSESSMENT.md) recommends **not applying or serving ads**: drafts remain unpublished, policy and privacy approvals are pending, and operational and audience evidence is incomplete. Advertising and payments remain inactive.
+
+## Security advisory review and remediation
+
+The initial clean install reported eight npm findings (2 low, 2 moderate, 3 high, 1 critical). The site is statically generated and has no Astro SSR or user-upload endpoint, so the reviewed framework, image-processing, schema-validation, CSS, and development-server paths were not found on active production request paths. Build and CI supply-chain exposure remained relevant, so the affected packages were still remediated rather than relying solely on runtime reachability.
+
+| Package | Initial severity | Production exposure assessment | Current disposition |
+|---|---|---|---|
+| Astro | Critical | Framework/dev-server code; no server runtime in the static deployment | Upgraded to 7.4.14 |
+| Sharp | High | Build-time image processing; no untrusted upload path | Locked to 0.35.6 |
+| Zod | High | Build-time editorial schema validation; no public request parser | Upgraded to 4.6.7 |
+| zod-to-ts | High | Build-time type tooling; no production path | No longer in the resolved dependency tree |
+| postcss-selector-parser | Moderate | CSS/PostCSS build-time processing | Pinned to 6.1.6 |
+| Tailwind Typography | Moderate | Build-time Tailwind plugin | Lockfile resolves 0.5.20 |
+| esbuild | Low | Development/build tooling; not a production request path | No longer in the resolved dependency tree |
+| @astrojs/tailwind | Low | Build-time Astro integration | Removed; existing PostCSS/Tailwind configuration remains active |
+
+- Astro was upgraded to 7.4.14 and Zod to 4.6.7. Astro 7 requires the Content Layer API, so all five collections now use `glob()` loaders; existing editorial slugs and the withdrawn legacy URL are preserved.
+- `@astrojs/tailwind` was removed because its supported peer range ended at Astro 5. The existing PostCSS/Tailwind configuration remains in use.
+- `@astrojs/check` was upgraded to 0.9.12. The vulnerable PostCSS selector parser is pinned to 6.1.6 within major version 6.
+- The Rollup WASM alias is `rollup: npm:@rollup/wasm-node@^4.70.2`; Astro 7 additionally uses Rolldown's WASI package for local Windows validation where native bindings are blocked.
+- No `npm audit fix` or automatic/breaking remediation command was used. Both `npm audit` and `npm audit --omit=dev` report zero vulnerabilities.
+
+## Technical validation status
+
+- A clean `npm ci --cpu=wasm32` completed and reported zero vulnerabilities. The Rollup alias resolves to `@rollup/wasm-node` 4.70.2.
+- `npm run typecheck`, `npm run lint`, and Prettier checks for the files changed in this task passed.
+- `npm run astro:check`, `npm test`, and `npm run build` could not complete in this Windows environment. Rolldown's WASI resolver cannot resolve the repository's Windows-drive paths (`vitest.config.ts` and `src/lib/content-schema`); these commands require verification on the Ubuntu CI runner. No Windows native binding was enabled or bypassed.
+- The repository-wide `npm run format:check` flags seven untouched files in the Windows checkout. They use CRLF because `core.autocrlf=true`; the Ubuntu clean checkout must confirm the CI formatting result.
+- Live production smoke checks returned HTTP 200 for the canonical homepage and local Merriweather/JetBrains Mono WOFF2 assets. The browser loaded those self-hosted fonts; no Google Fonts request was observed. The canonical URL is `https://www.silentledger.co.in/`, and a proposed article route returned 404. Ubuntu remote CI and visual regression remain pending. No visual baselines were updated.
+
+## Open stakeholder gates
+
+- Decide separately on each of the four cleared article packages; keep CBAM unpublished pending qualified counsel.
+- Approve or revise each proposed policy and name accountable editorial, corrections, privacy, and legal owners.
+- Confirm the legal operator and monitored contact route, and verify Vercel account-specific data handling.
+- Approve each future integration or monetization decision separately; this report does not authorize activation.
+
+## Completion boundary
+
+Phase 6.2 deliverables are prepared for stakeholder review, but Phase 6.2 is **not marked complete** while publication, policy, and activation approvals remain pending. No content or policy has been published, no integration or advertising has been activated, and no payments have been introduced. Changes remain uncommitted and unpushed. Phase 7 has not started.

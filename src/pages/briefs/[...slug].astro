@@ -4,9 +4,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
   const withdrawnLegacyEntry = (await getCollection('briefs')).find(
-    ({ slug, data }) => slug === 'supply-chain-fragmentation' && data.status === 'withdrawn',
+    ({ id, data }) => id === 'supply-chain-fragmentation' && data.status === 'withdrawn',
   );
-  return withdrawnLegacyEntry ? [{ params: { slug: `${withdrawnLegacyEntry.slug}.md` } }] : [];
+  return withdrawnLegacyEntry ? [{ params: { slug: `${withdrawnLegacyEntry.id}.md` } }] : [];
 }
 ---
 
