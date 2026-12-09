@@ -1,6 +1,7 @@
 # Brevo Newsletter Candidate Review
 
-**Prepared:** 9 December 2026  
+**Prepared:** 9 December 2026
+
 **Decision state:** Preferred candidate for due diligence only. No vendor has been approved, account opened, credential set, subscriber collected, form enabled, or email sent.
 
 ## Why Brevo is the preferred candidate

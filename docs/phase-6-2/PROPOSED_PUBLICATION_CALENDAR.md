@@ -1,6 +1,7 @@
 # Phase 6.2 Proposed Publication Calendar
 
-**Prepared:** 9 December 2026  
+**Prepared:** 9 December 2026
+
 **Status:** Final proposal for stakeholder decisions; no publication is scheduled or authorized.
 
 The four source-reviewed articles remain `status: draft` and `workflowStage: approval`. Each needs its own recorded editorial decision and a later, separate release authorization. A missed gate moves the date; it never triggers an automatic release. CBAM is outside this calendar and remains on qualified-counsel legal hold.
