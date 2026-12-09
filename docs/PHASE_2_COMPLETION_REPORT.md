@@ -25,9 +25,16 @@ The final validation commands and results are recorded below after the implement
 | ESLint and Vitest | Passed; 15 unit tests |
 | Python adapter tests | Passed; 3 tests |
 | Playwright functional, responsive, and accessibility checks | Passed; complete suite 35 tests |
-| Screenshot visual regression | Local CI-mode passed; remote Ubuntu CI initially rejected 22 Windows-rasterized baselines. An explicit manual baseline-generation workflow is being used to replace them with Ubuntu baselines; changed screenshots remain failing by default. |
+| Screenshot visual regression | Local CI-mode passed; the explicit manual Ubuntu baseline workflow passed run `48288638968`, producing 24 Linux-rendered baselines. Normal CI remains configured to fail on changed screenshots and never updates them automatically. |
 | Production build | Passed; 27 static pages generated |
 
 ## Boundaries and readiness
 
 No credentials, restricted datasets, new intelligence articles, unapproved sources, Phase 2 audience-growth collection, or Phase 6 work were added. The Data Vault continues to describe periodically refreshed observations as periodically refreshed, not real-time. Phase 6 remains unstarted and requires stakeholder approval.
+
+## Remote release validation
+
+- Phase 2 commit: `f7fc407`; CI portability correction: `747d4ce`.
+- Initial quality run `48287995952` correctly failed because Windows-rendered baselines differed from Ubuntu Chromium; no screenshots were accepted automatically.
+- Manual Ubuntu baseline generation run `48288638968` passed and its 24 baselines are now committed for normal remote comparison.
+- Final quality CI and Vercel deployment verification are recorded after the corrective baseline commit completes.
