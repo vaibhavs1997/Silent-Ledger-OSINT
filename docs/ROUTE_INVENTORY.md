@@ -32,6 +32,7 @@
 | `/about`                                | Preserved.                                                                                                            |
 | `/data/metrics.json`                    | Preserved as the existing sample JSON resource.                                                                       |
 | `/robots.txt`                           | Preserved and points to the generated sitemap index.                                                                  |
+| `/design-system`                        | Internal visual reference; `noindex`, explicitly excluded from the generated sitemap.                                |
 | `/404.html`                             | Custom 404 remains noindex.                                                                                           |
 
 No redirect or URL normalization was introduced. Set `PUBLIC_SITE_URL` before deployment so canonical and sitemap URLs use the real public origin.

@@ -16,7 +16,7 @@
 | Data insights                          | Content-ready, empty                  | Phase 4           | Approved data insight entries can be listed under the Vault; live data remains Phase 5.                                                      |
 | Tag discovery                          | Implemented, empty                    | Phase 4           | Static tag pages are generated only from eligible published content.                                                                         |
 | Sponsorship/access metadata            | Schema only                           | Future            | Sponsored disclosures are rendered; premium publication is blocked without access controls. No payments, ads, or active commercial controls. |
-| Search                                 | Not implemented                       | Deferred          | Phase 2 audience-growth work remains intentionally deferred.                                                                                 |
+| Search                                 | Not implemented                       | Deferred          | Audience-growth search remains intentionally deferred; Phase 2 design-system work is implemented locally.                                    |
 | Legal and editorial policies           | Draft, noindex                        | Approval gate     | Stakeholder approval required before treating as final or indexable.                                                                         |
 | Contact channel                        | Not configured                        | Future decision   | Page explains no monitored channel or form exists.                                                                                           |
 | Authentication, database, payments     | Not implemented                       | Out of scope      | Explicitly excluded from Phase 4.                                                                                                            |
@@ -26,4 +26,4 @@
 
 ## Prioritization
 
-Trust, evidence provenance, stakeholder approval, accessibility, and stable public URLs precede audience growth or monetization. Phase 2 remains deferred; Phase 6 has not started.
+Trust, evidence provenance, stakeholder approval, accessibility, and stable public URLs precede audience growth or monetization. Phase 2 design-system work is implemented locally; audience-growth features remain deferred. Phase 6 has not started.

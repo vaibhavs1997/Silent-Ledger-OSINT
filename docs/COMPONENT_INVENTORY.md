@@ -31,4 +31,4 @@
 | `ShareLinks.astro`             | Provides URL-encoded external share and email links.                                      | Shared article template.                                                                        |
 | `MetricCard.astro`             | Existing metric card.                                                                     | Retained for compatibility; homepage does not show unverified sample values as live indicators. |
 
-Component files and route wiring are summarized in this inventory to support later design-system work without adding active commercial or collection controls.
+Additional Phase 2 components include `ThemeToggle.astro` for persistent theme preferences and `DataStatus.astro` for available, stale, and unavailable observation states. `/design-system` is an internal, noindex showcase for tokens, typography, controls, and data states. Component files and route wiring are summarized here without adding active commercial or collection controls.

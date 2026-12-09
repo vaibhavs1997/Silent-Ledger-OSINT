@@ -2,27 +2,178 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --color-obsidian: #101419;
+  --color-slate: #1b222a;
+  --color-muted-gold: #d6b16c;
+  --color-ivory: #e7e5dc;
+  --color-steel: #8996a5;
+  --color-surface: #1b222a;
+  --color-border: #3b4652;
+  --color-focus: #f0cc85;
+  --shadow-editorial: 0 18px 50px rgba(16, 20, 25, 0.18);
+  --font-display: 'Merriweather', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --color-obsidian: #e7e5dc;
+  --color-slate: #f1efe7;
+  --color-muted-gold: #8d6b2f;
+  --color-ivory: #101419;
+  --color-steel: #526171;
+  --color-surface: #f1efe7;
+  --color-border: #b8b5aa;
+  --color-focus: #6e531f;
+  --shadow-editorial: 0 18px 50px rgba(16, 20, 25, 0.1);
+  color-scheme: light;
+}
+
 html {
-  background: #0f1115;
-  color: #e2e8f0;
+  background: var(--color-obsidian);
+  color: var(--color-ivory);
+  scroll-behavior: smooth;
 }
 
 body {
-  @apply bg-charcoal text-ink antialiased;
+  @apply min-h-screen antialiased;
+  background: var(--color-obsidian);
+  color: var(--color-ivory);
+  font-family: var(--font-mono);
+}
+
+body,
+a,
+button,
+summary,
+input,
+select,
+textarea {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
 }
 
 a {
-  @apply transition-colors;
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  color: var(--color-muted-gold);
+}
+
+button,
+summary,
+select {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--color-muted-gold);
+  color: var(--color-obsidian);
 }
 
 :focus-visible {
-  @apply outline-2 outline-offset-4 outline-[#D97706];
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 md:py-14 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[0.68rem] uppercase tracking-[0.28em];
+    color: var(--color-muted-gold);
+  }
+
+  .display-title {
+    font-family: var(--font-display);
+    @apply text-4xl leading-tight sm:text-5xl lg:text-6xl;
+    letter-spacing: -0.035em;
+  }
+
+  .editorial-card {
+    @apply border p-5 sm:p-6;
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-editorial);
+  }
+
+  .editorial-card:hover {
+    border-color: var(--color-muted-gold);
+  }
+
+  .theme-toggle {
+    @apply inline-flex items-center gap-2 border px-3 py-2 font-mono text-[0.65rem] uppercase tracking-[0.16em];
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-ivory);
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--color-muted-gold);
+    color: var(--color-muted-gold);
+  }
+
+  .field-control {
+    @apply border px-3 py-2 font-mono text-xs;
+    background: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-ivory);
+  }
+
+  .field-control:focus-visible {
+    border-color: var(--color-muted-gold);
+  }
+
+  .prose-theme {
+    --tw-prose-body: var(--color-ivory);
+    --tw-prose-headings: var(--color-ivory);
+    --tw-prose-links: var(--color-muted-gold);
+    --tw-prose-bold: var(--color-ivory);
+    --tw-prose-counters: var(--color-steel);
+    --tw-prose-bullets: var(--color-muted-gold);
+    --tw-prose-quotes: var(--color-ivory);
+    --tw-prose-quote-borders: var(--color-muted-gold);
+    --tw-prose-captions: var(--color-steel);
+    --tw-prose-th-borders: var(--color-border);
+    --tw-prose-td-borders: var(--color-border);
+  }
 }
 
 .skip-link {
-  @apply sr-only fixed left-4 top-4 z-50 bg-[#D97706] px-4 py-2 font-mono text-xs text-[#0F1115];
+  @apply sr-only fixed left-4 top-4 z-50 px-4 py-2 font-mono text-xs;
+  background: var(--color-muted-gold);
+  color: var(--color-obsidian);
 }
 
 .skip-link:focus {
   @apply not-sr-only;
+}
+
+@media (max-width: 767px) {
+  .mobile-menu[open] summary {
+    color: var(--color-muted-gold);
+  }
 }

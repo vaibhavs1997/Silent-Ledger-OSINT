@@ -1,0 +1,32 @@
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
+  <span aria-hidden="true" data-theme-icon>◐</span>
+  <span data-theme-label>LIGHT</span>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.querySelector('[data-theme-toggle]');
+  const icon = document.querySelector('[data-theme-icon]');
+  const label = document.querySelector('[data-theme-label]');
+
+  const applyTheme = (theme: 'dark' | 'light') => {
+    root.dataset.theme = theme;
+    localStorage.setItem('silent-ledger-theme', theme);
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    toggle?.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
+    if (label) label.textContent = nextTheme.toUpperCase();
+    if (icon) icon.textContent = theme === 'dark' ? '◐' : '◑';
+  };
+
+  const stored = localStorage.getItem('silent-ledger-theme');
+  applyTheme(
+    stored === 'light' || stored === 'dark'
+      ? stored
+      : root.dataset.theme === 'light'
+        ? 'light'
+        : 'dark',
+  );
+  toggle?.addEventListener('click', () =>
+    applyTheme(root.dataset.theme === 'light' ? 'dark' : 'light'),
+  );
+</script>

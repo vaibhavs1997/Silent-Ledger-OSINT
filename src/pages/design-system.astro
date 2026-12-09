@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DataStatus from '../components/DataStatus.astro';
+---
+
+<BaseLayout
+  title="Design System · Silent Ledger OSINT"
+  description="Internal design-system reference for Silent Ledger."
+  noindex
+>
+  <section class="mb-12">
+    <p class="eyebrow">Internal reference</p>
+    <h1 class="display-title mt-5">Design system</h1>
+    <p class="mt-5 max-w-2xl font-serif text-lg leading-8 text-muted">
+      A compact reference for the editorial tokens, accessible controls, and evidence states used
+      across the Ledger.
+    </p>
+  </section>
+  <section class="mb-10" aria-labelledby="palette">
+    <h2 id="palette" class="section-title">Approved palette</h2>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        [
+          ['Obsidian', 'var(--color-obsidian)'],
+          ['Slate', 'var(--color-slate)'],
+          ['Muted Gold', 'var(--color-muted-gold)'],
+          ['Ivory', 'var(--color-ivory)'],
+          ['Steel', 'var(--color-steel)'],
+        ].map(([name, color]) => (
+          <div class="editorial-card overflow-hidden">
+            <div class="h-20" style={`background:${color}`} />
+            <div class="p-4">
+              <>
+                <p class="font-mono text-xs text-ink">{name}</p>
+                <p class="mt-1 font-mono text-[10px] text-muted">{color}</p>
+              </>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  <section class="mb-10" aria-labelledby="type">
+    <h2 id="type" class="section-title">Editorial type</h2>
+    <div class="editorial-card space-y-4 p-6">
+      <p class="display-title">Evidence before reach.</p>
+      <p class="font-serif text-lg leading-8 text-muted">
+        Merriweather carries reading and interpretation. JetBrains Mono carries metadata, labels,
+        dates, and data.
+      </p>
+      <button class="theme-toggle" type="button">Keyboard-ready control</button>
+    </div>
+  </section>
+  <section aria-labelledby="states">
+    <h2 id="states" class="section-title">Data states</h2>
+    <div class="grid gap-4 md:grid-cols-3">
+      <div class="editorial-card p-5"><DataStatus status="available" /></div>
+      <div class="editorial-card p-5"><DataStatus status="stale" /></div>
+      <div class="editorial-card p-5">
+        <DataStatus
+          status="unavailable"
+          unavailableReason="No approved observation is available."
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

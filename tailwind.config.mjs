@@ -6,12 +6,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        charcoal: '#0F1115',
-        surface: '#161920',
-        border: '#262A34',
-        ink: '#E2E8F0',
-        muted: '#94A3B8',
-        amber: '#D97706',
+        obsidian: 'var(--color-obsidian)',
+        charcoal: 'var(--color-obsidian)',
+        slate: 'var(--color-slate)',
+        surface: 'var(--color-surface)',
+        border: 'var(--color-border)',
+        ivory: 'var(--color-ivory)',
+        ink: 'var(--color-ivory)',
+        steel: 'var(--color-steel)',
+        muted: 'var(--color-steel)',
+        gold: 'var(--color-muted-gold)',
+        amber: 'var(--color-muted-gold)',
       },
       fontFamily: {
         serif: ['Merriweather', 'serif'],

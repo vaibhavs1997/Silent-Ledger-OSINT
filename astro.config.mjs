@@ -20,6 +20,7 @@ export default defineConfig({
         const pathname = new URL(page).pathname.replace(/\/$/, '') || '/';
         return (
           !pathname.includes('/briefs/supply-chain-fragmentation.md') &&
+          pathname !== '/design-system' &&
           !stakeholderApprovalRequired.has(pathname)
         );
       },

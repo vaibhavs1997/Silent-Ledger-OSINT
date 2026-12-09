@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { categories } from '../lib/categories';
 import type { Breadcrumb } from '../lib/navigation';
 import { siteUrl } from '../lib/env';
@@ -66,8 +67,18 @@ const breadcrumbData = breadcrumbs.length
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('silent-ledger-theme');
+        const preferred = window.matchMedia('(prefers-color-scheme: light)').matches
+          ? 'light'
+          : 'dark';
+        document.documentElement.dataset.theme =
+          stored === 'light' || stored === 'dark' ? stored : preferred;
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
@@ -103,37 +114,17 @@ const breadcrumbData = breadcrumbs.length
   </head>
   <body class="min-h-screen bg-charcoal text-ink">
     <a href="#main-content" class="skip-link">Skip to content</a>
-    <header class="border-b border-border">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5">
+    <header class="border-b border-border bg-charcoal/95 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-5 sm:px-8">
         <a
           href="/"
           class="shrink-0 font-mono text-sm font-bold tracking-[0.2em] text-amber"
           aria-label="Silent Ledger home">SILENT LEDGER</a
         >
-        <nav
-          class="hidden flex-wrap items-center justify-end gap-x-5 gap-y-3 font-mono text-xs md:flex"
-          aria-label="Primary navigation"
-        >
-          {
-            primaryLinks.map((link) => (
-              <a
-                href={link.href}
-                aria-current={link.active ? 'page' : undefined}
-                class:list={['hover:text-amber', link.active && 'text-amber']}
-              >
-                {link.label}
-              </a>
-            ))
-          }
-        </nav>
-        <details class="relative md:hidden">
-          <summary
-            class="cursor-pointer list-none border border-border px-3 py-2 font-mono text-xs text-ink focus-visible:outline-2 focus-visible:outline-amber"
-            >MENU</summary
-          >
+        <div class="hidden items-center gap-5 md:flex">
           <nav
-            class="absolute right-0 top-full z-20 mt-2 grid min-w-48 gap-4 border border-border bg-surface p-4 font-mono text-xs"
-            aria-label="Mobile navigation"
+            class="flex flex-wrap items-center justify-end gap-x-5 gap-y-3 font-mono text-xs"
+            aria-label="Primary navigation"
           >
             {
               primaryLinks.map((link) => (
@@ -147,15 +138,41 @@ const breadcrumbData = breadcrumbs.length
               ))
             }
           </nav>
-        </details>
+          <ThemeToggle />
+        </div>
+        <div class="flex items-center gap-2 md:hidden">
+          <details class="relative">
+            <summary
+              class="cursor-pointer list-none border border-border px-3 py-2 font-mono text-xs text-ink focus-visible:outline-2 focus-visible:outline-amber"
+              >MENU</summary
+            >
+            <nav
+              class="absolute right-0 top-full z-20 mt-2 grid min-w-48 gap-4 border border-border bg-surface p-4 font-mono text-xs"
+              aria-label="Mobile navigation"
+            >
+              {
+                primaryLinks.map((link) => (
+                  <a
+                    href={link.href}
+                    aria-current={link.active ? 'page' : undefined}
+                    class:list={['hover:text-amber', link.active && 'text-amber']}
+                  >
+                    {link.label}
+                  </a>
+                ))
+              }
+            </nav>
+          </details>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
-    <main id="main-content" class="mx-auto w-full max-w-6xl px-6 py-10 md:py-12" tabindex="-1">
+    <main id="main-content" class="page-shell" tabindex="-1">
       <Breadcrumbs items={breadcrumbs} />
       <slot />
     </main>
     <footer class="border-t border-border">
-      <div class="mx-auto grid max-w-6xl gap-10 px-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
         <div>
           <a href="/" class="font-mono text-xs font-bold tracking-[0.2em] text-amber"
             >SILENT LEDGER</a
