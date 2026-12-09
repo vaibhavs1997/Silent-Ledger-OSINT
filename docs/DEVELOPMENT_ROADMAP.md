@@ -2,7 +2,7 @@
 
 ## Current reconciliation
 
-Phases 0–5 are completed and documented. Phase 2 is the approved design-system implementation, not audience growth. Phase 6.1 is complete, merged, and production-validated. Phase 6.2 has not started and requires approval before work begins. External integrations remain disabled. Phase 7 has not started.
+Phases 0–5 are completed and documented. Phase 2 is the approved design-system implementation, not audience growth. Phase 6.1 is complete, merged, and production-validated. Phase 6.2 preparation and technical validation are in progress; publication, policy approval, and external integrations remain gated on stakeholder approval. Phase 7 has not started.
 
 ## Phase 0 — discovery and audit
 

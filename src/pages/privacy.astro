@@ -10,25 +10,34 @@ import AnalyticsConsent from '../components/AnalyticsConsent.astro';
   breadcrumbs={[{ label: 'Privacy policy' }]}
   draft
 >
-  <h2>Information collected by this site</h2>
+  <h2>Current site features</h2>
   <p>
-    This site currently has no accounts, newsletter form, analytics integration, or payment flow.
-    The site itself does not provide a mechanism to submit personal information.
+    This site has no accounts, active newsletter submission, Google Analytics 4 collection, or
+    payment processing. The newsletter page displays a preview email field, but its submit control
+    is disabled; entered text is not submitted or stored by the site. Reader feedback is disabled,
+    and the contact page has no submission form or monitored address.
   </p>
-  <h2>Third-party font requests</h2>
+  <h2>Browser preferences</h2>
   <p>
-    The site loads fonts from Google Fonts. When a page is opened, the browser requests font
-    resources from Google; those requests are subject to Google's own privacy terms.
+    The site may store a selected theme in local storage under <code>silent-ledger-theme</code>. The
+    privacy controls can store an allow/reject choice under
+    <code>silent-ledger-analytics-consent</code>; this choice stays in the browser and does not
+    activate analytics or send data to a provider. These preferences remain until changed or cleared
+    in browser settings.
   </p>
-  <h2>Hosting and technical logs</h2>
+  <h2>Fonts and hosting</h2>
   <p>
-    The production hosting provider has not been selected. A hosting provider may process technical
-    request data under its own terms; details will be added when deployment is configured.
+    Fonts are self-hosted from this site's <code>/fonts/</code> paths; the site does not load Google Fonts.
+    The production site is hosted on Vercel. The hosting platform may process technical request information
+    to deliver and protect the site. The operator must confirm the account's log categories, region, access,
+    retention, subprocessors, and enabled platform analytics before this draft is approved.
   </p>
-  <h2>Changes</h2>
+  <h2>Contact and future changes</h2>
   <p>
-    This policy will be updated before any form, analytics, account, or payment service is
-    introduced.
+    A monitored privacy contact has not yet been configured. This draft must be updated with an
+    approved contact and checked against the deployed hosting settings before publication. Any
+    future newsletter, analytics, advertising, account, or payment service requires a policy update
+    and separate approval before collection begins.
   </p>
   <div class="not-prose mt-8"><AnalyticsConsent /></div>
 </ContentPage>
