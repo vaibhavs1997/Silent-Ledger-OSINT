@@ -27,8 +27,27 @@ const posts = (await getPublishedContent()).filter(({ data }) => data.category =
   </section>
   <section aria-labelledby="published-briefs">
     <SectionHeading title="Published briefs" />
-    {posts.length > 0
-      ? <div class="space-y-4">{posts.map((post) => <IntelligenceCard title={post.data.title} summary={post.data.executiveSummary ?? post.data.summary} category={post.data.category} date={post.data.publicationDate} href={getContentUrl(post.data.contentType, post.slug)} />)}</div>
-      : <EmptyState title="No briefs in this category" message="There is no source-reviewed research published in this category yet." href="/intelligence" linkLabel="View all intelligence" />}
+    {
+      posts.length > 0 ? (
+        <div class="space-y-4">
+          {posts.map((post) => (
+            <IntelligenceCard
+              title={post.data.title}
+              summary={post.data.executiveSummary ?? post.data.summary}
+              category={post.data.category}
+              date={post.data.publicationDate}
+              href={getContentUrl(post.data.contentType, post.slug)}
+            />
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title="No briefs in this category"
+          message="There is no source-reviewed research published in this category yet."
+          href="/intelligence"
+          linkLabel="View all intelligence"
+        />
+      )
+    }
   </section>
 </BaseLayout>

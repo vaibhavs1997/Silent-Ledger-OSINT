@@ -28,19 +28,33 @@ const { entries, pageNumber, pageCount } = Astro.props;
   <section aria-labelledby="published-entries">
     <SectionHeading title={`Published entries · page ${pageNumber}`} />
     <div class="space-y-4">
-      {entries.map(({ data, slug }) => (
-        <IntelligenceCard
-          title={data.title}
-          summary={data.executiveSummary ?? data.summary}
-          category={data.category}
-          date={data.publicationDate}
-          href={getContentUrl(data.contentType, slug)}
-        />
-      ))}
+      {
+        entries.map(({ data, slug }) => (
+          <IntelligenceCard
+            title={data.title}
+            summary={data.executiveSummary ?? data.summary}
+            category={data.category}
+            date={data.publicationDate}
+            href={getContentUrl(data.contentType, slug)}
+          />
+        ))
+      }
     </div>
     <nav class="mt-8 flex justify-between" aria-label="Archive pagination">
-      <a class="border border-border px-4 py-2 font-mono text-xs text-amber hover:border-amber" href={pageNumber === 2 ? '/archive' : `/archive/${pageNumber - 1}`}>Previous page</a>
-      {pageNumber < pageCount && <a class="border border-border px-4 py-2 font-mono text-xs text-amber hover:border-amber" href={`/archive/${pageNumber + 1}`}>Next page</a>}
+      <a
+        class="border border-border px-4 py-2 font-mono text-xs text-amber hover:border-amber"
+        href={pageNumber === 2 ? '/archive' : `/archive/${pageNumber - 1}`}>Previous page</a
+      >
+      {
+        pageNumber < pageCount && (
+          <a
+            class="border border-border px-4 py-2 font-mono text-xs text-amber hover:border-amber"
+            href={`/archive/${pageNumber + 1}`}
+          >
+            Next page
+          </a>
+        )
+      }
     </nav>
   </section>
 </BaseLayout>

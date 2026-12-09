@@ -42,7 +42,11 @@ const primaryLinks = [
   { label: 'CATEGORIES', href: '/categories', active: pathname.startsWith('/categories') },
   { label: 'VAULT', href: '/vault', active: pathname.startsWith('/vault') },
   { label: 'RESEARCH', href: '/research', active: pathname.startsWith('/research') },
-  { label: 'ABOUT', href: '/about', active: ['/about', '/methodology', '/editorial-policy', '/corrections'].includes(pathname) },
+  {
+    label: 'ABOUT',
+    href: '/about',
+    active: ['/about', '/methodology', '/editorial-policy', '/corrections'].includes(pathname),
+  },
 ];
 const breadcrumbData = breadcrumbs.length
   ? {
@@ -79,29 +83,69 @@ const breadcrumbData = breadcrumbs.length
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
-    {breadcrumbData && <script type="application/ld+json" set:html={serializeJsonLd(breadcrumbData)} />}
-    {structuredData && <script type="application/ld+json" set:html={serializeJsonLd(structuredData)} />}
+    {
+      breadcrumbData && (
+        <script type="application/ld+json" set:html={serializeJsonLd(breadcrumbData)} />
+      )
+    }
+    {
+      structuredData && (
+        <script type="application/ld+json" set:html={serializeJsonLd(structuredData)} />
+      )
+    }
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Merriweather:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
     <title>{title}</title>
   </head>
   <body class="min-h-screen bg-charcoal text-ink">
     <a href="#main-content" class="skip-link">Skip to content</a>
     <header class="border-b border-border">
       <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-5">
-        <a href="/" class="shrink-0 font-mono text-sm font-bold tracking-[0.2em] text-amber" aria-label="Silent Ledger home">SILENT LEDGER</a>
-        <nav class="hidden flex-wrap items-center justify-end gap-x-5 gap-y-3 font-mono text-xs md:flex" aria-label="Primary navigation">
-          {primaryLinks.map((link) => (
-            <a href={link.href} aria-current={link.active ? 'page' : undefined} class:list={['hover:text-amber', link.active && 'text-amber']}>{link.label}</a>
-          ))}
+        <a
+          href="/"
+          class="shrink-0 font-mono text-sm font-bold tracking-[0.2em] text-amber"
+          aria-label="Silent Ledger home">SILENT LEDGER</a
+        >
+        <nav
+          class="hidden flex-wrap items-center justify-end gap-x-5 gap-y-3 font-mono text-xs md:flex"
+          aria-label="Primary navigation"
+        >
+          {
+            primaryLinks.map((link) => (
+              <a
+                href={link.href}
+                aria-current={link.active ? 'page' : undefined}
+                class:list={['hover:text-amber', link.active && 'text-amber']}
+              >
+                {link.label}
+              </a>
+            ))
+          }
         </nav>
         <details class="relative md:hidden">
-          <summary class="cursor-pointer list-none border border-border px-3 py-2 font-mono text-xs text-ink focus-visible:outline-2 focus-visible:outline-amber">MENU</summary>
-          <nav class="absolute right-0 top-full z-20 mt-2 grid min-w-48 gap-4 border border-border bg-surface p-4 font-mono text-xs" aria-label="Mobile navigation">
-            {primaryLinks.map((link) => (
-              <a href={link.href} aria-current={link.active ? 'page' : undefined} class:list={['hover:text-amber', link.active && 'text-amber']}>{link.label}</a>
-            ))}
+          <summary
+            class="cursor-pointer list-none border border-border px-3 py-2 font-mono text-xs text-ink focus-visible:outline-2 focus-visible:outline-amber"
+            >MENU</summary
+          >
+          <nav
+            class="absolute right-0 top-full z-20 mt-2 grid min-w-48 gap-4 border border-border bg-surface p-4 font-mono text-xs"
+            aria-label="Mobile navigation"
+          >
+            {
+              primaryLinks.map((link) => (
+                <a
+                  href={link.href}
+                  aria-current={link.active ? 'page' : undefined}
+                  class:list={['hover:text-amber', link.active && 'text-amber']}
+                >
+                  {link.label}
+                </a>
+              ))
+            }
           </nav>
         </details>
       </div>
@@ -113,8 +157,12 @@ const breadcrumbData = breadcrumbs.length
     <footer class="border-t border-border">
       <div class="mx-auto grid max-w-6xl gap-10 px-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <a href="/" class="font-mono text-xs font-bold tracking-[0.2em] text-amber">SILENT LEDGER</a>
-          <p class="mt-3 max-w-xs font-serif text-sm leading-6 text-muted">Independent, evidence-led analysis of geopolitical and economic systems.</p>
+          <a href="/" class="font-mono text-xs font-bold tracking-[0.2em] text-amber"
+            >SILENT LEDGER</a
+          >
+          <p class="mt-3 max-w-xs font-serif text-sm leading-6 text-muted">
+            Independent, evidence-led analysis of geopolitical and economic systems.
+          </p>
         </div>
         <nav aria-label="Explore" class="font-mono text-xs">
           <h2 class="mb-4 text-ink">EXPLORE</h2>
@@ -130,7 +178,15 @@ const breadcrumbData = breadcrumbs.length
         <nav aria-label="Categories" class="font-mono text-xs">
           <h2 class="mb-4 text-ink">CATEGORIES</h2>
           <ul class="space-y-3 text-muted">
-            {categories.map((category) => <li><a class="hover:text-amber" href={`/categories/${category.slug}`}>{category.name}</a></li>)}
+            {
+              categories.map((category) => (
+                <li>
+                  <a class="hover:text-amber" href={`/categories/${category.slug}`}>
+                    {category.name}
+                  </a>
+                </li>
+              ))
+            }
           </ul>
         </nav>
         <nav aria-label="About and policies" class="font-mono text-xs">
@@ -147,7 +203,11 @@ const breadcrumbData = breadcrumbs.length
           </ul>
         </nav>
       </div>
-      <p class="mx-auto max-w-6xl border-t border-border px-6 py-5 font-mono text-[10px] text-muted">SILENT LEDGER OSINT · PUBLIC RESEARCH</p>
+      <p
+        class="mx-auto max-w-6xl border-t border-border px-6 py-5 font-mono text-[10px] text-muted"
+      >
+        SILENT LEDGER OSINT · PUBLIC RESEARCH
+      </p>
     </footer>
   </body>
 </html>

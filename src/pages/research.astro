@@ -16,20 +16,28 @@ const dossiers = (await getPublishedContent()).filter(
   eyebrow="Research"
   breadcrumbs={[{ label: 'Research dossiers' }]}
 >
-  {dossiers.length ? (
-    <div class="space-y-4">
-      {dossiers.map(({ data, slug }) => (
-        <ResearchDossierCard
-          title={data.title}
-          summary={data.executiveSummary ?? data.summary}
-          href={getContentUrl(data.contentType, slug)}
-          {...(data.modifiedDate ? { updated: data.modifiedDate } : {})}
-        />
-      ))}
-    </div>
-  ) : (
-    <EmptyState title="No dossiers published" message="No completed research dossiers are available. Paid reports and membership access are not offered." />
-  )}
+  {
+    dossiers.length ? (
+      <div class="space-y-4">
+        {dossiers.map(({ data, slug }) => (
+          <ResearchDossierCard
+            title={data.title}
+            summary={data.executiveSummary ?? data.summary}
+            href={getContentUrl(data.contentType, slug)}
+            {...(data.modifiedDate ? { updated: data.modifiedDate } : {})}
+          />
+        ))}
+      </div>
+    ) : (
+      <EmptyState
+        title="No dossiers published"
+        message="No completed research dossiers are available. Paid reports and membership access are not offered."
+      />
+    )
+  }
   <h2>Publication standard</h2>
-  <p>Any future dossier will identify its scope, evidence base, limitations, and publication date. No paid research product is currently available.</p>
+  <p>
+    Any future dossier will identify its scope, evidence base, limitations, and publication date. No
+    paid research product is currently available.
+  </p>
 </ContentPage>

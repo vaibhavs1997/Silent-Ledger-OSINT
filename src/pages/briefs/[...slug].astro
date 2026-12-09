@@ -6,9 +6,7 @@ export async function getStaticPaths() {
   const withdrawnLegacyEntry = (await getCollection('briefs')).find(
     ({ slug, data }) => slug === 'supply-chain-fragmentation' && data.status === 'withdrawn',
   );
-  return withdrawnLegacyEntry
-    ? [{ params: { slug: `${withdrawnLegacyEntry.slug}.md` } }]
-    : [];
+  return withdrawnLegacyEntry ? [{ params: { slug: `${withdrawnLegacyEntry.slug}.md` } }] : [];
 }
 ---
 
@@ -19,9 +17,18 @@ export async function getStaticPaths() {
   noindex
 >
   <section class="mx-auto max-w-[680px]" aria-labelledby="withdrawn-title">
-    <p class="font-mono text-xs uppercase tracking-wider text-amber">Withdrawn · Legacy URL retained</p>
-    <h1 id="withdrawn-title" class="mt-5 font-serif text-4xl leading-tight text-ink">This sample entry is not published</h1>
-    <p class="mt-5 font-serif text-lg leading-8 text-muted">The earlier illustrative text did not have documented source references and has been withdrawn. It should not be treated as intelligence or factual reporting.</p>
-    <a class="mt-8 inline-block font-mono text-xs text-amber hover:text-ink" href="/intelligence">Return to intelligence</a>
+    <p class="font-mono text-xs uppercase tracking-wider text-amber">
+      Withdrawn · Legacy URL retained
+    </p>
+    <h1 id="withdrawn-title" class="mt-5 font-serif text-4xl leading-tight text-ink">
+      This sample entry is not published
+    </h1>
+    <p class="mt-5 font-serif text-lg leading-8 text-muted">
+      The earlier illustrative text did not have documented source references and has been
+      withdrawn. It should not be treated as intelligence or factual reporting.
+    </p>
+    <a class="mt-8 inline-block font-mono text-xs text-amber hover:text-ink" href="/intelligence"
+      >Return to intelligence</a
+    >
   </section>
 </BaseLayout>

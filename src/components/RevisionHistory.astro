@@ -8,16 +8,25 @@ interface Props {
 const { revisions } = Astro.props;
 ---
 
-{revisions.length > 0 && (
-  <section class="mt-10 border-t border-border pt-6" aria-labelledby="revision-history-heading">
-    <h2 id="revision-history-heading" class="font-mono text-sm uppercase tracking-[0.2em] text-ink">Corrections and revisions</h2>
-    <ol class="mt-4 space-y-4">
-      {revisions.map((revision) => (
-        <li>
-          <p class="font-mono text-xs uppercase text-amber">{revision.type} · {revision.date.toISOString().slice(0, 10)}</p>
-          <p class="mt-1 font-serif leading-7 text-muted">{revision.summary}</p>
-        </li>
-      ))}
-    </ol>
-  </section>
-)}
+{
+  revisions.length > 0 && (
+    <section class="mt-10 border-t border-border pt-6" aria-labelledby="revision-history-heading">
+      <h2
+        id="revision-history-heading"
+        class="font-mono text-sm uppercase tracking-[0.2em] text-ink"
+      >
+        Corrections and revisions
+      </h2>
+      <ol class="mt-4 space-y-4">
+        {revisions.map((revision) => (
+          <li>
+            <p class="font-mono text-xs uppercase text-amber">
+              {revision.type} · {revision.date.toISOString().slice(0, 10)}
+            </p>
+            <p class="mt-1 font-serif leading-7 text-muted">{revision.summary}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}

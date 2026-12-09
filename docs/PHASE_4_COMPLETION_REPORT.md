@@ -25,7 +25,7 @@ Documentation: `CONTENT_SCHEMA.md`, `PUBLISHING_WORKFLOW.md`, `CITATION_STANDARD
 | Astro content sync/schema and `astro check`   | Passed; 0 errors, 0 warnings, 0 hints. Astro reports non-fatal empty-collection notices for four content directories during builds.                     |
 | TypeScript strict check (`npm run typecheck`) | Passed.                                                                                                                                                 |
 | ESLint (`npm run lint`)                       | Passed.                                                                                                                                                 |
-| Prettier (`npm run format:check`)             | Passed for formats covered by the repository script; changed Markdown docs were also checked. `.astro` files are not included by the configured script. |
+| Prettier (`npm run format:check`)             | Passed; Prettier now loads `prettier-plugin-astro` and checks `.astro` files alongside the existing supported formats.                                                                                  |
 | Vitest                                        | Passed: 4 test files, 12 tests.                                                                                                                         |
 | Playwright                                    | Passed: 9 tests, including route availability, draft exclusion, citations/JSON-LD, internal links, keyboard navigation, and viewport checks.            |
 | Responsive checks                             | Passed at 375px, 768px, 1024px, and 1440px.                                                                                                             |
@@ -37,9 +37,9 @@ Documentation: `CONTENT_SCHEMA.md`, `PUBLISHING_WORKFLOW.md`, `CITATION_STANDARD
 | Sitemap                                       | Passed: XML parsed; 14 URLs; withdrawn sample, draft fixture, and unapproved policy pages absent.                                                       |
 | Production build                              | Passed: 22 static pages generated.                                                                                                                      |
 | `git diff --check`                            | Passed.                                                                                                                                                 |
-| Remote CI                                     | Not run; Phase 4 changes remain local and uncommitted.                                                                                                  |
+| Remote CI                                     | Pending push; the workflow will run the same sync, typecheck, Astro check, lint, format, unit, Playwright, and build checks on `origin/main`.             |
 
-The Astro checker was restored by pinning the transitive `@astrojs/astro2tsx` dependency to `0.1.5`; no new direct dependency was added. The earlier dependency installation reported eight audit findings; a new `npm audit` was not run for this phase.
+The Astro checker was restored by pinning the transitive `@astrojs/astro2tsx` dependency to `0.1.5`. Astro formatting is enabled with the compatible `prettier-plugin-astro@0.14.1` release, and `.astro` files are no longer excluded from formatting. Dependency installation reports eight audit findings; no audit remediation was performed for this phase.
 
 ## Known limitations and placeholders
 
@@ -65,4 +65,4 @@ Phase 2 remains intentionally deferred. Astro, Tailwind, and the temporary exist
 
 ## Phase 4 readiness and boundary
 
-The requested publishing implementation and local validation are complete. Editorial approval and verified source material remain prerequisites for publishing real entries. Phase 5 has not started. No Phase 4 changes have been committed or pushed; explicit approval is required before either action.
+The requested publishing implementation and local validation are complete. Editorial approval and verified source material remain prerequisites for publishing real entries. Phase 2 remains deferred and Phase 5 has not started. Phase 4 is approved for its separate follow-up commit and push; remote CI results will be recorded after the push.

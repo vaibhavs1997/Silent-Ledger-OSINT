@@ -24,44 +24,57 @@ export async function getStaticPaths() {
 const { entry, citationFixture = false } = Astro.props as Props;
 const rendered = entry ? await render(entry) : undefined;
 const allPublished = await getPublishedContent();
-const related = entry
-  ? getRelatedContent(entry, allPublished)
-  : [];
+const related = entry ? getRelatedContent(entry, allPublished) : [];
 const fixtureSource = {
-    id: 'iana-example-domains',
-    title: 'Example Domains',
-    publisher: 'Internet Assigned Numbers Authority',
-    url: 'https://www.iana.org/domains/reserved',
-    accessedAt: new Date('2026-12-09T00:00:00Z'),
-    sourceType: 'primary',
+  id: 'iana-example-domains',
+  title: 'Example Domains',
+  publisher: 'Internet Assigned Numbers Authority',
+  url: 'https://www.iana.org/domains/reserved',
+  accessedAt: new Date('2026-12-09T00:00:00Z'),
+  sourceType: 'primary',
 } as const;
 const fixtureData = createContentSchema('intelligence-brief').parse({
-    contentType: 'intelligence-brief',
-    title: 'Citation renderer test fixture',
-    slug: 'citation-render-test',
-    summary: 'Development-only test content. This is not a research publication.',
-    category: 'Geopolitics & Strategy',
-    publicationDate: '2026-12-09',
-    readingTimeMinutes: 1,
-    keyFindings: ['This is a test-only finding.'],
-    researchLimitations: ['This fixture contains no research.'],
-    sources: [fixtureSource],
-    status: 'published',
-    workflowStage: 'publication',
-    approvedBy: 'Automated test fixture',
-    approvedAt: '2026-12-09',
+  contentType: 'intelligence-brief',
+  title: 'Citation renderer test fixture',
+  slug: 'citation-render-test',
+  summary: 'Development-only test content. This is not a research publication.',
+  category: 'Geopolitics & Strategy',
+  publicationDate: '2026-12-09',
+  readingTimeMinutes: 1,
+  keyFindings: ['This is a test-only finding.'],
+  researchLimitations: ['This fixture contains no research.'],
+  sources: [fixtureSource],
+  status: 'published',
+  workflowStage: 'publication',
+  approvedBy: 'Automated test fixture',
+  approvedAt: '2026-12-09',
 });
 ---
 
-{citationFixture ? (
-  <EditorialArticle data={fixtureData} slug="__citation-render-test" headings={[]} related={[]} noindex>
-    <p>
-      Development-only citation rendering fixture; not research. Citation:{' '}
-      <a aria-label="Citation 1" href={getInlineCitationHref(fixtureSource.id)}>[1]</a>
-    </p>
-  </EditorialArticle>
-) : entry && rendered ? (
-  <EditorialArticle data={entry.data} slug={entry.slug} headings={rendered.headings} related={related}>
-    <rendered.Content />
-  </EditorialArticle>
-) : null}
+{
+  citationFixture ? (
+    <EditorialArticle
+      data={fixtureData}
+      slug="__citation-render-test"
+      headings={[]}
+      related={[]}
+      noindex
+    >
+      <p>
+        Development-only citation rendering fixture; not research. Citation:{' '}
+        <a aria-label="Citation 1" href={getInlineCitationHref(fixtureSource.id)}>
+          [1]
+        </a>
+      </p>
+    </EditorialArticle>
+  ) : entry && rendered ? (
+    <EditorialArticle
+      data={entry.data}
+      slug={entry.slug}
+      headings={rendered.headings}
+      related={related}
+    >
+      <rendered.Content />
+    </EditorialArticle>
+  ) : null
+}

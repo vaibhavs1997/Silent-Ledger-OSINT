@@ -33,45 +33,135 @@ const categoryCounts = new Map(
   <section class="mb-14">
     <p class="font-mono text-xs uppercase tracking-[0.3em] text-amber">Public research desk</p>
     <h1 class="mt-5 max-w-3xl font-serif text-5xl leading-tight text-ink">The Briefing</h1>
-    <p class="mt-5 max-w-2xl font-serif text-lg leading-8 text-muted">Objective intelligence on the systems, signals, and strategic pressures reshaping the world. Analysis is published only when source material is available for review.</p>
+    <p class="mt-5 max-w-2xl font-serif text-lg leading-8 text-muted">
+      Objective intelligence on the systems, signals, and strategic pressures reshaping the world.
+      Analysis is published only when source material is available for review.
+    </p>
   </section>
 
   <section class="mb-14" aria-labelledby="featured-intelligence">
     <SectionHeading title="Featured intelligence" />
-    {featuredPost
-      ? <FeaturedArticleCard title={featuredPost.data.title} summary={featuredPost.data.executiveSummary ?? featuredPost.data.summary} category={featuredPost.data.category} date={featuredPost.data.publicationDate} href={getContentUrl(featuredPost.data.contentType, featuredPost.slug)} />
-      : <EmptyState title="No featured intelligence yet" message="There are no source-verified intelligence briefs available to feature." href="/intelligence" linkLabel="Browse intelligence" />}
+    {
+      featuredPost ? (
+        <FeaturedArticleCard
+          title={featuredPost.data.title}
+          summary={featuredPost.data.executiveSummary ?? featuredPost.data.summary}
+          category={featuredPost.data.category}
+          date={featuredPost.data.publicationDate}
+          href={getContentUrl(featuredPost.data.contentType, featuredPost.slug)}
+        />
+      ) : (
+        <EmptyState
+          title="No featured intelligence yet"
+          message="There are no source-verified intelligence briefs available to feature."
+          href="/intelligence"
+          linkLabel="Browse intelligence"
+        />
+      )
+    }
   </section>
 
   <section class="mb-14" aria-labelledby="latest-intelligence-briefs">
-    <SectionHeading title="Latest intelligence briefs" href="/intelligence" linkLabel="All intelligence" />
-    {briefs.length > 0
-      ? <div class="space-y-4">{briefs.map((post) => <IntelligenceCard title={post.data.title} summary={post.data.executiveSummary ?? post.data.summary} category={post.data.category} date={post.data.publicationDate} href={getContentUrl(post.data.contentType, post.slug)} />)}</div>
-      : <EmptyState title="No published briefs" message="The research archive is empty while source material and editorial review are completed. No illustrative or unverified entries are presented as intelligence." href="/methodology" linkLabel="Read the methodology" />}
+    <SectionHeading
+      title="Latest intelligence briefs"
+      href="/intelligence"
+      linkLabel="All intelligence"
+    />
+    {
+      briefs.length > 0 ? (
+        <div class="space-y-4">
+          {briefs.map((post) => (
+            <IntelligenceCard
+              title={post.data.title}
+              summary={post.data.executiveSummary ?? post.data.summary}
+              category={post.data.category}
+              date={post.data.publicationDate}
+              href={getContentUrl(post.data.contentType, post.slug)}
+            />
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title="No published briefs"
+          message="The research archive is empty while source material and editorial review are completed. No illustrative or unverified entries are presented as intelligence."
+          href="/methodology"
+          linkLabel="Read the methodology"
+        />
+      )
+    }
   </section>
 
   <section class="mb-14" aria-labelledby="global-economic-indicators">
-    <SectionHeading title="Global economic indicators" description="Only verified, provenance-backed data will be presented here." />
-    <EmptyState title="No verified indicators available" message="The Data Vault currently contains demonstration values only. They are not current economic readings and are excluded from this briefing." href="/vault" linkLabel="View Data Vault disclosure" />
+    <SectionHeading
+      title="Global economic indicators"
+      description="Only verified, provenance-backed data will be presented here."
+    />
+    <EmptyState
+      title="No verified indicators available"
+      message="The Data Vault currently contains demonstration values only. They are not current economic readings and are excluded from this briefing."
+      href="/vault"
+      linkLabel="View Data Vault disclosure"
+    />
   </section>
 
   <section class="mb-14" aria-labelledby="intelligence-categories">
     <SectionHeading title="Intelligence categories" href="/categories" linkLabel="All categories" />
-    <div class="grid gap-4 sm:grid-cols-2">{categories.map((category) => <CategoryCard category={category} count={categoryCounts.get(category.name) ?? 0} />)}</div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {
+        categories.map((category) => (
+          <CategoryCard category={category} count={categoryCounts.get(category.name) ?? 0} />
+        ))
+      }
+    </div>
   </section>
 
   <section class="mb-14" aria-labelledby="research-dossiers">
     <SectionHeading title="Research dossiers" href="/research" linkLabel="Research desk" />
-    {dossiers.length > 0
-      ? <div class="space-y-4">{dossiers.map(({ data, slug }) => <ResearchDossierCard title={data.title} summary={data.executiveSummary ?? data.summary} href={getContentUrl(data.contentType, slug)} {...(data.modifiedDate ? { updated: data.modifiedDate } : {})} />)}</div>
-      : <EmptyState title="No dossiers published" message="There are no completed, source-reviewed research dossiers available yet." href="/research" linkLabel="About research dossiers" />}
+    {
+      dossiers.length > 0 ? (
+        <div class="space-y-4">
+          {dossiers.map(({ data, slug }) => (
+            <ResearchDossierCard
+              title={data.title}
+              summary={data.executiveSummary ?? data.summary}
+              href={getContentUrl(data.contentType, slug)}
+              {...(data.modifiedDate ? { updated: data.modifiedDate } : {})}
+            />
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title="No dossiers published"
+          message="There are no completed, source-reviewed research dossiers available yet."
+          href="/research"
+          linkLabel="About research dossiers"
+        />
+      )
+    }
   </section>
 
   <section class="mb-14" aria-labelledby="emerging-signals">
     <SectionHeading title="Emerging signals" href="/signals" linkLabel="Signal archive" />
-    {signals.length > 0
-      ? <div class="space-y-4">{signals.map(({ data, slug }) => <IntelligenceCard title={data.title} summary={data.executiveSummary ?? data.summary} category={data.category} date={data.publicationDate} href={getContentUrl(data.contentType, slug)} />)}</div>
-      : <EmptyState title="No signals are being reported" message="Signal monitoring is not active. This section will only show developments supported by a documented source and review." />}
+    {
+      signals.length > 0 ? (
+        <div class="space-y-4">
+          {signals.map(({ data, slug }) => (
+            <IntelligenceCard
+              title={data.title}
+              summary={data.executiveSummary ?? data.summary}
+              category={data.category}
+              date={data.publicationDate}
+              href={getContentUrl(data.contentType, slug)}
+            />
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title="No signals are being reported"
+          message="Signal monitoring is not active. This section will only show developments supported by a documented source and review."
+        />
+      )
+    }
   </section>
 
   <section class="mb-14">
@@ -79,7 +169,14 @@ const categoryCounts = new Map(
   </section>
 
   <section>
-    <SectionHeading title="Research methodology" href="/methodology" linkLabel="Read the methodology" />
-    <p class="max-w-3xl font-serif leading-7 text-muted">Our editorial standard separates sourced observation from interpretation, records uncertainty, and avoids presenting sample data as live evidence.</p>
+    <SectionHeading
+      title="Research methodology"
+      href="/methodology"
+      linkLabel="Read the methodology"
+    />
+    <p class="max-w-3xl font-serif leading-7 text-muted">
+      Our editorial standard separates sourced observation from interpretation, records uncertainty,
+      and avoids presenting sample data as live evidence.
+    </p>
   </section>
 </BaseLayout>

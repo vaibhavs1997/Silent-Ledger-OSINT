@@ -23,13 +23,22 @@ const { title, description, eyebrow = 'Silent Ledger', breadcrumbs, draft = fals
     <p class="font-mono text-xs uppercase tracking-[0.3em] text-amber">{eyebrow}</p>
     <h1 class="mt-5 font-serif text-4xl leading-tight text-ink md:text-5xl">{title}</h1>
     <p class="mt-5 font-serif text-lg leading-8 text-muted">{description}</p>
-    {draft && (
-      <aside class="mt-6 border-l-2 border-amber bg-surface px-5 py-4" role="note">
-        <p class="font-mono text-xs uppercase tracking-wider text-amber">Draft · stakeholder approval required</p>
-        <p class="mt-2 font-serif leading-7 text-ink">This policy text is not approved or final. It is excluded from search indexing pending stakeholder review.</p>
-      </aside>
-    )}
-    <div class="prose prose-invert mt-8 max-w-none prose-headings:font-serif prose-headings:text-ink prose-p:font-serif prose-p:leading-7 prose-p:text-ink prose-li:font-serif prose-li:text-ink prose-a:text-amber">
+    {
+      draft && (
+        <aside class="mt-6 border-l-2 border-amber bg-surface px-5 py-4" role="note">
+          <p class="font-mono text-xs uppercase tracking-wider text-amber">
+            Draft · stakeholder approval required
+          </p>
+          <p class="mt-2 font-serif leading-7 text-ink">
+            This policy text is not approved or final. It is excluded from search indexing pending
+            stakeholder review.
+          </p>
+        </aside>
+      )
+    }
+    <div
+      class="prose prose-invert mt-8 max-w-none prose-headings:font-serif prose-headings:text-ink prose-p:font-serif prose-p:leading-7 prose-p:text-ink prose-li:font-serif prose-li:text-ink prose-a:text-amber"
+    >
       <slot />
     </div>
   </article>

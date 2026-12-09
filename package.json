@@ -10,8 +10,8 @@
     "typecheck": "tsc --noEmit",
     "astro:check": "astro check",
     "lint": "eslint .",
-    "format": "prettier --write \"**/*.{js,mjs,cjs,json,ts,css,yml,yaml}\"",
-    "format:check": "prettier --check \"**/*.{js,mjs,cjs,json,ts,css,yml,yaml}\"",
+    "format": "prettier --write \"**/*.{astro,js,mjs,cjs,json,ts,css,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{astro,js,mjs,cjs,json,ts,css,yml,yaml}\"",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
@@ -33,6 +33,7 @@
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^0.14.1",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.75.0",
     "vitest": "^5.1.2"

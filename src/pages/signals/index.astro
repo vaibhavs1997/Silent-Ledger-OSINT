@@ -19,24 +19,31 @@ const signals = (await getPublishedContent()).filter(
   <header class="mb-10">
     <p class="font-mono text-xs uppercase tracking-[0.3em] text-amber">Watchlist</p>
     <h1 class="mt-5 font-serif text-5xl text-ink">Emerging Signals</h1>
-    <p class="mt-4 max-w-2xl font-serif text-lg leading-8 text-muted">Signals will be clearly labelled, sourced, and separated from confirmed findings.</p>
+    <p class="mt-4 max-w-2xl font-serif text-lg leading-8 text-muted">
+      Signals will be clearly labelled, sourced, and separated from confirmed findings.
+    </p>
   </header>
   <section aria-labelledby="signals-list">
     <SectionHeading title="Published signals" />
-    {signals.length ? (
-      <div class="space-y-4">
-        {signals.map(({ data, slug }) => (
-          <IntelligenceCard
-            title={data.title}
-            summary={data.executiveSummary ?? data.summary}
-            category={data.category}
-            date={data.publicationDate}
-            href={getContentUrl(data.contentType, slug)}
-          />
-        ))}
-      </div>
-    ) : (
-      <EmptyState title="No signals published" message="No emerging signals have passed source verification and editorial review." />
-    )}
+    {
+      signals.length ? (
+        <div class="space-y-4">
+          {signals.map(({ data, slug }) => (
+            <IntelligenceCard
+              title={data.title}
+              summary={data.executiveSummary ?? data.summary}
+              category={data.category}
+              date={data.publicationDate}
+              href={getContentUrl(data.contentType, slug)}
+            />
+          ))}
+        </div>
+      ) : (
+        <EmptyState
+          title="No signals published"
+          message="No emerging signals have passed source verification and editorial review."
+        />
+      )
+    }
   </section>
 </BaseLayout>

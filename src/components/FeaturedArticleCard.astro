@@ -11,7 +11,11 @@ const { title, summary, category, date, href } = Astro.props;
 ---
 
 <article class="border border-amber/50 bg-surface p-7 md:p-9">
-  <p class="font-mono text-xs uppercase tracking-wider text-amber">{category} · {date.toISOString().slice(0, 10)}</p>
-  <h3 class="mt-4 max-w-3xl font-serif text-3xl leading-tight text-ink md:text-4xl"><a class="hover:text-amber" href={href}>{title}</a></h3>
+  <p class="font-mono text-xs uppercase tracking-wider text-amber">
+    {category} · {date.toISOString().slice(0, 10)}
+  </p>
+  <h3 class="mt-4 max-w-3xl font-serif text-3xl leading-tight text-ink md:text-4xl">
+    <a class="hover:text-amber" href={href}>{title}</a>
+  </h3>
   <p class="mt-4 max-w-3xl font-serif text-lg leading-8 text-muted">{summary}</p>
 </article>

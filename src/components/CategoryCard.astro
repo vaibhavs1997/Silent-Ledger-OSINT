@@ -10,7 +10,11 @@ const { category, count } = Astro.props;
 ---
 
 <article class="border border-border bg-surface p-5 hover:border-amber">
-  <h3 class="font-serif text-xl text-ink"><a class="hover:text-amber" href={`/categories/${category.slug}`}>{category.name}</a></h3>
+  <h3 class="font-serif text-xl text-ink">
+    <a class="hover:text-amber" href={`/categories/${category.slug}`}>{category.name}</a>
+  </h3>
   <p class="mt-2 font-serif leading-7 text-muted">{category.description}</p>
-  <p class="mt-4 font-mono text-xs text-muted">{count === 1 ? '1 published brief' : `${count} published briefs`}</p>
+  <p class="mt-4 font-mono text-xs text-muted">
+    {count === 1 ? '1 published brief' : `${count} published briefs`}
+  </p>
 </article>

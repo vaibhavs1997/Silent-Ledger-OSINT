@@ -10,7 +10,13 @@ const { title, summary, href, updated } = Astro.props;
 ---
 
 <article class="border border-border bg-surface p-5">
-  {updated && <p class="font-mono text-xs text-muted">UPDATED {updated.toISOString().slice(0, 10)}</p>}
-  <h3 class="mt-2 font-serif text-xl text-ink"><a class="hover:text-amber" href={href}>{title}</a></h3>
+  {
+    updated && (
+      <p class="font-mono text-xs text-muted">UPDATED {updated.toISOString().slice(0, 10)}</p>
+    )
+  }
+  <h3 class="mt-2 font-serif text-xl text-ink">
+    <a class="hover:text-amber" href={href}>{title}</a>
+  </h3>
   <p class="mt-2 font-serif leading-7 text-muted">{summary}</p>
 </article>

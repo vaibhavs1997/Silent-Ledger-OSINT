@@ -9,7 +9,9 @@ import { getPublishedContent } from '../lib/content';
 import { getContentUrl } from '../lib/content-utils';
 
 const parsedMetrics = parseMetrics(metrics);
-const insights = (await getPublishedContent()).filter(({ data }) => data.contentType === 'data-insight');
+const insights = (await getPublishedContent()).filter(
+  ({ data }) => data.contentType === 'data-insight',
+);
 ---
 
 <BaseLayout
@@ -20,41 +22,52 @@ const insights = (await getPublishedContent()).filter(({ data }) => data.content
   <section class="mb-10">
     <p class="font-mono text-xs uppercase tracking-[0.3em] text-amber">Structured data</p>
     <h1 class="mt-5 font-serif text-5xl text-ink">Data Vault</h1>
-    <p class="mt-4 max-w-2xl font-serif text-lg leading-8 text-muted">A compact register of indicators being considered for future tracking.</p>
+    <p class="mt-4 max-w-2xl font-serif text-lg leading-8 text-muted">
+      A compact register of indicators being considered for future tracking.
+    </p>
   </section>
   <aside class="mb-8 border-l-2 border-amber bg-surface px-5 py-4" role="note">
     <p class="font-mono text-xs uppercase tracking-wider text-amber">Demonstration values only</p>
-    <p class="mt-2 font-serif leading-7 text-ink">The figures below are sample fixtures, not current economic readings. They have not been independently verified and should not be used as evidence or for decision-making.</p>
+    <p class="mt-2 font-serif leading-7 text-ink">
+      The figures below are sample fixtures, not current economic readings. They have not been
+      independently verified and should not be used as evidence or for decision-making.
+    </p>
   </aside>
   <section aria-labelledby="sample-indicator-records">
     <SectionHeading title="Sample indicator records" />
     <div class="grid gap-4 md:grid-cols-3">
-      {parsedMetrics.map((metric) => (
-        <EconomicIndicatorCard
-          label={metric.label}
-          value={metric.value}
-          source={metric.source}
-          {...(metric.unit ? { unit: metric.unit } : {})}
-        />
-      ))}
+      {
+        parsedMetrics.map((metric) => (
+          <EconomicIndicatorCard
+            label={metric.label}
+            value={metric.value}
+            source={metric.source}
+            {...(metric.unit ? { unit: metric.unit } : {})}
+          />
+        ))
+      }
     </div>
   </section>
   <section class="mt-12" aria-labelledby="published-data-insights">
     <SectionHeading title="Published data insights" />
-    {insights.length > 0 ? (
-      <div class="space-y-4">
-        {insights.map(({ data, slug }) => (
-          <IntelligenceCard
-            title={data.title}
-            summary={data.executiveSummary ?? data.summary}
-            category={data.category}
-            date={data.publicationDate}
-            href={getContentUrl(data.contentType, slug)}
-          />
-        ))}
-      </div>
-    ) : (
-      <p class="font-serif leading-7 text-muted">No source-verified data insights have been published.</p>
-    )}
+    {
+      insights.length > 0 ? (
+        <div class="space-y-4">
+          {insights.map(({ data, slug }) => (
+            <IntelligenceCard
+              title={data.title}
+              summary={data.executiveSummary ?? data.summary}
+              category={data.category}
+              date={data.publicationDate}
+              href={getContentUrl(data.contentType, slug)}
+            />
+          ))}
+        </div>
+      ) : (
+        <p class="font-serif leading-7 text-muted">
+          No source-verified data insights have been published.
+        </p>
+      )
+    }
   </section>
 </BaseLayout>

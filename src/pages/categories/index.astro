@@ -16,12 +16,20 @@ const posts = await getPublishedContent();
   <section class="mb-10">
     <p class="font-mono text-xs uppercase tracking-[0.3em] text-amber">Research taxonomy</p>
     <h1 class="mt-5 font-serif text-5xl text-ink">Categories</h1>
-    <p class="mt-4 max-w-2xl font-serif text-lg leading-8 text-muted">A stable taxonomy for published analysis. Category pages remain empty until reviewed research is available.</p>
+    <p class="mt-4 max-w-2xl font-serif text-lg leading-8 text-muted">
+      A stable taxonomy for published analysis. Category pages remain empty until reviewed research
+      is available.
+    </p>
   </section>
   <SectionHeading title="Initial categories" />
   <div class="grid gap-4 sm:grid-cols-2">
-    {categories.map((category) => (
-      <CategoryCard category={category} count={posts.filter((post) => post.data.category === category.name).length} />
-    ))}
+    {
+      categories.map((category) => (
+        <CategoryCard
+          category={category}
+          count={posts.filter((post) => post.data.category === category.name).length}
+        />
+      ))
+    }
   </div>
 </BaseLayout>
