@@ -39,7 +39,14 @@ test('briefing homepage preserves the public experience', async ({ page }) => {
     'href',
     '#main-content',
   );
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /https?:\/\//);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://www.silentledger.co.in/',
+  );
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
+    'content',
+    'https://www.silentledger.co.in/',
+  );
 });
 
 test('existing public routes remain available', async ({ page }) => {

@@ -10,9 +10,10 @@ const stakeholderApprovalRequired = new Set([
   '/terms',
   '/disclaimer',
 ]);
+const canonicalProductionUrl = 'https://www.silentledger.co.in';
 
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'http://localhost:4321',
+  site: process.env.PUBLIC_SITE_URL || canonicalProductionUrl,
   integrations: [
     tailwind(),
     sitemap({

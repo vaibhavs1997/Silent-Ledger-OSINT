@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/validate-public-metadata.mjs",
     "preview": "astro preview",
     "typecheck": "tsc --noEmit",
     "astro:check": "astro check",

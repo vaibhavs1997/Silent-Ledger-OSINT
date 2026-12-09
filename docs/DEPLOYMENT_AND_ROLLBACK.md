@@ -11,6 +11,8 @@ No hosting provider, adapter, domain, or production environment is configured. T
 3. Run `npm run typecheck`, `npm run lint`, `npm run format:check`, `npm run test`, `npm run test:e2e`, and `npm run build`.
 4. Publish the generated `dist/` output using the selected static host.
 5. Verify the homepage, preserved public URLs, `/robots.txt`, sitemap, canonical tags, and metrics endpoint.
+6. Confirm `PUBLIC_SITE_URL=https://www.silentledger.co.in` in the Vercel production environment. The build rejects localhost origins and scans generated HTML/XML/TXT metadata for localhost URLs.
+7. Confirm the canonical origin is `https://www.silentledger.co.in` in canonical tags, Open Graph URLs, JSON-LD, RSS, robots, and sitemap output.
 6. Record the deployed commit, build timestamp, and validation results.
 
 ## Rollback procedure

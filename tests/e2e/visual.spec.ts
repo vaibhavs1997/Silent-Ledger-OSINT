@@ -10,6 +10,11 @@ const routes = [
 const themes = ['dark', 'light'] as const;
 const widths = [375, 768, 1024, 1440] as const;
 
+test.beforeEach(async ({ page }) => {
+  await page.route('https://fonts.googleapis.com/**', (route) => route.abort());
+  await page.route('https://fonts.gstatic.com/**', (route) => route.abort());
+});
+
 for (const [route, name] of routes) {
   for (const theme of themes) {
     for (const width of widths) {
@@ -20,6 +25,7 @@ for (const [route, name] of routes) {
         }, theme);
         await page.goto(route);
         await page.evaluate(() => document.fonts.ready);
+        await page.waitForTimeout(250);
         await expect(page).toHaveScreenshot(`${name}-${theme}-${width}.png`, {
           fullPage: true,
           animations: 'disabled',
