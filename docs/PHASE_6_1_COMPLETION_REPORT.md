@@ -21,14 +21,14 @@ Implementation and local validation are complete for stakeholder review. No comm
 | Formatting, typecheck, Astro check, lint, unit tests | Passed; formatting, TypeScript, Astro diagnostics (0 errors/warnings/hints), ESLint, and 15 unit tests passed. |
 | Python adapter tests | Passed; 3 tests passed, with the existing requests dependency warning only. |
 | Playwright functional suite | Passed; 13 tests passed, including canonical host, RSS, robots, and draft safeguards. |
-| Visual regression suite | Local Windows run: font-loading and theme-persistence checks passed; 38 screenshot comparisons failed against Ubuntu baselines, with differences around 2–3% (above the unchanged 1% threshold). No snapshots were updated or accepted. Candidate Ubuntu baselines and three consecutive CI runs await stakeholder review and an approved push. |
+| Visual regression suite | Local Windows run: font-loading and theme-persistence checks passed; 38 screenshot comparisons differed from Ubuntu baselines, generally 2–3% (above the unchanged 1% threshold). Ubuntu candidate generation passed on branch commit `2cdfc8e` in [workflow run 48305648939](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48305648939). Its 40 PNG candidate artifact is available as `linux-visual-baselines`. Tracked baselines were not changed. Three consecutive CI runs await manual candidate approval and the later baseline commit. |
 | Self-hosted typography | Passed in Chromium. Merriweather 400/700 and JetBrains Mono 400/700 loaded from local WOFF2 files; browser test observed no external requests. |
 | Production build and metadata guard | Passed; 28 static pages generated and public metadata validation passed. Explicit localhost rejection was verified in the prior validation run. |
 | Draft exclusion | Preserved and verified by the functional suite and existing publication-gate implementation; live sitemap and RSS contain no draft fixture. |
 
 ## Live production verification
 
-Font assets came from Fontsource packages `@fontsource/merriweather@5.3.1` and `@fontsource/jetbrains-mono@5.3.1`; package SIL Open Font License files are included in `public/fonts/`. Ubuntu candidates cannot be generated from this uncommitted workspace using the existing manual workflow because it checks out a Git ref. Candidate generation must run on a stakeholder-approved pushed ref. No auto-acceptance or threshold change has been made.
+Font assets came from Fontsource packages `@fontsource/merriweather@5.3.1` and `@fontsource/jetbrains-mono@5.3.1`; package SIL Open Font License files are included in `public/fonts/`. Candidate captures preserve the existing routes, themes, viewports, 1% threshold, and test behavior. The Windows comparison against Linux-rendered captures showed broad 2–3% changes, consistent with the typography renderer difference; final visual attribution awaits manual review of the Ubuntu candidate artifact. No auto-acceptance or threshold change has been made.
 
 Verified on `https://www.silentledger.co.in`: homepage, sitemap index, and RSS return HTTP 200. Canonical and Open Graph URLs use the `www.silentledger.co.in` host; structured data is generated from the same configured origin. Sitemap and RSS have no localhost URLs; RSS links to the canonical root and omits the draft fixture. The production sitemap at `/sitemap-0.xml` omits `/search`.
 
