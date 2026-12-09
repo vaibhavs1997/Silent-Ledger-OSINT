@@ -18,6 +18,18 @@ All 40 original/candidate pairs have matching dimensions. Thirty-eight pairs are
 
 Visual inspection across the four contact sheets found no text clipping, collisions, responsive navigation failures, theme inconsistency, or page-level layout shifts. All screenshots retain their original dimensions. The remaining typography differences are localized to glyph rendering. These two changes are not classified as design regressions.
 
+## Root-cause investigation
+
+The remaining mismatches are deterministic on repeated Ubuntu runs, not per-run animation or dynamic-content drift:
+
+- `intelligence-light-375.png` reported the same 7,351-pixel difference across repeated capture and retry executions.
+- `intelligence-light-1440.png` reported the same 22,110-pixel difference across repeated capture and retry executions.
+- The affected candidates contain a floating Astro development-toolbar asset that is absent from the tracked originals. This is consistent with the toolbar remaining visible in development-server screenshots even though the toolbar configuration disables it.
+- The intelligence route has no live indicator, clock, date-dependent publication, or animation-dependent content. The route is server-rendered empty-state content and is stable after local fonts load.
+- Font differences are present, but the toolbar overlay is a separate development-environment artifact rather than application layout content.
+
+The permanent capture fix is to run visual and functional E2E tests against the built production preview instead of `astro dev`, add reduced-motion emulation and two animation frames after font readiness, and preserve the existing 1% threshold. This was implemented in the capture configuration. It removes development-only tooling from captures and creates a stable production representation.
+
 ## Review files
 
 - [Contact sheet 1](contact-sheets/comparison-1.jpg)
