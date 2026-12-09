@@ -29,4 +29,4 @@ Visual inspection across the four contact sheets found no text clipping, collisi
 
 ## Decision
 
-Candidate baselines are presented for stakeholder review. Do not accept them until the toolbar variation is reviewed. The 1% comparison threshold remains unchanged. No merge or Phase 7 work is part of this review.
+Candidate baselines were presented for stakeholder review. Approval was declined for both affected baselines. The 1% comparison threshold remains unchanged. No tracked baseline was accepted, and no merge or Phase 7 work is part of this review.
