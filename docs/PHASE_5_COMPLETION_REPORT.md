@@ -38,21 +38,25 @@ redistribution by default. See `DATA_SOURCE_REGISTRY.md` for URLs and decisions.
 |---|---|
 | Deterministic Python adapter tests | Passed: duplicate, range, and valid-observation cases. |
 | Static snapshot generation | Passed: Treasury and World Bank adapters returned validated observations; four indicators catalogued. |
-| Last-known-good behavior | Implemented and covered by atomic-write/error-preservation design. |
+| Last-known-good behavior | Passed with an isolated failing-adapter fixture: existing snapshot remained byte-for-byte unchanged and the report became `failed`. |
 | TypeScript data schema tests | Passed: 5 test files, 15 tests. |
 | Existing quality suite and production build | Passed locally: typecheck, Astro check, lint, Prettier, 15 unit tests, 10 Playwright tests, and 26 static pages built. |
-| Remote CI | Not run; changes are intentionally uncommitted and unpushed, as requested. |
+| Remote CI | Passed for commit `ec1d2dc`: [Quality validation run](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48283356941), including Python adapter tests, Playwright, and production build. |
+| Manual ingestion workflow | Passed: [run 48283622828](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48283622828) fetched Treasury and World Bank data at `2026-12-09T10:41:05Z`, uploaded the validated snapshot/report artifact, and retained zero observations for disabled FAO/Baltic sources. |
+| Deployed website | Passed: Vercel `/vault` and Treasury detail returned HTTP 200; source attribution, retrieval metadata, and latest period `2026-11-30` were visible. No Baltic observation value was exposed. |
 
 ## Unavailable indicators and limitations
 
 The FAO Food Price Index and Baltic Dry Index are displayed as unavailable without values or CSV
 downloads. Data is snapshot-based and source cadence varies. The UI does not claim real-time status,
 does not interpolate missing observations, and cannot guarantee source availability or future licence
-terms. CSV downloads are enabled only for approved available indicators.
+terms. CSV downloads are enabled only for approved available indicators. The manually refreshed
+candidate matched the committed observation values and periods; its newer retrieval timestamp remains
+an artifact because the workflow intentionally does not auto-commit or auto-publish data.
 
 ## Phase 6 readiness
 
 Phase 6 is not started. The technical data foundation is ready for review, but Phase 6 should remain
-blocked until Phase 5 approval, source/licensing review, operational ownership, privacy/consent
-decisions, and an approved subscription provider are separately confirmed. No commit or push was
-performed for this implementation.
+blocked until separate stakeholder approval of source/licensing review, operational ownership,
+privacy/consent decisions, and an approved subscription provider. Phase 5 was committed as `ec1d2dc`
+and pushed to `origin/main`; no Phase 2 or Phase 6 work was started.
