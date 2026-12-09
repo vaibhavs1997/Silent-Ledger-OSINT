@@ -1,0 +1,43 @@
+<section class="editorial-card" aria-labelledby="analytics-controls-title" data-analytics-consent>
+  <p class="eyebrow">Privacy controls</p>
+  <h2 id="analytics-controls-title" class="mt-3 font-serif text-2xl text-ink">
+    Measurement is disabled
+  </h2>
+  <p class="mt-3 max-w-2xl font-serif leading-7 text-muted">
+    Google Analytics 4 is not loaded. These controls record only your local preference so the
+    approved consent model can be connected later.
+  </p>
+  <div class="mt-5 flex flex-wrap gap-3">
+    <button class="theme-toggle" type="button" data-analytics-choice="accepted"
+      >Allow analytics</button
+    >
+    <button class="theme-toggle" type="button" data-analytics-choice="denied"
+      >Reject analytics</button
+    >
+  </div>
+  <p class="mt-3 font-mono text-xs text-muted" data-analytics-feedback role="status">
+    No analytics provider is active.
+  </p>
+</section>
+
+<script>
+  const consentKey = 'silent-ledger-analytics-consent';
+  const feedback = document.querySelector('[data-analytics-feedback]');
+  const updateFeedback = (choice: string | null) => {
+    if (feedback)
+      feedback.textContent =
+        choice === 'accepted'
+          ? 'Preference saved locally; analytics remains disabled.'
+          : choice === 'denied'
+            ? 'Analytics rejected locally.'
+            : 'No analytics provider is active.';
+  };
+  updateFeedback(localStorage.getItem(consentKey));
+  document.querySelectorAll<HTMLButtonElement>('[data-analytics-choice]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const choice = button.dataset.analyticsChoice ?? 'denied';
+      localStorage.setItem(consentKey, choice);
+      updateFeedback(choice);
+    });
+  });
+</script>

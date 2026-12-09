@@ -19,7 +19,7 @@ The status and workflow metadata are validated at build time. They do not authen
 
 The build requires source references, key findings, research limitations, approval identity/date, and free access classification for published material. Sponsored entries require a disclosure that is rendered in the article. Premium entries cannot be published because no access control exists. Never treat metadata as a paywall.
 
-All collection listings, tag/category pages, related content, archive pages, dynamic detail routes, and sitemap entries use only content passing the shared publication gate. No RSS/feed endpoint is configured. The test-only draft fixture must never be treated as publishable material.
+All collection listings, tag/category pages, related content, archive pages, dynamic detail routes, sitemap entries, static search records, and RSS items use only content passing the shared publication gate. The test-only draft fixture must never be treated as publishable material.
 
 ## Content locations
 

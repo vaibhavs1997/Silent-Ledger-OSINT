@@ -248,3 +248,47 @@ test('unknown routes render the custom 404 page', async ({ page }) => {
   expect(response?.status()).toBe(404);
   await expect(page.getByRole('heading', { name: 'Signal not found' })).toBeVisible();
 });
+
+test('search is static, filterable, and excludes unpublished content', async ({ page }) => {
+  await page.goto('/search');
+  await expect(page.getByRole('heading', { name: 'Search the Ledger' })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
+  await page.getByLabel('Keywords').fill('draft');
+  await expect(page.locator('[data-search-count]')).toHaveText('0 published results');
+  await expect(page.getByText('Phase 4 Draft Exclusion Fixture', { exact: false })).toHaveCount(0);
+  await page.getByLabel('Category').selectOption('Global Economy & Trade');
+  await page.getByLabel('Content type').selectOption('data-insight');
+  await expect(page.locator('[data-search-count]')).toHaveText('0 published results');
+});
+
+test('newsletter and analytics remain disabled until approval', async ({ page }) => {
+  await page.goto('/newsletter');
+  await expect(page.getByRole('button', { name: 'Subscription unavailable' })).toBeDisabled();
+  await expect(page.locator('[data-newsletter-form]')).toHaveAttribute(
+    'data-provider-status',
+    'disabled',
+  );
+
+  await page.goto('/privacy');
+  await expect(page.getByText('Measurement is disabled')).toBeVisible();
+  await page.getByRole('button', { name: 'Allow analytics' }).click();
+  await expect(page.getByText(/Preference saved locally/)).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('silent-ledger-analytics-consent'))).toBe(
+    'accepted',
+  );
+  await expect(
+    page.locator('script[src*="googletagmanager"], script[src*="google-analytics"]'),
+  ).toHaveCount(0);
+});
+
+test('RSS and robots preserve distribution safeguards', async ({ page }) => {
+  const rss = await page.request.get('/rss.xml');
+  expect(rss.ok()).toBe(true);
+  expect(rss.headers()['content-type']).toContain('application/rss+xml');
+  expect(await rss.text()).not.toContain('phase4-draft-fixture');
+
+  const robots = await page.request.get('/robots.txt');
+  const robotsText = await robots.text();
+  expect(robotsText).toContain('Disallow: /search');
+  expect(robotsText).toContain('Disallow: /design-system');
+});

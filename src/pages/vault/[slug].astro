@@ -178,6 +178,7 @@ const csvHref = `data:text/csv;charset=utf-8,period,value,retrievedAt%0A${encode
         <a
           class="mt-6 inline-block border border-border px-4 py-3 font-mono text-xs uppercase tracking-wider text-amber"
           href={csvHref}
+          data-analytics-event="dataset_download"
           download={`${indicator.slug}.csv`}
         >
           Download CSV

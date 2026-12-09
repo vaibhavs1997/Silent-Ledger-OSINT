@@ -21,6 +21,7 @@ export default defineConfig({
         return (
           !pathname.includes('/briefs/supply-chain-fragmentation.md') &&
           pathname !== '/design-system' &&
+          pathname !== '/search' &&
           !stakeholderApprovalRequired.has(pathname)
         );
       },

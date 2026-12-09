@@ -18,7 +18,7 @@ const statusLabel =
       : 'Unavailable';
 ---
 
-<article class="border border-border bg-surface p-5">
+<article class="editorial-card" data-analytics-event="indicator_view">
   <p class="font-mono text-xs uppercase tracking-wider text-muted">{label}</p>
   {
     status === 'unavailable' ? (
@@ -41,6 +41,7 @@ const statusLabel =
   <a
     class="mt-4 inline-block font-mono text-xs uppercase tracking-wider text-amber underline"
     href={href}
+    data-analytics-event="indicator_view"
   >
     View indicator
   </a>

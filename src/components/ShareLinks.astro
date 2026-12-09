@@ -16,20 +16,23 @@ const encodedTitle = encodeURIComponent(title);
       <a
         class="text-amber underline hover:text-ink"
         href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
-        rel="noreferrer">LinkedIn</a
+        rel="noreferrer"
+        data-analytics-event="share_article">LinkedIn</a
       >
     </li>
     <li>
       <a
         class="text-amber underline hover:text-ink"
         href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
-        rel="noreferrer">X</a
+        rel="noreferrer"
+        data-analytics-event="share_article">X</a
       >
     </li>
     <li>
       <a
         class="text-amber underline hover:text-ink"
-        href={`mailto:?subject=${encodedTitle}&body=${encodedUrl}`}>Email</a
+        href={`mailto:?subject=${encodedTitle}&body=${encodedUrl}`}
+        data-analytics-event="share_article">Email</a
       >
     </li>
   </ul>

@@ -47,4 +47,4 @@ The generated sitemap must be parsed as XML and checked for exclusion of the wit
 - Validate source licences, freshness, and provenance before publishing data.
 - Complete keyboard, landmark, heading, contrast, and mobile review before launch.
 - Confirm production canonical host, robots and sitemap URLs, hosting logs, and privacy text after hosting selection.
-- Do not add auth, payments, subscriptions, analytics, live ingestion, or Phase 5 monitoring.
+- Do not enable auth, payments, subscriber collection, GA4, or unapproved provider integrations. Preserve live ingestion and Phase 5 monitoring safeguards.

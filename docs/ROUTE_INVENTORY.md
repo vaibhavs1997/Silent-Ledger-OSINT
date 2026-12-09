@@ -12,7 +12,9 @@
 | `/vault`               | Data Vault           | Indexed; verified snapshots, source-linked historical observations, and explicit unavailable/stale states. |
 | `/research`            | Research dossiers    | Indexed; no published dossiers or commercial controls.                            |
 | `/archive`             | Intelligence archive | Indexed; empty until source-reviewed content is published.                        |
-| `/newsletter`          | Newsletter status    | Indexed; informational page only, no signup or email collection.                  |
+| `/newsletter`          | Newsletter status    | Indexed; disabled preview interface, no provider action, and no email collection.  |
+| `/search`              | Static search        | `noindex`, excluded from sitemap; searches approved published content only.        |
+| `/rss.xml`             | RSS distribution     | Generated from the shared publication gate; draft and unapproved entries excluded. |
 | `/about`               | About the Ledger     | Indexed.                                                                          |
 | `/methodology`         | Research Methodology | Stakeholder-review draft; `noindex`, excluded from sitemap.                       |
 | `/editorial-policy`    | Editorial Policy     | Stakeholder-review draft; `noindex`, excluded from sitemap.                       |

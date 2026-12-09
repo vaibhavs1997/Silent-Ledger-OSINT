@@ -1,6 +1,8 @@
 ---
 import ContentPage from '../components/ContentPage.astro';
 import NewsletterIntroduction from '../components/NewsletterIntroduction.astro';
+import NewsletterSignup from '../components/NewsletterSignup.astro';
+import ReaderFeedback from '../components/ReaderFeedback.astro';
 ---
 
 <ContentPage
@@ -10,13 +12,16 @@ import NewsletterIntroduction from '../components/NewsletterIntroduction.astro';
   breadcrumbs={[{ label: 'Newsletter' }]}
 >
   <NewsletterIntroduction />
+  <NewsletterSignup />
   <h2>Current status</h2>
   <p>
-    Newsletter collection is intentionally deferred. This page has no signup form, does not collect
-    email addresses, and does not subscribe visitors to a mailing list.
+    Newsletter collection is intentionally disabled. The preview form does not submit or collect
+    email addresses until a provider, consent model, privacy wording, and editorial owner are
+    approved.
   </p>
   <p>
     Any future subscription workflow will require a disclosed provider, clear consent, and a way to
     withdraw consent before collection begins.
   </p>
+  <div class="mt-8"><ReaderFeedback /></div>
 </ContentPage>

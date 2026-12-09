@@ -1,40 +1,44 @@
 # Development Roadmap
 
+## Current reconciliation
+
+Phases 0–5 are completed and documented. Phase 2 is the approved design-system implementation, not audience growth. Phase 6 audience-growth work is currently local-only and disabled by default pending provider, privacy, consent, and editorial approvals. Phase 7 has not started.
+
 ## Phase 0 — discovery and audit
 
 Status: documented; stakeholder review remains required.
 
 ## Phase 1 — trust and discoverability foundation
 
-Status: technical foundation implemented. The latest known GitHub Actions run failed because generated Astro types were missing before typecheck. CI now runs `astro sync` first; this change has not yet been pushed for remote confirmation.
+Status: implemented and covered by the current remote quality workflow. CI runs `astro sync` before typecheck.
 
-## Phase 2 — audience growth (intentionally deferred)
+## Phase 2 — brand identity and design system
 
-No Phase 2 work is active. Search, newsletter consent/provider, analytics, editorial dashboards, and audience-growth design decisions remain deferred.
+Status: implementation and remote validation complete. The approved design system, semantic tokens, persistent themes, responsive editorial layouts, accessible controls, and visual regression coverage are committed. Audience-growth capabilities are tracked under Phase 6.
 
 ## Phase 3 — public website and information architecture
 
-Status: implementation and local validation complete; awaiting stakeholder approval.
+Status: implementation and remote validation complete; stakeholder publishing approvals remain required for content and policy changes.
 
 - Public route architecture, responsive navigation, shared components, and empty states.
 - SEO and sitemap, with draft legal/editorial pages excluded from indexing.
 - Existing URLs preserved, including a noindex withdrawal notice for the unverified sample article.
-- Astro, Tailwind, and the current visual identity retained temporarily.
+- Astro and Tailwind retained; the approved Phase 2 design system is active.
 
 ## Phase 4 — publishing workflow
 
-Status: implementation and local validation complete in the current uncommitted worktree, authorized by the Phase 4 request. Phase 2 remains deferred.
+Status: implementation and remote validation complete; publishing safeguards remain active.
 
 - Astro content collections and validated metadata for five editorial content types.
 - Approval-gated publication listings, detail routes, archive, category/tag filters, and sitemap generation.
 - Shared article template with findings, citations, limitations, TOC, revision history, related content, and sharing.
 - File-based workflow and citation standards documented; no CMS, database, access controls, or publishing dashboard.
 - The legacy sample remains withdrawn at its existing noindex URL.
-- No commit or push without explicit approval. Phase 5 has not started.
+- Phase 4 changes are committed and pushed; Phase 5 data safeguards remain active.
 
 ## Phase 5 — live data and monitoring
 
-Status: implemented locally; validation and stakeholder review remain required. No commit or push has been performed.
+Status: implementation and remote validation complete; source licensing restrictions and last-known-good preservation remain active.
 
 - Approved Treasury and World Bank adapters with static JSON snapshots, source registry, validation gates, freshness states, historical charts, and CSV downloads where permitted.
 - FAO Food Price Index and Baltic Dry Index remain unavailable pending licensing and redistribution approval.
@@ -42,9 +46,11 @@ Status: implemented locally; validation and stakeholder review remain required. 
 
 See `DATA_ARCHITECTURE.md`, `DATA_INGESTION_GUIDE.md`, `DATA_SOURCE_REGISTRY.md`, and `PHASE_5_COMPLETION_REPORT.md`.
 
-## Phase 6 — newsletter subscriptions
+## Phase 6 — audience growth
 
-Status: not started. Requires an approved provider, consent model, privacy review, unsubscribe process, and editorial ownership.
+Status: implemented locally with external integrations disabled; stakeholder review required. Search, RSS, consent controls, newsletter preview, reader-feedback state, and documentation are present. Provider credentials, analytics, subscriber collection, feedback submission, and measurement remain disabled.
+
+See `AUDIENCE_GROWTH_STRATEGY.md`, `ANALYTICS_GUIDE.md`, `NEWSLETTER_INTEGRATION_GUIDE.md`, and `PHASE_6_COMPLETION_REPORT.md`.
 
 ## Later opportunities
 
@@ -52,4 +58,4 @@ Paid dossiers, memberships, advertising, corporate workflows, and other commerci
 
 ## Approval gate
 
-Stakeholder approval is still required for draft legal/editorial policies, editorial ownership, and production source standards. These are publication prerequisites, not blockers to the requested Phase 4 implementation. Do not commit or push Phase 4 changes without explicit approval.
+Stakeholder approval is required for draft legal/editorial policies, editorial ownership, production source standards, newsletter provider and consent, analytics, and feedback ownership. Do not commit or push Phase 6 changes without explicit approval. Do not start Phase 7.

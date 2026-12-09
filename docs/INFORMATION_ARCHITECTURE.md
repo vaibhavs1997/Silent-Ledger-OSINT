@@ -63,7 +63,7 @@ No URL normalization or redirects were introduced. See `ROUTE_INVENTORY.md` for 
 
 ## Phase 2 dependencies
 
-Audience-growth features remain deferred. No search, newsletter subscription, consent flow, audience analytics, or live monitoring is active. The future design system and newsletter consent/provider decisions remain unapproved.
+Phase 6 audience-growth surfaces are local-only and disabled where they require external services. Static search and RSS are active; newsletter collection, analytics, feedback submission, and Search Console verification remain pending provider, privacy, consent, and ownership approval.
 
 ## Publishing principles
 

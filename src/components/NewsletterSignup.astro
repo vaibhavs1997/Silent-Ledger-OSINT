@@ -1,0 +1,37 @@
+<section class="editorial-card" aria-labelledby="dispatch-signup-title">
+  <p class="eyebrow">The Silent Dispatch</p>
+  <h2 id="dispatch-signup-title" class="mt-3 font-serif text-2xl text-ink">
+    A research digest, when it is ready.
+  </h2>
+  <p class="mt-3 max-w-2xl font-serif leading-7 text-muted">
+    Subscription infrastructure is prepared but disabled. No address is transmitted, stored, or
+    subscribed from this form.
+  </p>
+  <form
+    class="mt-6 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto]"
+    data-newsletter-form
+    data-provider-status="disabled"
+    data-analytics-event="newsletter_conversion"
+    novalidate
+  >
+    <label class="font-mono text-xs text-muted" for="dispatch-email">
+      Email address
+      <input
+        class="field-control mt-2 block w-full"
+        id="dispatch-email"
+        type="email"
+        autocomplete="email"
+        placeholder="name@example.com"
+        aria-describedby="dispatch-consent-note"
+      />
+    </label>
+    <button class="theme-toggle self-end opacity-60" type="submit" disabled
+      >Subscription unavailable</button
+    >
+  </form>
+  <p id="dispatch-consent-note" class="mt-4 font-mono text-[0.68rem] leading-5 text-muted">
+    Double opt-in, unsubscribe handling, provider terms, retention, and privacy wording require
+    stakeholder approval before activation.
+  </p>
+  <p class="mt-3 hidden font-mono text-xs text-amber" data-newsletter-feedback role="status"></p>
+</section>

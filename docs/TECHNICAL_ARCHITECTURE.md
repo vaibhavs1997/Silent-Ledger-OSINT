@@ -15,7 +15,7 @@
 
 ## Boundaries
 
-There is no authentication, database, payment service, CMS, publishing dashboard, live data integration, analytics, search, newsletter collection, RSS/feed endpoint, or deployment adapter. Publishing is a reviewed file-based process; no interactive workflow or content API exists.
+There is no authentication, database, payment service, CMS, publishing dashboard, active analytics provider, or newsletter provider. Static search and RSS are generated from approved published content; publishing remains a reviewed file-based process with no interactive editorial workflow or content API.
 
 ## Styling and component boundaries
 
@@ -31,11 +31,11 @@ Tailwind's existing `charcoal`, `surface`, `border`, `ink`, `muted`, and `amber`
 
 ## Phase boundaries
 
-- **Phase 2:** intentionally deferred; no search, newsletter workflow, analytics, or consent flow.
+- **Phase 2:** approved design system with persistent themes, accessible controls, and visual regression coverage.
 - **Phase 3:** public website and information architecture implemented.
 - **Phase 4:** file-based publishing system implemented locally; validation and stakeholder decisions are documented in the Phase 4 completion report.
 - **Phase 5:** local Data Vault integration implemented; source licensing, review, and promotion remain governed by the Phase 5 completion report.
-- **Phase 6:** newsletter subscriptions not started.
+- **Phase 6:** local-only audience-growth surfaces; search and RSS are active, while newsletter, GA4, feedback, and Search Console integrations remain disabled pending approval.
 
 Do not publish a changed snapshot or begin Phase 6 without explicit stakeholder approval.
 

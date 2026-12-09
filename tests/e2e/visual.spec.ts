@@ -4,6 +4,8 @@ const routes = [
   ['/', 'briefing'],
   ['/intelligence', 'intelligence'],
   ['/vault', 'vault'],
+  ['/search', 'search'],
+  ['/newsletter', 'newsletter'],
 ] as const;
 const themes = ['dark', 'light'] as const;
 const widths = [375, 768, 1024, 1440] as const;

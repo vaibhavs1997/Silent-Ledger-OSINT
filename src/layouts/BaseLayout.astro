@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { categories } from '../lib/categories';
 import type { Breadcrumb } from '../lib/navigation';
-import { siteUrl } from '../lib/env';
+import { googleSiteVerification, siteUrl } from '../lib/env';
 import { serializeJsonLd } from '../lib/seo';
 
 interface Props {
@@ -43,6 +43,7 @@ const primaryLinks = [
   { label: 'CATEGORIES', href: '/categories', active: pathname.startsWith('/categories') },
   { label: 'VAULT', href: '/vault', active: pathname.startsWith('/vault') },
   { label: 'RESEARCH', href: '/research', active: pathname.startsWith('/research') },
+  { label: 'SEARCH', href: '/search', active: pathname.startsWith('/search') },
   {
     label: 'ABOUT',
     href: '/about',
@@ -82,6 +83,11 @@ const breadcrumbData = breadcrumbs.length
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    {
+      googleSiteVerification && (
+        <meta name="google-site-verification" content={googleSiteVerification} />
+      )
+    }
     <link rel="canonical" href={canonicalURL} />
     {noindex && <meta name="robots" content="noindex,follow" />}
     <meta property="og:type" content={ogType} />
@@ -190,6 +196,8 @@ const breadcrumbData = breadcrumbs.length
             <li><a class="hover:text-amber" href="/signals">Emerging signals</a></li>
             <li><a class="hover:text-amber" href="/research">Research dossiers</a></li>
             <li><a class="hover:text-amber" href="/vault">Data Vault</a></li>
+            <li><a class="hover:text-amber" href="/search">Search the Ledger</a></li>
+            <li><a class="hover:text-amber" href="/rss.xml">RSS feed</a></li>
           </ul>
         </nav>
         <nav aria-label="Categories" class="font-mono text-xs">
