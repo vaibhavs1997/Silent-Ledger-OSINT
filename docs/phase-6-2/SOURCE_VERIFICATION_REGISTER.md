@@ -4,6 +4,8 @@
 
 **Status:** Source evidence and rights review completed for four article drafts; CBAM awaits qualified legal review. This register does not authorize publication or reuse of third-party expressive material.
 
+**Editorial revision check, 9 December 2026:** The World Bank API still reports `lastupdated: 2026-11-11`; compounding its unrounded 2020–25 annual values yields 35.801%, displayed as approximately 35.8%. The UNCTAD report page and ISM homepage remained reachable and retained the cited 2024 route figures and embedded Mission post reference. The IEA executive summary remained readable through the public page view; its full report and underlying data were not reanalysed. These checks support draft revisions only. Recheck each live source near any later publication decision.
+
 ## Clearance summary
 
 | Article | Verification outcome | Rights/originality outcome | Editorial disposition |

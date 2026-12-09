@@ -1,7 +1,7 @@
 ---
 title: "Critical Minerals: Refining Concentration Is a Separate Supply-Chain Risk"
 contentType: strategic-analysis
-summary: "The IEA's 2025 outlook points to rising geographic concentration in critical-mineral refining, a risk that must be assessed separately from mining and total reserves."
+summary: "The IEA's 2025 executive summary reports rising geographic concentration in refining of key energy minerals; the finding is separate from mining and does not quantify any buyer's exposure."
 executiveSummary: "Critical-mineral supply chains are not a single market: extraction, beneficiation, refining, chemical conversion, component production, and recycling each create distinct dependencies. The IEA's 2020–24 summary comparison reports a higher average top-three refining-country share for key energy minerals, alongside growth concentrated in leading suppliers. These aggregate findings are not a buyer-specific exposure estimate."
 category: "Technology & Strategic Resources"
 tags: ["critical minerals", "refining", "supply chains", "energy transition"]
@@ -13,7 +13,7 @@ confidenceLevel: moderate
 keyFindings:
   - "Refining concentration should not be conflated with mining concentration, reserves, or ownership of finished products."
   - "The IEA's 2020–24 comparison reports that the average top-three refining-country share for key energy minerals rose from about 82% to 86%."
-  - "The IEA attributes about 90% of refined-supply growth to a single leading supplier for specific minerals; this does not establish a buyer's disruption probability or exposure."
+  - "The IEA attributes about 90% of refined-supply growth to the leading supplier for the named materials: Indonesia for nickel and China for cobalt, graphite, and rare earths. This does not establish a buyer's disruption probability or exposure."
 researchLimitations:
   - "The public executive summary was checked directly, but the full report PDF and underlying data were not independently reanalyzed; this draft stays within the summary's stated scope."
   - "The reported top-three average is an aggregate measure and does not establish a particular buyer's exposure or the likelihood of disruption."

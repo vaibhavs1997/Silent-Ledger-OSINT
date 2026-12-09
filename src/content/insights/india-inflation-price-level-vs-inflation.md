@@ -2,7 +2,7 @@
 title: "India Inflation: A Slower Rate Does Not Mean Lower Prices"
 contentType: data-insight
 summary: "World Bank annual CPI data shows disinflation in 2025, while compounding the same series illustrates why the household price level can remain much higher."
-executiveSummary: "India's annual consumer-price inflation rate in the World Bank's current series declined from 6.7% in 2022 to 2.4% in 2025. That is disinflation: prices rose more slowly on average, not a general reversal of earlier price increases. Compounding the annual rates from 2020 through 2025 implies an approximate 35.8% rise in the price index over those years, a calculation that needs to be read alongside the index's methodology and not as a measure of every household's personal basket."
+executiveSummary: "India's annual consumer-price inflation rate in the World Bank's current series declined from 6.7% in 2022 to 2.4% in 2025. That is disinflation: prices rose more slowly on average, not a general reversal of earlier price increases. Compounding the API's unrounded annual rates from 2020 through 2025 gives an illustrative 35.8% cumulative change, not an official endpoint index comparison or a measure of every household's personal basket."
 category: "India & South Asia"
 tags: ["India", "inflation", "consumer-prices", "households"]
 author: "Editorial Desk"
@@ -12,7 +12,7 @@ readingTimeMinutes: 6
 confidenceLevel: moderate
 keyFindings:
   - "The World Bank's annual consumer-price inflation series records 6.7% for 2022, 5.6% for 2023, 5.0% for 2024, and 2.4% for 2025."
-  - "Compounding the reported annual rates from 2020 through 2025 gives an approximate cumulative change of 35.8%; this is a derived calculation, not a separately reported World Bank figure."
+  - "Compounding the API's unrounded annual rates from 2020 through 2025 gives an approximate cumulative change of 35.8%; this is a derived illustration, not a separately reported World Bank figure or an official endpoint index comparison."
   - "A lower inflation rate does not, by itself, establish that household affordability improved."
 researchLimitations:
   - "The World Bank indicator is an annual national measure and does not describe price changes for every household, state, income group, or consumption basket."
@@ -67,11 +67,11 @@ The World Bank's World Development Indicators API lists India's annual consumer-
 
 The pattern supports a limited factual statement: in this series, the annual rate was lower in 2025 than in 2022, 2023, or 2024. It does not show that every component fell, that every month in 2025 was lower than the same month a year earlier, or that individual households faced the same experience. Those questions require disaggregated CPI tables, monthly releases, and household-level evidence.
 
-MoSPI's official dashboard reports October 2026 all-India CPI inflation at 6.09% (provisional) and labels the current series as using a 2024 base [2](#source-mospi-cpi-dashboard). That monthly year-on-year reading is not combined with the World Bank's annual observations: the reference period, series and base differ, and this article makes no direct comparison between them. The World Bank series alone is used for the historical calculation below.
+MoSPI's official dashboard reports October 2026 all-India CPI inflation at 6.09% (provisional) and labels the current series as using a 2024 base [4](#source-mospi-cpi-dashboard). That monthly year-on-year reading is not combined with the World Bank's annual observations: the reference period, series and base differ, and this article makes no direct comparison between them. The World Bank series alone is used for the historical calculation below.
 
 ## A transparent cumulative calculation
 
-To illustrate the difference between a rate and a level, multiply the annual index factors implied by the six values from 2020 through 2025: 1.066, 1.051, 1.067, 1.056, 1.050, and 1.024. Using the more precise API values gives an approximate cumulative change of 35.8%. This is a calculation from rounded-to-one-decimal annual rates in the underlying source, not a number directly published by the World Bank.
+To illustrate the difference between a rate and a level, multiply the annual index factors implied by the six values from 2020 through 2025. Rounded for display, those factors are 1.066, 1.051, 1.067, 1.056, 1.050, and 1.024. The calculation uses the API's unrounded annual values and gives an approximate cumulative change of 35.8%. It is an independent illustration, not a number directly published by the World Bank or an official endpoint index comparison.
 
 The calculation is intentionally illustrative. It assumes that the annual rates can be compounded consecutively and treats each published annual percentage as the relevant step in one continuous index series. To report an official change in a specific CPI index level, an editor should compare the index values for specified endpoints in the same statistical release and clarify whether they are annual averages or point-to-point observations. Compounding annual average rates does not substitute for that calculation.
 
@@ -97,4 +97,4 @@ Confidence is moderate. Confidence in the extracted annual values is high for th
 
 ## Source and reuse note
 
-The source is a machine-readable World Bank indicator response, retrieved 9 December 2026; the response identifies the indicator and reports its latest update date [1](#source-world-bank-india-cpi). The World Bank Data Catalog identifies the WDI dataset as CC BY 4.0 [3](#source-world-bank-wdi-catalog), and its licensing page confirms the attribution requirement [4](#source-world-bank-data-licensing). Attribute the World Bank and indicator, identify the retrieval date, and label the cumulative figure as an independent calculation. This draft reproduces no third-party chart or prose and does not imply World Bank endorsement.
+The source is a machine-readable World Bank indicator response, retrieved 9 December 2026; the response identifies the indicator and reports its latest update date [1](#source-world-bank-india-cpi). The World Bank Data Catalog identifies the WDI dataset as CC BY 4.0 [2](#source-world-bank-wdi-catalog), and its licensing page confirms the attribution requirement [3](#source-world-bank-data-licensing). Attribute the World Bank and indicator, identify the retrieval date, and label the cumulative figure as an independent calculation. This draft reproduces no third-party chart or prose and does not imply World Bank endorsement.

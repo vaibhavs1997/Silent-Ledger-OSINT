@@ -1,8 +1,8 @@
 ---
 title: "Red Sea Rerouting: A Chokepoint Shock, Not a Single Freight Story"
 contentType: intelligence-brief
-summary: "UNCTAD's 2024 maritime review documents sharp changes in Suez and Cape traffic and explains why route disruption can raise time, fuel, and freight exposure without producing one universal cost outcome."
-executiveSummary: "UNCTAD reported that by mid-2024 tonnage transiting the Suez Canal was down 70% and Cape of Good Hope arrivals were up 89%, against the 2023 baseline used in its review. These are indicators of route diversion, not direct measures of every shipper's cost. The report also modelled a potential global consumer-price effect from higher shipping costs; that projection must not be presented as an observed 2025 outcome."
+summary: "A historical reading of UNCTAD's 2024 maritime review: sharp changes in Suez and Cape traffic illustrate route disruption, while current traffic and shipper-specific costs require separate evidence."
+executiveSummary: "UNCTAD reported that by mid-2024 tonnage transiting the Suez Canal was down 70% and Cape of Good Hope arrivals were up 89%, against the 2023 baseline used in its review. These historical route indicators do not establish current 2026 traffic or any individual shipper's cost. The report's potential global consumer-price effect was a model projection for 2025, not an observed outcome."
 category: "Geopolitics & Strategy"
 tags: ["Red Sea", "Suez Canal", "shipping", "supply chains"]
 author: "Editorial Desk"
@@ -13,7 +13,7 @@ confidenceLevel: moderate
 keyFindings:
   - "UNCTAD's 22 October 2024 review records a 70% decline in Suez Canal tonnage by mid-2024 and an 89% increase in Cape of Good Hope arrivals."
   - "UNCTAD linked longer routes to higher vessel tonne-mile demand and operating costs, while emphasizing uneven exposure among economies and routes."
-  - "The report's 0.6% global consumer-price estimate for 2025 was a model projection, not an observed outcome."
+  - "The report's 0.6% global consumer-price estimate for 2025 was a model projection, not an observed outcome or a current 2026 estimate."
 researchLimitations:
   - "The principal source is a 2024 report and describes a defined period; it does not establish current 2026 traffic or freight conditions."
   - "The reported route aggregates do not measure costs for a particular carrier, importer, commodity, or destination."

@@ -14,7 +14,7 @@ The dependency advisory remediation and Astro 7 Content Layer migration are merg
 
 ### Editorial calendar and article drafts
 
-The proposed [30-day content calendar](./phase-6-2/30_DAY_CONTENT_CALENDAR.md) covers 10 December 2026 through 8 January 2027. It schedules research, verification, editorial/legal review, approval gates, and readiness checkpoints. Dates and order are proposals, not publication authorization.
+The [final proposed publication calendar](./phase-6-2/PROPOSED_PUBLICATION_CALENDAR.md) sets conditional review and release windows from 10 December 2026 through 12 January 2027. The earlier [30-day research calendar](./phase-6-2/30_DAY_CONTENT_CALENDAR.md) is retained as a superseded planning record. Dates and order are proposals, not publication authorization; CBAM has no release slot.
 
 | Draft | Collection / type | Body words | Editorial status |
 |---|---|---:|---|
@@ -81,6 +81,8 @@ Local `main` was fast-forwarded to `origin/main` at merge commit `499516e73a32bd
 - On merged `main`, both `npm audit` and `npm audit --omit=dev` report zero vulnerabilities across all severities. No dependency changes were made during post-merge validation.
 
 ## Open stakeholder gates
+
+The [stakeholder review record](./phase-6-2/STAKEHOLDER_REVIEW_RECORD.md) tracks the current article and policy decisions. The [responsibility and contact checklist](./phase-6-2/EDITORIAL_RESPONSIBILITY_AND_CONTACT_CHECKLIST.md) has no assigned owners yet. [Brevo](./phase-6-2/BREVO_CANDIDATE_REVIEW.md) is a due-diligence candidate only, and [Search Console](./phase-6-2/SEARCH_CONSOLE_APPROVAL_PREP.md) has a read-only preflight; neither is activated.
 
 - Decide separately on each of the four cleared article packages; keep CBAM unpublished pending qualified counsel.
 - Approve or revise each proposed policy and name accountable editorial, corrections, privacy, and legal owners.

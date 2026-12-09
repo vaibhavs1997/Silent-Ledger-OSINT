@@ -1,5 +1,7 @@
 # 30-Day Editorial Calendar
 
+**Superseded for publication planning:** Use [the final proposed publication calendar](./PROPOSED_PUBLICATION_CALENDAR.md) for the four source-reviewed drafts. This earlier research calendar is retained as a planning record; its CBAM work items and article order are not release slots. CBAM remains on qualified-counsel legal hold.
+
 ## Status and guardrails
 
 Proposed working window: 10 December 2026–8 January 2027. This is a planning calendar, not a publication commitment. Move dates if source verification, stakeholder approvals, or rights review are incomplete. All five article briefs remain unpublished drafts until the publishing workflow is completed.

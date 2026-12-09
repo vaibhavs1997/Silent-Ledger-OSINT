@@ -2,6 +2,8 @@
 
 Status: **planning only**. No integration is activated, no newsletter provider is selected, and no credentials are present or requested by this document. The instructions below do not authorize any setup or activation.
 
+For the current decision round, see the [Brevo preferred-candidate review](./BREVO_CANDIDATE_REVIEW.md) and [Search Console approval preparation](./SEARCH_CONSOLE_APPROVAL_PREP.md). A preferred candidate is not a provider selection or activation approval.
+
 ## Activation runbooks — only after separate written approval
 
 ### Google Search Console

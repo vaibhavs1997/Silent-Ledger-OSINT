@@ -1,8 +1,8 @@
 ---
 title: "India's Semiconductor Pipeline: Announcements, Facilities, and Operating Output"
 contentType: intelligence-brief
-summary: "India Semiconductor Mission's current public timeline shows a transition from approved projects toward reported commercial production, but project counts still do not reveal wafer output, yield, utilization, or customer qualification."
-executiveSummary: "India Semiconductor Mission's public site records project approvals, facility milestones, and a 3 November 2026 Mission post naming five Semicon 1.0 projects as having commenced commercial production. That marks progress beyond an approvals-only pipeline, but it does not establish the scale, yield, product mix, or customer shipments of each facility. The assessment below separates official status claims from the output metrics needed to judge industrial capability."
+summary: "India Semiconductor Mission reports commercial-production starts for five named projects, but its public status statements do not quantify output, yield, utilization, or shipments."
+executiveSummary: "India Semiconductor Mission's public site records project approvals, facility milestones, and a 3 November 2026 Mission post naming five Semicon 1.0 projects as having commenced commercial production. This is an attributed official status claim, not an independent audit of facility operations. The source does not establish the scale, yield, product mix, customer qualification, or shipments of each facility."
 category: "India & South Asia"
 tags: ["India", "semiconductors", "industrial policy", "manufacturing"]
 author: "Editorial Desk"
@@ -12,7 +12,7 @@ readingTimeMinutes: 6
 confidenceLevel: moderate
 keyFindings:
   - "The India Semiconductor Mission homepage distinguishes project approvals and agreements from later milestones such as groundbreaking and commercial production."
-  - "A Mission post dated 3 November 2026 reports that five named Semicon 1.0 projects had started commercial output: Micron, Kaynes Semicon, CG Semi, CDIL Semiconductors, and Suchi Semicon."
+  - "A Mission post dated 3 November 2026 reports that five named Semicon 1.0 projects had started commercial output: Micron, Kaynes Semicon, CG Semi, CDIL Semiconductors, and Suchi Semicon. This status was not independently audited."
   - "The public source does not provide comparable facility-level output, yield, utilization, product qualification, or shipment data for those five names."
 researchLimitations:
   - "The ISM homepage is a live government source and may change; the retrieved snapshot was accessed 2026-12-09."
