@@ -2,7 +2,7 @@
 
 ## Status
 
-Implementation, branch reconciliation, PR creation, Ubuntu CI validation, and visual candidate review are complete. The toolbar fix is in PR #2. External integrations remain disabled. Stakeholder approval was granted for the two contaminated intelligence light baselines, and no merge has occurred.
+**Complete.** PR #2 was merged into `main` as `781d248` on 2026-12-09. Main-branch Ubuntu CI and production deployment validation passed. Phase 6.2 and Phase 7 have not started. External integrations remain disabled.
 
 ## Delivered
 
@@ -21,20 +21,18 @@ Implementation, branch reconciliation, PR creation, Ubuntu CI validation, and vi
 | Formatting, typecheck, Astro check, lint, unit tests | Passed; formatting, TypeScript, Astro diagnostics (0 errors/warnings/hints), ESLint, and 15 unit tests passed. |
 | Python adapter tests | Passed; 3 tests passed, with the existing requests dependency warning only. |
 | Playwright functional suite | Passed; 13 tests passed, including canonical host, RSS, robots, and draft safeguards. |
-| Visual regression suite | Fresh Ubuntu candidates were reviewed against the tracked baselines at the unchanged 1% threshold. Thirty-eight captures match pixel-identically; `intelligence-light-375.png` differs by 2.33% and `intelligence-light-1440.png` differs by 3.98%. The differences show no clipping or geometry shift. Stakeholder approval replaced these two baselines only. |
-| PR and Ubuntu CI | PR #2 was created after reconciling the feature branch with the latest main. Ubuntu candidate review isolated contamination in `intelligence-light-375.png` and `intelligence-light-1440.png`. Those two approved baselines were replaced with verified production-preview candidates; all other baselines remain unchanged. |
+| Visual regression suite | Passed on Ubuntu using the built production preview. Only the two approved toolbar-contaminated baselines were replaced; the other 38 tracked baselines were preserved. The comparison threshold remains 1%. |
+| PR, merge, and main CI | PR #2 was merged into `main` as commit `781d248`. Main Ubuntu CI [run 48338002794](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48338002794) passed typecheck, Astro check, lint, formatting, unit and Python tests, build, functional E2E, and visual tests. |
 | Approved baseline replacements | Stakeholder approval was granted only for `intelligence-light-375.png` and `intelligence-light-1440.png`. Commit `fae2718` replaced them with verified Ubuntu production-preview candidates. The remaining 38 tracked baselines and the 1% comparison threshold remain unchanged. |
 | Three-run validation | Ubuntu CI run [48316223809](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48316223809) completed three consecutive successful attempts after baseline approval: initial attempt and two reruns. Each attempt passed typecheck, Astro check, lint, formatting, unit tests, Python tests, build, functional E2E tests, and the visual suite. |
-| Remaining screenshot root cause | Direct preview comparison confirmed that the tracked `intelligence-light-375.png` and `intelligence-light-1440.png` baselines contained a floating Astro development toolbar, while production-preview captures do not. The page has no dynamic clock or animated content and 38 of 40 preview comparisons are pixel-identical. Capture infrastructure now isolates visual tests and uses the built production preview, reduced-motion emulation, and two post-font animation frames; the 1% threshold is unchanged. Only the two approved baselines were replaced. |
+| Screenshot root cause and fix | The original two captures contained the floating Astro development toolbar. Visual testing now uses the built production preview, reduced-motion emulation, and post-font settling. The existing 1% threshold is unchanged. |
 | Self-hosted typography | Passed in Chromium. Merriweather 400/700 and JetBrains Mono 400/700 loaded from local WOFF2 files; browser test observed no external requests. |
 | Production build and metadata guard | Passed; 28 static pages generated and public metadata validation passed. Explicit localhost rejection was verified in the prior validation run. |
 | Draft exclusion | Preserved and verified by the functional suite and existing publication-gate implementation; live sitemap and RSS contain no draft fixture. |
 
 ## Live production verification
 
-Font assets came from Fontsource packages `@fontsource/merriweather@5.3.1` and `@fontsource/jetbrains-mono@5.3.1`; package SIL Open Font License files are included in `public/fonts/`. Candidate captures preserve the existing routes, themes, viewports, 1% threshold, and test behavior. The Windows comparison against Linux-rendered captures showed broad 2–3% changes, consistent with the typography renderer difference; final visual attribution awaits manual review of the Ubuntu candidate artifact. No auto-acceptance or threshold change has been made.
-
-Verified on `https://www.silentledger.co.in`: homepage, sitemap index, and RSS return HTTP 200. Canonical and Open Graph URLs use the `www.silentledger.co.in` host; structured data is generated from the same configured origin. Sitemap and RSS have no localhost URLs; RSS links to the canonical root and omits the draft fixture. The production sitemap at `/sitemap-0.xml` omits `/search`.
+Vercel's `silent-ledger-osint` deployment completed for merge commit `781d248` (deployment [DuuwFuj7gJYHDU8pX2vRioE63fKS](https://vercel.com/test-forge/silent-ledger-osint/DuuwFuj7gJYHDU8pX2vRioE63fKS)). Verified on `https://www.silentledger.co.in`: homepage, intelligence route, sitemap index, sitemap, RSS, and all four local WOFF2 font assets return HTTP 200. Canonical and Open Graph URLs use the approved `www` host. The intelligence route's BreadcrumbList JSON-LD uses the canonical production origin. Sitemap and RSS contain no localhost URLs; RSS omits the draft fixture and sitemap excludes `/search`. Production CSS references the self-hosted Merriweather and JetBrains Mono font files.
 
 ## Vercel scripts failure
 
@@ -50,4 +48,4 @@ The separate `Vercel – scripts` project continues to fail with `PYTHON_ENTRYPO
 
 ## Phase 7 readiness
 
-Not ready. Phase 7 remains blocked pending stakeholder approval of the above integrations, privacy safeguards, editorial policies, and stabilization results. No commit or push was performed for Phase 6.1.
+Not started. Phase 6.1 is complete; Phase 6.2 and Phase 7 remain unstarted pending separate approval and the outstanding integration, privacy, and editorial decisions above.
