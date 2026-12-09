@@ -11,8 +11,42 @@ const themes = ['dark', 'light'] as const;
 const widths = [375, 768, 1024, 1440] as const;
 
 test.beforeEach(async ({ page }) => {
-  await page.route('https://fonts.googleapis.com/**', (route) => route.abort());
-  await page.route('https://fonts.gstatic.com/**', (route) => route.abort());
+  await page.route('https://**/*', (route) => route.abort());
+});
+
+test('approved local fonts load for all used weights without external requests', async ({
+  page,
+}) => {
+  const externalRequests: string[] = [];
+  page.on('request', (request) => {
+    if (new URL(request.url()).origin !== 'http://127.0.0.1:4321')
+      externalRequests.push(request.url());
+  });
+
+  await page.goto('/');
+  const loaded = await page.evaluate(async () => {
+    await Promise.all([
+      document.fonts.load('400 16px Merriweather'),
+      document.fonts.load('700 16px Merriweather'),
+      document.fonts.load('400 16px "JetBrains Mono"'),
+      document.fonts.load('700 16px "JetBrains Mono"'),
+    ]);
+    await document.fonts.ready;
+    return {
+      merriweather400: document.fonts.check('400 16px Merriweather'),
+      merriweather700: document.fonts.check('700 16px Merriweather'),
+      jetbrains400: document.fonts.check('400 16px "JetBrains Mono"'),
+      jetbrains700: document.fonts.check('700 16px "JetBrains Mono"'),
+      faces: [...document.fonts].map(({ family, weight, status }) => ({ family, weight, status })),
+    };
+  });
+
+  expect(loaded.merriweather400).toBe(true);
+  expect(loaded.merriweather700).toBe(true);
+  expect(loaded.jetbrains400).toBe(true);
+  expect(loaded.jetbrains700).toBe(true);
+  expect(loaded.faces.filter(({ status }) => status === 'loaded')).toHaveLength(4);
+  expect(externalRequests).toEqual([]);
 });
 
 for (const [route, name] of routes) {
