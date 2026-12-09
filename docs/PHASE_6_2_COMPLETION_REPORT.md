@@ -60,18 +60,18 @@ The initial clean install reported eight npm findings (2 low, 2 moderate, 3 high
 | @astrojs/tailwind | Low | Build-time Astro integration | Removed; existing PostCSS/Tailwind configuration remains active |
 
 - Astro was upgraded to 7.4.14 and Zod to 4.6.7. Astro 7 requires the Content Layer API, so all five collections now use `glob()` loaders; existing editorial slugs and the withdrawn legacy URL are preserved.
-- `@astrojs/tailwind` was removed because its supported peer range ended at Astro 5. The existing PostCSS/Tailwind configuration remains in use.
+- `@astrojs/tailwind` was removed because its supported peer range ended at Astro 5. The existing PostCSS/Tailwind configuration remains in use, with `autoprefixer` declared directly because `postcss.config.cjs` requires it.
 - `@astrojs/check` was upgraded to 0.9.12. The vulnerable PostCSS selector parser is pinned to 6.1.6 within major version 6.
 - The Rollup WASM alias is `rollup: npm:@rollup/wasm-node@^4.70.2`; Astro 7 additionally uses Rolldown's WASI package for local Windows validation where native bindings are blocked.
 - No `npm audit fix` or automatic/breaking remediation command was used. Both `npm audit` and `npm audit --omit=dev` report zero vulnerabilities.
 
 ## Technical validation status
 
-- A clean `npm ci --cpu=wasm32` completed and reported zero vulnerabilities. The Rollup alias resolves to `@rollup/wasm-node` 4.70.2.
+- A clean `npm ci --cpu=wasm32` completed and both audit modes reported zero vulnerabilities. The Rollup alias resolves to `@rollup/wasm-node` 4.70.2.
 - `npm run typecheck`, `npm run lint`, and Prettier checks for the files changed in this task passed.
 - `npm run astro:check`, `npm test`, and `npm run build` could not complete in this Windows environment. Rolldown's WASI resolver cannot resolve the repository's Windows-drive paths (`vitest.config.ts` and `src/lib/content-schema`); these commands require verification on the Ubuntu CI runner. No Windows native binding was enabled or bypassed.
 - The repository-wide `npm run format:check` flags seven untouched files in the Windows checkout. They use CRLF because `core.autocrlf=true`; the Ubuntu clean checkout must confirm the CI formatting result.
-- Live production smoke checks returned HTTP 200 for the canonical homepage and local Merriweather/JetBrains Mono WOFF2 assets. The browser loaded those self-hosted fonts; no Google Fonts request was observed. The canonical URL is `https://www.silentledger.co.in/`, and a proposed article route returned 404. Ubuntu remote CI and visual regression remain pending. No visual baselines were updated.
+- Live production smoke checks returned HTTP 200 for the canonical homepage and local Merriweather/JetBrains Mono WOFF2 assets. The browser loaded those self-hosted fonts; no Google Fonts request was observed. The canonical URL is `https://www.silentledger.co.in/`, and a proposed article route returned 404. The first Ubuntu PR run reached the production build and found that `autoprefixer` was referenced by PostCSS but undeclared; it is now an explicit development dependency. The updated Ubuntu run and visual regression remain pending. No visual baselines were updated.
 
 ## Open stakeholder gates
 
