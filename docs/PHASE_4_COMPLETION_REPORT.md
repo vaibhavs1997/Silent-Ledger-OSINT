@@ -37,7 +37,7 @@ Documentation: `CONTENT_SCHEMA.md`, `PUBLISHING_WORKFLOW.md`, `CITATION_STANDARD
 | Sitemap                                       | Passed: XML parsed; 14 URLs; withdrawn sample, draft fixture, and unapproved policy pages absent.                                                       |
 | Production build                              | Passed: 22 static pages generated.                                                                                                                      |
 | `git diff --check`                            | Passed.                                                                                                                                                 |
-| Remote CI                                     | Pending push; the workflow will run the same sync, typecheck, Astro check, lint, format, unit, Playwright, and build checks on `origin/main`.             |
+| Remote CI                                     | Passed for commit `3f9f345`: sync, typecheck, Astro check, lint, format, unit tests, Playwright, and production build all succeeded.                       |
 
 The Astro checker was restored by pinning the transitive `@astrojs/astro2tsx` dependency to `0.1.5`. Astro formatting is enabled with the compatible `prettier-plugin-astro@0.14.1` release, and `.astro` files are no longer excluded from formatting. Dependency installation reports eight audit findings; no audit remediation was performed for this phase.
 
@@ -65,4 +65,4 @@ Phase 2 remains intentionally deferred. Astro, Tailwind, and the temporary exist
 
 ## Phase 4 readiness and boundary
 
-The requested publishing implementation and local validation are complete. Editorial approval and verified source material remain prerequisites for publishing real entries. Phase 2 remains deferred and Phase 5 has not started. Phase 4 is approved for its separate follow-up commit and push; remote CI results will be recorded after the push.
+The requested publishing implementation and local validation are complete. Editorial approval and verified source material remain prerequisites for publishing real entries. Phase 2 remains deferred and Phase 5 has not started. Phase 4 formatter and validation changes are committed and pushed to `origin/main`; remote CI passed.
