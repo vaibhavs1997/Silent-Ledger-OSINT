@@ -296,9 +296,15 @@ test('newsletter and analytics remain disabled until approval', async ({ page })
 
   await page.goto('/privacy');
   await expect(page.getByText('Measurement is disabled')).toBeVisible();
-  await page.getByRole('button', { name: 'Reject Analytics' }).click();
+  await page
+    .locator('[data-analytics-banner]')
+    .getByRole('button', { name: 'Reject Analytics' })
+    .click();
   await expect(page.locator('[data-analytics-banner]')).toBeHidden();
-  await page.getByRole('button', { name: 'Allow Analytics' }).click();
+  await page
+    .locator('#privacy-preferences')
+    .getByRole('button', { name: 'Allow Analytics' })
+    .click();
   await expect(page.getByText(/Preference saved locally/)).toBeVisible();
   expect(await page.evaluate(() => localStorage.getItem('silent-ledger-ga4-consent-v1'))).toBe(
     'accepted',

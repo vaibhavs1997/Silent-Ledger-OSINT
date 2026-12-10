@@ -17,12 +17,13 @@ test('the site-wide banner records a choice and stays dismissed across public pa
   page.on('framenavigated', (frame) => {
     if (frame === page.mainFrame()) documentNavigations += 1;
   });
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   const navigationsOnEntry = documentNavigations;
   const banner = page.locator('[data-analytics-banner]');
   await expect(banner).toBeVisible();
-  const allow = page.getByRole('button', { name: 'Allow Analytics' });
-  const reject = page.getByRole('button', { name: 'Reject Analytics' });
+  const allow = banner.getByRole('button', { name: 'Allow Analytics' });
+  const reject = banner.getByRole('button', { name: 'Reject Analytics' });
   await expect(allow).toBeVisible();
   await expect(reject).toBeVisible();
   const dimensions = await Promise.all([allow.boundingBox(), reject.boundingBox()]);
@@ -71,7 +72,7 @@ test('legacy consent cannot suppress the banner or activate analytics', async ({
   const navigationsOnEntry = documentNavigations;
   const banner = page.locator('[data-analytics-banner]');
   await expect(banner).toBeVisible();
-  const allow = page.getByRole('button', { name: 'Allow Analytics' });
+  const allow = banner.getByRole('button', { name: 'Allow Analytics' });
   await allow.focus();
   await expect(allow).toBeFocused();
   await page.keyboard.press('Enter');
@@ -108,6 +109,7 @@ test('activation gate waits for versioned consent and stops after withdrawal', a
     localStorage.setItem('silent-ledger-ga4-consent-v1', 'accepted');
   });
 
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/');
   const navigationsOnEntry = documentNavigations;
   await expect(page.locator('[data-analytics-banner]')).toBeVisible();
@@ -120,14 +122,20 @@ test('activation gate waits for versioned consent and stops after withdrawal', a
     (await page.context().cookies()).filter((cookie) => /^_ga(?:_|$)/.test(cookie.name)),
   ).toEqual([]);
 
-  await page.getByRole('button', { name: 'Reject Analytics' }).click();
+  await page
+    .locator('[data-analytics-banner]')
+    .getByRole('button', { name: 'Reject Analytics' })
+    .click();
   await expect(page.locator('[data-analytics-banner]')).toBeHidden();
   expect(documentNavigations).toBe(navigationsOnEntry);
   await page.goto('/privacy');
   expect(googleRequests).toEqual([]);
 
   const privacyNavigations = documentNavigations;
-  await page.getByRole('button', { name: 'Allow Analytics' }).click();
+  await page
+    .locator('#privacy-preferences')
+    .getByRole('button', { name: 'Allow Analytics' })
+    .click();
   await expect.poll(() => googleRequests.length).toBe(1);
   expect(documentNavigations).toBe(privacyNavigations);
   expect(googleRequests[0]).toContain('G-TEST12345');
@@ -155,7 +163,10 @@ test('activation gate waits for versioned consent and stops after withdrawal', a
   await page.evaluate(() => {
     document.cookie = '_ga=readiness-test; Path=/';
   });
-  await page.getByRole('button', { name: 'Reject Analytics' }).click();
+  await page
+    .locator('#privacy-preferences')
+    .getByRole('button', { name: 'Reject Analytics' })
+    .click();
   await expect(page.getByText('Analytics rejected or withdrawn.')).toBeVisible();
   expect(await page.evaluate((key) => localStorage.getItem(key), consentKey)).toBe('denied');
   expect(
