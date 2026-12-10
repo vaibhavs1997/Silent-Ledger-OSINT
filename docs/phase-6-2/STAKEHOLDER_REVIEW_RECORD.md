@@ -35,7 +35,8 @@ The full policy text remains in [Policy Drafts for Stakeholder Approval](./POLIC
 | Brevo | [Preferred-candidate due-diligence brief](./BREVO_CANDIDATE_REVIEW.md) | Provider selection approved; implementation and activation not authorized. |
 | Google Search Console | [Verification record](./SEARCH_CONSOLE_APPROVAL_PREP.md) | Activated 10 Dec 2026 by stakeholder report: Domain ownership verified through DNS, sitemap submitted, live URL test passed, crawl allowed, page fetch successful, homepage indexing requested. Sitemap processing and actual indexing pending. |
 | CBAM | Counsel must resolve the current legal text, scope, thresholds, and EEA decision. | **Legal hold; outside the publication calendar.** |
-| GA4, advertising, payments, Phase 7 | No new proposal in this review. | Inactive / not started. |
+| GA4 | [Activation readiness record](./GA4_ACTIVATION_READINESS.md) | Account, property, production web stream (`G-3ZF4N5LTDQ`), and Search Console link completed by stakeholder report on 10 Dec 2026. Site integration prepared; production visitor tracking inactive and not authorized. |
+| Advertising, payments, Phase 7 | No new proposal in this review. | Inactive / not started. |
 
 ## Stakeholder decision and ownership fields
 
@@ -47,6 +48,7 @@ The full policy text remains in [Policy Drafts for Stakeholder Approval](./POLIC
 - Calendar decision: **Approved for planning only**.
 - Brevo provider-selection decision: **Approved; implementation and activation not authorized**.
 - Search Console activation decision: **Authorized and reported completed on 10 December 2026; Domain ownership verified through DNS and sitemap submitted. Live URL test passed, crawl allowed, page fetch successful, and homepage indexing requested. Sitemap processing and actual indexing remain pending.**
+- GA4 setup: **Account, property, Silent Ledger – Production web stream for `https://www.silentledger.co.in`, measurement ID `G-3ZF4N5LTDQ`, and Search Console linking completed by stakeholder report. Production visitor tracking remains inactive and requires separate approval.**
 - Separate production release authorizations: **None**.
 
 Keep all five articles and all policies in draft state, CBAM on legal hold, Brevo and GA4 inactive, advertising and payments inactive, and Phase 7 unstarted. Search Console is the only integration activated in this decision round; its processing and indexing outcomes remain pending.

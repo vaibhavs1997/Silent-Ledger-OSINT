@@ -32,4 +32,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm run test:e2e
+      - run: npm run test:ga4-readiness
       - run: npm run test:visual
