@@ -17,13 +17,36 @@ import AnalyticsConsent from '../components/AnalyticsConsent.astro';
     is disabled; entered text is not submitted or stored by the site. Reader feedback is disabled,
     and the contact page has no submission form or monitored address.
   </p>
+  <h2>Optional analytics (draft for review)</h2>
+  <p>
+    Google Analytics 4 is currently disabled on this website. No Google Analytics scripts, analytics
+    cookies, or analytics requests are used while it is disabled. If the separately approved service
+    is enabled in a future release, it is intended to load only after a visitor selects Allow
+    Analytics. Rejecting or withdrawing permission prevents later analytics collection; the choice
+    is stored in this browser under <code>silent-ledger-ga4-consent-v1</code>. The site is
+    configured to send a page path without query parameters or a page referrer and to disable Google
+    advertising signals. If enabled, Google may receive the resulting analytics data as the service
+    provider. Google documents that its default collection can include user and session statistics,
+    approximate location, browser and device information, and first-party identifiers; standard web
+    cookie names include <code>_ga</code> and <code>_ga_*</code>. Whether enhanced measurement or
+    other property options add collection must be checked in the production property. See <a
+      href="https://support.google.com/analytics/answer/11593727"
+      rel="noreferrer">Google Analytics data collection</a
+    > and <a href="https://support.google.com/analytics/answer/11397207" rel="noreferrer"
+      >GA4 cookie usage</a
+    >. Exact data handling, retention, region, transfers, and applicable Google settings require
+    verification before this disclosure can be approved or published. This text is a review draft,
+    not an effective notice.
+  </p>
   <h2>Browser preferences</h2>
   <p>
     The site may store a selected theme in local storage under <code>silent-ledger-theme</code>. The
-    privacy controls can store an allow/reject choice under
-    <code>silent-ledger-analytics-consent</code>; this choice stays in the browser and does not
-    activate analytics or send data to a provider. These preferences remain until changed or cleared
-    in browser settings.
+    consent banner and privacy controls store an allow/reject choice under <code
+      >silent-ledger-ga4-consent-v1</code
+    >. While GA4 is disabled, the choice remains in this browser and does not activate analytics or
+    send data to a provider. An activation marker records that an Allow choice was renewed while GA4
+    was available; choices made while it is disabled cannot start later tracking. Preferences remain
+    until changed or cleared in browser settings.
   </p>
   <h2>Fonts and hosting</h2>
   <p>
@@ -39,5 +62,5 @@ import AnalyticsConsent from '../components/AnalyticsConsent.astro';
     future newsletter, analytics, advertising, account, or payment service requires a policy update
     and separate approval before collection begins.
   </p>
-  <div class="not-prose mt-8"><AnalyticsConsent /></div>
+  <div class="not-prose mt-8"><AnalyticsConsent mode="preferences" /></div>
 </ContentPage>

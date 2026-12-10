@@ -9,12 +9,16 @@ const { measurementId } = Astro.props;
 <script is:inline define:vars={{ measurementId }}>
   (() => {
     const consentKey = 'silent-ledger-ga4-consent-v1';
+    const activeConsentKey = 'silent-ledger-ga4-active-consent-v1';
     const disableKey = `ga-disable-${measurementId}`;
     let script;
 
     const getConsent = () => {
       try {
-        return localStorage.getItem(consentKey);
+        return localStorage.getItem(consentKey) === 'accepted' &&
+          localStorage.getItem(activeConsentKey) === 'true'
+          ? 'accepted'
+          : null;
       } catch {
         return null;
       }

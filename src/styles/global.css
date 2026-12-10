@@ -43,6 +43,8 @@
   --color-surface: #1b222a;
   --color-border: #3b4652;
   --color-focus: #f0cc85;
+  --color-consent-accent: #d6b16c;
+  --color-consent-on-accent: #101419;
   --shadow-editorial: 0 18px 50px rgba(16, 20, 25, 0.18);
   --font-display: 'Merriweather';
   --font-mono: 'JetBrains Mono';
@@ -58,6 +60,8 @@
   --color-surface: #f1efe7;
   --color-border: #b8b5aa;
   --color-focus: #6e531f;
+  --color-consent-accent: #70551f;
+  --color-consent-on-accent: #e7e5dc;
   --shadow-editorial: 0 18px 50px rgba(16, 20, 25, 0.1);
   color-scheme: light;
 }
@@ -207,5 +211,89 @@ select {
 @media (max-width: 767px) {
   .mobile-menu[open] summary {
     color: var(--color-muted-gold);
+  }
+}
+
+.analytics-consent-banner {
+  position: fixed;
+  z-index: 40;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 1rem max(1rem, env(safe-area-inset-right)) calc(1rem + env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
+  border-top: 1px solid var(--color-consent-accent);
+  background: color-mix(in srgb, var(--color-obsidian) 97%, transparent);
+  color: var(--color-ivory);
+  box-shadow: 0 -12px 36px rgba(0, 0, 0, 0.22);
+  backdrop-filter: blur(16px);
+}
+
+.analytics-consent-banner[hidden] {
+  display: none;
+}
+
+.analytics-consent-banner__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: min(100%, 80rem);
+  margin-inline: auto;
+}
+
+.analytics-consent-banner__copy {
+  min-width: 0;
+}
+
+.analytics-consent-banner__privacy {
+  display: inline-block;
+  margin-top: 0.5rem;
+  color: var(--color-consent-accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.analytics-consent-banner__actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.75rem;
+}
+
+.analytics-consent-button {
+  width: 11.5rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-consent-accent);
+  padding: 0.7rem 1rem;
+  background: var(--color-surface);
+  color: var(--color-ivory);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.analytics-consent-button:hover {
+  background: var(--color-consent-accent);
+  color: var(--color-consent-on-accent);
+}
+
+@media (max-width: 767px) {
+  .analytics-consent-banner__inner {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .analytics-consent-banner__actions {
+    width: 100%;
+  }
+
+  .analytics-consent-button {
+    width: auto;
+    flex: 1 1 0;
+    padding-inline: 0.65rem;
   }
 }

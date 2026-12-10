@@ -1,58 +1,141 @@
 import { expect, test } from '@playwright/test';
 
-test('the default site remains free of Google Analytics after a legacy allow choice', async ({
+const gaHosts = /googletagmanager\.com|google-analytics\.com|analytics\.google\.com/;
+const consentKey = 'silent-ledger-ga4-consent-v1';
+
+test('the site-wide banner records a choice and stays dismissed across public pages', async ({
+  browser,
   page,
 }) => {
   test.skip(Boolean(process.env.GA4_READINESS), 'The activation-gate run has its own checks.');
 
   const googleRequests: string[] = [];
   page.on('request', (request) => {
-    if (/googletagmanager\.com|google-analytics\.com|analytics\.google\.com/.test(request.url())) {
-      googleRequests.push(request.url());
-    }
+    if (gaHosts.test(request.url())) googleRequests.push(request.url());
   });
-  await page.goto('/privacy?email=should-not-send@example.com');
-  await page.getByRole('button', { name: 'Allow analytics' }).click();
+  let documentNavigations = 0;
+  page.on('framenavigated', (frame) => {
+    if (frame === page.mainFrame()) documentNavigations += 1;
+  });
   await page.goto('/');
+  const navigationsOnEntry = documentNavigations;
+  const banner = page.locator('[data-analytics-banner]');
+  await expect(banner).toBeVisible();
+  const allow = page.getByRole('button', { name: 'Allow Analytics' });
+  const reject = page.getByRole('button', { name: 'Reject Analytics' });
+  await expect(allow).toBeVisible();
+  await expect(reject).toBeVisible();
+  const dimensions = await Promise.all([allow.boundingBox(), reject.boundingBox()]);
+  expect(dimensions[0]?.height).toBe(dimensions[1]?.height);
+  expect(dimensions[0]?.width).toBe(dimensions[1]?.width);
+  const bannerBox = await banner.boundingBox();
+  expect(bannerBox).not.toBeNull();
+  expect(bannerBox!.y + bannerBox!.height).toBeGreaterThanOrEqual(899);
+
+  await reject.click();
+  await expect(banner).toBeHidden();
+  expect(documentNavigations).toBe(navigationsOnEntry);
+  expect(await page.evaluate((key) => localStorage.getItem(key), consentKey)).toBe('denied');
+  await page.goto('/intelligence');
+  await expect(page.locator('[data-analytics-banner]')).toBeHidden();
   expect(googleRequests).toEqual([]);
-  expect(await page.context().cookies()).not.toContainEqual(
-    expect.objectContaining({ name: expect.stringMatching(/^_ga(?:_|$)/) }),
-  );
+  expect(
+    (await page.context().cookies()).filter((cookie) => /^_ga(?:_|$)/.test(cookie.name)),
+  ).toEqual([]);
+  const storageState = await page.context().storageState({
+    origins: [new URL(page.url()).origin],
+  });
+  const returningContext = await browser.newContext({ storageState });
+  const returningPage = await returningContext.newPage();
+  await returningPage.goto('http://127.0.0.1:4321/vault');
+  await expect(returningPage.locator('[data-analytics-banner]')).toBeHidden();
+  await returningContext.close();
 });
 
-test('activation gate waits for new consent and stops after withdrawal', async ({ page }) => {
+test('legacy consent cannot suppress the banner or activate analytics', async ({
+  browser,
+  page,
+}) => {
+  test.skip(Boolean(process.env.GA4_READINESS), 'The activation-gate run has its own checks.');
+  const googleRequests: string[] = [];
+  page.on('request', (request) => {
+    if (gaHosts.test(request.url())) googleRequests.push(request.url());
+  });
+  await page.addInitScript(() => {
+    localStorage.setItem('silent-ledger-analytics-consent', 'accepted');
+    localStorage.setItem('silent-ledger-ga4-consent-v1', 'unknown');
+  });
+  let documentNavigations = 0;
+  page.on('framenavigated', (frame) => {
+    if (frame === page.mainFrame()) documentNavigations += 1;
+  });
+  await page.goto('/privacy?email=should-not-send@example.com');
+  const navigationsOnEntry = documentNavigations;
+  const banner = page.locator('[data-analytics-banner]');
+  await expect(banner).toBeVisible();
+  const allow = page.getByRole('button', { name: 'Allow Analytics' });
+  await allow.focus();
+  await expect(allow).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(banner).toBeHidden();
+  expect(documentNavigations).toBe(navigationsOnEntry);
+  expect(await page.evaluate((key) => localStorage.getItem(key), consentKey)).toBe('accepted');
+  await page.goto('/');
+  await expect(page.locator('[data-analytics-banner]')).toBeHidden();
+  expect(googleRequests).toEqual([]);
+  const storageState = await page.context().storageState({
+    origins: [new URL(page.url()).origin],
+  });
+  const returningContext = await browser.newContext({ storageState });
+  const returningPage = await returningContext.newPage();
+  await returningPage.goto('http://127.0.0.1:4321/vault');
+  await expect(returningPage.locator('[data-analytics-banner]')).toBeHidden();
+  await returningContext.close();
+});
+
+test('activation gate waits for versioned consent and stops after withdrawal', async ({ page }) => {
   test.skip(!process.env.GA4_READINESS, 'Run with the isolated GA4 readiness config.');
 
   const googleRequests: string[] = [];
   page.on('request', (request) => {
-    if (/googletagmanager\.com|google-analytics\.com|analytics\.google\.com/.test(request.url())) {
-      googleRequests.push(request.url());
-    }
+    if (gaHosts.test(request.url())) googleRequests.push(request.url());
   });
   await page.route(/^https:\/\/www\.googletagmanager\.com\/gtag\/js\?/, (route) =>
     route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }),
   );
-  await page.addInitScript(() =>
-    localStorage.setItem('silent-ledger-analytics-consent', 'accepted'),
-  );
+  let documentNavigations = 0;
+  page.on('framenavigated', (frame) => {
+    if (frame === page.mainFrame()) documentNavigations += 1;
+  });
+  await page.addInitScript(() => {
+    localStorage.setItem('silent-ledger-analytics-consent', 'accepted');
+    localStorage.setItem('silent-ledger-ga4-consent-v1', 'accepted');
+  });
 
-  await page.goto('/privacy');
+  await page.goto('/');
+  const navigationsOnEntry = documentNavigations;
+  await expect(page.locator('[data-analytics-banner]')).toBeVisible();
   expect(googleRequests).toEqual([]);
+  expect(await page.evaluate((key) => localStorage.getItem(key), consentKey)).toBe('accepted');
   expect(
-    await page.evaluate(() => localStorage.getItem('silent-ledger-ga4-consent-v1')),
+    await page.evaluate(() => localStorage.getItem('silent-ledger-ga4-active-consent-v1')),
   ).toBeNull();
   expect(
     (await page.context().cookies()).filter((cookie) => /^_ga(?:_|$)/.test(cookie.name)),
   ).toEqual([]);
 
-  await page.getByRole('button', { name: 'Reject or withdraw analytics' }).click();
-  await page.goto('/');
+  await page.getByRole('button', { name: 'Reject Analytics' }).click();
+  await expect(page.locator('[data-analytics-banner]')).toBeHidden();
+  expect(documentNavigations).toBe(navigationsOnEntry);
+  await page.goto('/privacy');
   expect(googleRequests).toEqual([]);
 
-  await page.goto('/privacy?email=should-not-send@example.com');
-  await page.getByRole('button', { name: 'Allow analytics' }).click();
+  const privacyNavigations = documentNavigations;
+  await page.getByRole('button', { name: 'Allow Analytics' }).click();
   await expect.poll(() => googleRequests.length).toBe(1);
+  expect(documentNavigations).toBe(privacyNavigations);
   expect(googleRequests[0]).toContain('G-TEST12345');
+  expect(await page.locator('script[src*="googletagmanager.com/gtag/js"]').count()).toBe(1);
   const commands = await page.evaluate(() =>
     (window as typeof window & { dataLayer: IArguments[] }).dataLayer.map((args) => [
       args[0],
@@ -76,14 +159,13 @@ test('activation gate waits for new consent and stops after withdrawal', async (
   await page.evaluate(() => {
     document.cookie = '_ga=readiness-test; Path=/';
   });
-  await page.getByRole('button', { name: 'Reject or withdraw analytics' }).click();
+  await page.getByRole('button', { name: 'Reject Analytics' }).click();
   await expect(page.getByText('Analytics rejected or withdrawn.')).toBeVisible();
-  expect(await page.evaluate(() => localStorage.getItem('silent-ledger-ga4-consent-v1'))).toBe(
-    'denied',
-  );
+  expect(await page.evaluate((key) => localStorage.getItem(key), consentKey)).toBe('denied');
   expect(
     (await page.context().cookies()).filter((cookie) => /^_ga(?:_|$)/.test(cookie.name)),
   ).toEqual([]);
   await page.goto('/');
+  await expect(page.locator('[data-analytics-banner]')).toBeHidden();
   expect(googleRequests).toHaveLength(1);
 });

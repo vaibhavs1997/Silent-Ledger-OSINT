@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import emblem from '../assets/silent-ledger-emblem.png';
 import '../styles/global.css';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 import Ga4Runtime from '../components/Ga4Runtime.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { categories } from '../lib/categories';
@@ -247,6 +248,13 @@ const breadcrumbData = breadcrumbs.length
             <li><a class="hover:text-amber" href="/corrections">Corrections</a></li>
             <li><a class="hover:text-amber" href="/contact">Contact</a></li>
             <li><a class="hover:text-amber" href="/privacy">Privacy</a></li>
+            <li>
+              <a
+                class="hover:text-amber"
+                href="/privacy#privacy-preferences"
+                data-privacy-preferences-link>Privacy Preferences</a
+              >
+            </li>
             <li><a class="hover:text-amber" href="/terms">Terms</a></li>
             <li><a class="hover:text-amber" href="/disclaimer">Disclaimer</a></li>
           </ul>
@@ -258,6 +266,7 @@ const breadcrumbData = breadcrumbs.length
         SILENT LEDGER OSINT · PUBLIC RESEARCH
       </p>
     </footer>
+    <AnalyticsConsent mode="banner" />
     {ga4ActivationEnabled && <Ga4Runtime measurementId={ga4MeasurementId} />}
   </body>
 </html>

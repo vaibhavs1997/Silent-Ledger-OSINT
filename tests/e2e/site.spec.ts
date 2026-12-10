@@ -268,6 +268,24 @@ test('search is static, filterable, and excludes unpublished content', async ({ 
   await expect(page.locator('[data-search-count]')).toHaveText('0 published results');
 });
 
+test('analytics consent appears on direct entry to public sections', async ({ browser }) => {
+  for (const route of ['/', '/intelligence/__citation-render-test', '/categories', '/vault']) {
+    const page = await browser.newPage();
+    await page.goto(new URL(route, 'http://127.0.0.1:4321').href);
+    await expect(page.locator('[data-analytics-banner]')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Allow Analytics' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Reject Analytics' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute(
+      'href',
+      '/privacy#privacy-preferences',
+    );
+    await expect(page.getByRole('link', { name: 'Privacy Preferences' })).toHaveAttribute(
+      'href',
+      '/privacy#privacy-preferences',
+    );
+    await page.close();
+  }
+});
 test('newsletter and analytics remain disabled until approval', async ({ page }) => {
   await page.goto('/newsletter');
   await expect(page.getByRole('button', { name: 'Subscription unavailable' })).toBeDisabled();
@@ -278,9 +296,11 @@ test('newsletter and analytics remain disabled until approval', async ({ page })
 
   await page.goto('/privacy');
   await expect(page.getByText('Measurement is disabled')).toBeVisible();
-  await page.getByRole('button', { name: 'Allow analytics' }).click();
+  await page.getByRole('button', { name: 'Reject Analytics' }).click();
+  await expect(page.locator('[data-analytics-banner]')).toBeHidden();
+  await page.getByRole('button', { name: 'Allow Analytics' }).click();
   await expect(page.getByText(/Preference saved locally/)).toBeVisible();
-  expect(await page.evaluate(() => localStorage.getItem('silent-ledger-analytics-consent'))).toBe(
+  expect(await page.evaluate(() => localStorage.getItem('silent-ledger-ga4-consent-v1'))).toBe(
     'accepted',
   );
   await expect(
