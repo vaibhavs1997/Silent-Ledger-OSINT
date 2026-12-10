@@ -13,7 +13,10 @@ const { indicator, observations, variant, source } = Astro.props;
 const freshness = isStale(indicator) ? 'stale snapshot' : 'within expected cadence';
 const width = 720;
 const height = 260;
-const padding = 34;
+const plotLeft = 62;
+const plotRight = 24;
+const plotTop = 18;
+const plotBottom = height - 32;
 const seriesOptions = [
   { label: 'All observations', amount: observations.length },
   { label: 'Last 20 observations', amount: Math.min(20, observations.length) },
@@ -24,17 +27,50 @@ const series = seriesOptions.filter(
 );
 function coords(data: Observation[], zeroBaseline: boolean) {
   const values = data.map(({ value }) => value);
-  const min = zeroBaseline ? Math.min(0, ...values) : Math.min(...values);
-  const max = zeroBaseline ? Math.max(0, ...values) : Math.max(...values);
-  const range = max - min || 1;
+  const dataMin = Math.min(...values);
+  const dataMax = Math.max(...values);
+  const dataRange = dataMax - dataMin || Math.abs(dataMax) || 1;
+  const roughStep = dataRange / 4;
+  const magnitude = 10 ** Math.floor(Math.log10(roughStep));
+  const normalizedStep = roughStep / magnitude;
+  const step =
+    (normalizedStep <= 1
+      ? 1
+      : normalizedStep <= 2
+        ? 2
+        : normalizedStep <= 2.5
+          ? 2.5
+          : normalizedStep <= 5
+            ? 5
+            : 10) * magnitude;
+  const min = zeroBaseline
+    ? Math.min(0, Math.floor(dataMin / step) * step)
+    : Math.floor(dataMin / step) * step;
+  const max = Math.ceil(dataMax / step) * step;
+  const domainMax = max <= min ? min + step : max;
+  const range = domainMax - min;
   const yForValue = (value: number) =>
-    height - padding - ((value - min) / range) * (height - padding * 2);
+    plotBottom - ((value - min) / range) * (plotBottom - plotTop);
+  const ticks = Array.from({ length: Math.round((domainMax - min) / step) + 1 }, (_, index) => {
+    const value = Number((min + index * step).toPrecision(12));
+    return { value, y: yForValue(value) };
+  });
   const points = data.map((point, index) => ({
     ...point,
-    x: padding + (index / Math.max(data.length - 1, 1)) * (width - padding * 2),
+    x: plotLeft + (index / Math.max(data.length - 1, 1)) * (width - plotLeft - plotRight),
     y: yForValue(point.value),
   }));
-  return { points, baseline: zeroBaseline ? yForValue(0) : height - padding };
+  const baseline = zeroBaseline ? yForValue(0) : plotBottom;
+  return { points, ticks, baseline, min, max: domainMax, step };
+}
+
+function formatAxisValue(value: number, step: number) {
+  const stepText = step.toString();
+  const exponent = Number(stepText.match(/e-(\d+)/)?.[1] ?? 0);
+  const decimalPlaces = stepText.split('.')[1]?.length ?? 0;
+  const maximumFractionDigits = Math.min(6, Math.max(exponent, decimalPlaces));
+  const formatted = new Intl.NumberFormat('en-US', { maximumFractionDigits }).format(value);
+  return indicator.unit === '%' ? `${formatted}%` : formatted;
 }
 ---
 
@@ -42,6 +78,7 @@ function coords(data: Observation[], zeroBaseline: boolean) {
   class="border border-border bg-surface p-4 sm:p-5"
   data-economic-chart
   data-chart-kind={variant}
+  data-chart-unit={indicator.unit}
 >
   <div class="flex flex-wrap items-center justify-between gap-3">
     <h3 class="font-serif text-lg text-ink">{indicator.name}</h3>
@@ -73,20 +110,47 @@ function coords(data: Observation[], zeroBaseline: boolean) {
     class="mt-3 h-auto w-full"
     viewBox={`0 0 ${width} ${height}`}
     role="img"
-    aria-label={`${indicator.name}, ${variant} chart, observations from ${observations[0]?.period} through ${observations.at(-1)?.period}`}
+    aria-label={`${indicator.name}, ${variant} chart with a vertical scale in ${indicator.unit}, observations from ${observations[0]?.period} through ${observations.at(-1)?.period}`}
   >
     {
       series.map(({ amount }, seriesIndex) => {
-        const { points, baseline } = coords(observations.slice(-amount), variant === 'bar');
+        const { points, ticks, baseline, min, max, step } = coords(
+          observations.slice(-amount),
+          variant === 'bar',
+        );
         return (
-          <g data-chart-series data-window={amount} display={seriesIndex === 0 ? 'inline' : 'none'}>
+          <g
+            data-chart-series
+            data-window={amount}
+            data-domain-min={min}
+            data-domain-max={max}
+            display={seriesIndex === 0 ? 'inline' : 'none'}
+          >
+            {ticks.map(({ value, y }) => (
+              <g data-axis-tick data-axis-value={value}>
+                <line
+                  x1={plotLeft}
+                  y1={y}
+                  x2={width - plotRight}
+                  y2={y}
+                  stroke="currentColor"
+                  stroke-opacity={value === 0 ? '0.65' : '0.3'}
+                  class="text-border"
+                  data-axis-baseline={value === 0 ? 'true' : undefined}
+                />
+                <text x={plotLeft - 8} y={y + 4} text-anchor="end" class="fill-muted text-[11px]">
+                  {formatAxisValue(value, step)}
+                </text>
+              </g>
+            ))}
             <line
-              x1={padding}
+              x1={plotLeft}
               y1={baseline}
-              x2={width - padding}
+              x2={width - plotRight}
               y2={baseline}
               stroke="currentColor"
               class="text-border"
+              data-axis-baseline={variant === 'bar' ? 'true' : undefined}
             />
             {variant === 'line' &&
               points
@@ -121,7 +185,10 @@ function coords(data: Observation[], zeroBaseline: boolean) {
               ))}
             {variant === 'bar' &&
               points.map((point) => {
-                const barWidth = Math.max(2, ((width - padding * 2) / points.length) * 0.72);
+                const barWidth = Math.max(
+                  2,
+                  ((width - plotLeft - plotRight) / points.length) * 0.72,
+                );
                 return (
                   <rect
                     x={point.x - barWidth / 2}
@@ -140,14 +207,15 @@ function coords(data: Observation[], zeroBaseline: boolean) {
                   </rect>
                 );
               })}
-            <text x={padding} y={height - 8} class="fill-muted text-[10px]">
+            <text x={plotLeft} y={height - 8} class="fill-muted text-[10px]" data-period-label>
               {points[0]?.period}
             </text>
             <text
-              x={width - padding}
+              x={width - plotRight}
               y={height - 8}
               text-anchor="end"
               class="fill-muted text-[10px]"
+              data-period-label
             >
               {points.at(-1)?.period}
             </text>
@@ -176,7 +244,7 @@ function coords(data: Observation[], zeroBaseline: boolean) {
             activeSeries = series;
           } else series.setAttribute('display', 'none');
         });
-        const labels = activeSeries?.querySelectorAll<SVGTextElement>('text');
+        const labels = activeSeries?.querySelectorAll<SVGTextElement>('[data-period-label]');
         const firstPeriod = labels?.[0]?.textContent?.trim();
         const lastPeriod = labels?.[1]?.textContent?.trim();
         if (firstPeriod && lastPeriod) {
@@ -187,7 +255,7 @@ function coords(data: Observation[], zeroBaseline: boolean) {
             .querySelector<SVGSVGElement>('[data-chart-svg]')
             ?.setAttribute(
               'aria-label',
-              `${chart.querySelector('h3')?.textContent ?? 'Economic indicator'}, ${chart.dataset.chartKind} chart, observations from ${firstPeriod} through ${lastPeriod}`,
+              `${chart.querySelector('h3')?.textContent ?? 'Economic indicator'}, ${chart.dataset.chartKind} chart with a vertical scale in ${chart.dataset.chartUnit}, observations from ${firstPeriod} through ${lastPeriod}`,
             );
         }
       });

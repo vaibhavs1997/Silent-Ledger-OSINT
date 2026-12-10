@@ -191,7 +191,7 @@ test('economic charts expose actual observations and period filters without subs
   const selectedSeries = charts.nth(0).locator('[data-chart-series]:not([display="none"])');
   await expect(selectedSeries).toHaveAttribute('data-window', '10');
   await expect(selectedSeries.locator('circle')).toHaveCount(10);
-  const selectedLabels = await selectedSeries.locator('text').allTextContents();
+  const selectedLabels = await selectedSeries.locator('[data-period-label]').allTextContents();
   const selectedRange = selectedLabels.map((label) => label.trim());
   const expectedIndicator = dataVault.indicators.find(
     (item) => item.name === 'U.S. Treasury marketable debt average rate',
@@ -208,15 +208,29 @@ test('economic charts expose actual observations and period filters without subs
     })),
   );
   const visibleObservations = expectedIndicator.observations.slice(-10);
-  const lineMinimum = Math.min(...visibleObservations.map(({ value }) => value));
-  const lineMaximum = Math.max(...visibleObservations.map(({ value }) => value));
+  const lineDomainMin = Number(await selectedSeries.getAttribute('data-domain-min'));
+  const lineDomainMax = Number(await selectedSeries.getAttribute('data-domain-max'));
+  const lineTicks = await selectedSeries.locator('[data-axis-tick]').evaluateAll((ticks) =>
+    ticks.map((tick) => ({
+      value: Number(tick.getAttribute('data-axis-value')),
+      y: Number(tick.querySelector('line')?.getAttribute('y1')),
+      label: tick.querySelector('text')?.textContent?.trim(),
+    })),
+  );
+  expect(lineTicks.length).toBeGreaterThanOrEqual(4);
+  expect(lineTicks[0]?.value).toBe(lineDomainMin);
+  expect(lineTicks.at(-1)?.value).toBe(lineDomainMax);
+  expect(lineTicks.every(({ label }) => label?.endsWith('%'))).toBe(true);
+  expect(
+    visibleObservations.every(({ value }) => value >= lineDomainMin && value <= lineDomainMax),
+  ).toBe(true);
   expect(selectedPoints).toHaveLength(visibleObservations.length);
   selectedPoints.forEach(({ x, y, value }, index) => {
     const observation = visibleObservations[index]!;
     expect(value).toBe(observation.value);
-    expect(x).toBeCloseTo(34 + (index / (visibleObservations.length - 1)) * (720 - 34 * 2), 4);
+    expect(x).toBeCloseTo(62 + (index / (visibleObservations.length - 1)) * (720 - 62 - 24), 4);
     expect(y).toBeCloseTo(
-      260 - 34 - ((observation.value - lineMinimum) / (lineMaximum - lineMinimum)) * (260 - 34 * 2),
+      228 - ((observation.value - lineDomainMin) / (lineDomainMax - lineDomainMin)) * 210,
       4,
     );
   });
@@ -225,7 +239,7 @@ test('economic charts expose actual observations and period filters without subs
   );
   await expect(charts.nth(0).locator('[data-chart-svg]')).toHaveAttribute(
     'aria-label',
-    new RegExp(`${selectedRange[0]} through ${selectedRange[1]}`),
+    new RegExp(`vertical scale in %.*${selectedRange[0]} through ${selectedRange[1]}`),
   );
   const expectedObservations = expectedIndicator.observations.slice(-10);
   expect(
@@ -239,7 +253,12 @@ test('economic charts expose actual observations and period filters without subs
       y: Number(bar.getAttribute('y')),
       height: Number(bar.getAttribute('height')),
       value: Number(bar.getAttribute('data-value')),
-      baseline: Number(bar.closest('g')?.querySelector('line')?.getAttribute('y1')),
+      baseline: Number(
+        bar
+          .closest('g')
+          ?.querySelector('[data-axis-tick][data-axis-value="0"] line')
+          ?.getAttribute('y1'),
+      ),
     })),
   );
   const barIndicator = dataVault.indicators.find(
@@ -249,11 +268,21 @@ test('economic charts expose actual observations and period filters without subs
   expect(barGeometry.map(({ value }) => value)).toEqual(
     barIndicator.observations.map(({ value }) => value),
   );
-  const minObservedValue = Math.min(0, ...barIndicator.observations.map(({ value }) => value));
-  const maxObservedValue = Math.max(0, ...barIndicator.observations.map(({ value }) => value));
-  const yRange = 260 - 34 * 2;
-  const expectedBaseline =
-    260 - 34 - ((0 - minObservedValue) / (maxObservedValue - minObservedValue)) * yRange;
+  const barDomainMin = Number(await barSeries.getAttribute('data-domain-min'));
+  const barDomainMax = Number(await barSeries.getAttribute('data-domain-max'));
+  const barTicks = await barSeries.locator('[data-axis-tick]').evaluateAll((ticks) =>
+    ticks.map((tick) => ({
+      value: Number(tick.getAttribute('data-axis-value')),
+      label: tick.querySelector('text')?.textContent?.trim(),
+    })),
+  );
+  expect(barTicks.length).toBeGreaterThanOrEqual(4);
+  expect(barTicks.some(({ value }) => value === 0)).toBe(true);
+  expect(barTicks.every(({ label }) => label?.endsWith('%'))).toBe(true);
+  expect(barTicks[0]?.value).toBe(barDomainMin);
+  expect(barTicks.at(-1)?.value).toBe(barDomainMax);
+  const yRange = 228 - 18;
+  const expectedBaseline = 228 - ((0 - barDomainMin) / (barDomainMax - barDomainMin)) * yRange;
   expect(barGeometry.every(({ baseline }) => Math.abs(baseline - expectedBaseline) < 0.01)).toBe(
     true,
   );
@@ -261,12 +290,10 @@ test('economic charts expose actual observations and period filters without subs
     const observedValue = barIndicator.observations[index]!.value;
     const geometry = barGeometry[index]!;
     const expectedY =
-      260 -
-      34 -
-      ((observedValue - minObservedValue) / (maxObservedValue - minObservedValue)) * yRange;
+      228 - ((observedValue - barDomainMin) / (barDomainMax - barDomainMin)) * yRange;
     expect(geometry.value).toBe(observedValue);
     expect(height).toBeCloseTo(
-      (Math.abs(observedValue) / (maxObservedValue - minObservedValue)) * yRange,
+      (Math.abs(observedValue) / (barDomainMax - barDomainMin)) * yRange,
       1,
     );
     expect(geometry.y).toBeCloseTo(Math.min(expectedY, expectedBaseline), 1);
