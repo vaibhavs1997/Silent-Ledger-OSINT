@@ -12,7 +12,7 @@ const publicRoutes = [
   ['/archive', 'Intelligence Archive'],
   ['/signals', 'Emerging Signals'],
   ['/newsletter', 'Newsletter'],
-  ['/about', 'About the Ledger'],
+  ['/about', 'Evidence before reach.'],
   ['/methodology', 'Research Methodology'],
   ['/editorial-policy', 'Editorial Policy'],
   ['/corrections', 'Corrections Policy'],
