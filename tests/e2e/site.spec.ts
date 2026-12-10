@@ -112,7 +112,11 @@ test('map selection is keyboard accessible and shows only approved country prove
   await country.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('[data-map-select]')).toHaveValue('IND');
-  await page.getByRole('button', { name: 'Kashmir region mapped to India: Azad Kashmir' }).click();
+  const kashmirRegion = page.getByRole('button', {
+    name: 'Kashmir region mapped to India: Azad Kashmir',
+  });
+  await kashmirRegion.focus();
+  await page.keyboard.press('Enter');
   await expect(page.locator('[data-map-select]')).toHaveValue('IND');
   await expect(page.locator('[data-map-detail]')).toContainText('India consumer price inflation');
   await expect(page.locator('[data-map-detail]')).toContainText('World Bank');
