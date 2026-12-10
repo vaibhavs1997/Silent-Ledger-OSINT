@@ -1,84 +1,168 @@
 ---
 import { ga4ActivationEnabled } from '../lib/env';
+
+interface Props {
+  mode?: 'banner' | 'preferences';
+}
+
+const { mode = 'preferences' } = Astro.props;
+const isBanner = mode === 'banner';
 ---
 
-<section
-  class="editorial-card"
-  aria-labelledby="analytics-controls-title"
-  data-analytics-consent
-  data-analytics-active={ga4ActivationEnabled ? 'true' : 'false'}
->
-  <p class="eyebrow">Privacy controls</p>
-  <h2 id="analytics-controls-title" class="mt-3 font-serif text-2xl text-ink">
-    {ga4ActivationEnabled ? 'Analytics choice' : 'Measurement is disabled'}
-  </h2>
-  <p class="mt-3 max-w-2xl font-serif leading-7 text-muted">
-    {
-      ga4ActivationEnabled
-        ? 'Google Analytics 4 loads only after you allow analytics. You can reject or withdraw here at any time.'
-        : 'Google Analytics 4 is not loaded. These controls record only your local preference so the approved consent model can be connected later.'
-    }
-  </p>
-  <div class="mt-5 flex flex-wrap gap-3">
-    <button class="theme-toggle" type="button" data-analytics-choice="accepted"
-      >Allow analytics</button
+{
+  isBanner ? (
+    <section
+      class="analytics-consent-banner"
+      aria-labelledby="analytics-banner-title"
+      aria-describedby="analytics-banner-description"
+      data-analytics-consent
+      data-analytics-active={ga4ActivationEnabled ? 'true' : 'false'}
+      data-analytics-banner
+      hidden
     >
-    <button class="theme-toggle" type="button" data-analytics-choice="denied"
-      >{ga4ActivationEnabled ? 'Reject or withdraw analytics' : 'Reject analytics'}</button
+      <div class="analytics-consent-banner__inner">
+        <div class="analytics-consent-banner__copy">
+          <p class="eyebrow">Privacy choice</p>
+          <h2 id="analytics-banner-title" class="mt-2 font-serif text-lg text-ink">
+            Optional analytics
+          </h2>
+          <p
+            id="analytics-banner-description"
+            class="mt-2 max-w-3xl font-serif text-sm leading-6 text-muted"
+          >
+            {ga4ActivationEnabled
+              ? 'Allow Google Analytics 4 to measure site use. It will load only after you choose Allow. You can change your choice at any time.'
+              : 'Google Analytics 4 is currently disabled. This choice is saved only in this browser; no analytics requests or cookies are active.'}
+          </p>
+          <a class="analytics-consent-banner__privacy" href="/privacy#privacy-preferences">
+            Privacy Policy
+          </a>
+        </div>
+        <div class="analytics-consent-banner__actions" role="group" aria-label="Analytics choices">
+          <button class="analytics-consent-button" type="button" data-analytics-choice="accepted">
+            Allow Analytics
+          </button>
+          <button class="analytics-consent-button" type="button" data-analytics-choice="denied">
+            Reject Analytics
+          </button>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <section
+      id="privacy-preferences"
+      class="editorial-card scroll-mt-8"
+      aria-labelledby="analytics-controls-title"
+      data-analytics-consent
+      data-analytics-active={ga4ActivationEnabled ? 'true' : 'false'}
     >
-  </div>
-  <p class="mt-3 font-mono text-xs text-muted" data-analytics-feedback role="status">
-    {
-      ga4ActivationEnabled
-        ? 'Analytics is off until you allow it.'
-        : 'No analytics provider is active.'
-    }
-  </p>
-</section>
+      <p class="eyebrow">Privacy preferences</p>
+      <h2 id="analytics-controls-title" class="mt-3 font-serif text-2xl text-ink">
+        {ga4ActivationEnabled ? 'Analytics choice' : 'Measurement is disabled'}
+      </h2>
+      <p class="mt-3 max-w-2xl font-serif leading-7 text-muted">
+        {ga4ActivationEnabled
+          ? 'Google Analytics 4 loads only after you allow analytics. Reject or withdraw here at any time.'
+          : 'Google Analytics 4 is not loaded. These controls save your preference locally; no analytics provider is active.'}
+      </p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <button class="theme-toggle" type="button" data-analytics-choice="accepted">
+          Allow Analytics
+        </button>
+        <button class="theme-toggle" type="button" data-analytics-choice="denied">
+          Reject Analytics
+        </button>
+      </div>
+      <p
+        class="mt-3 font-mono text-xs text-muted"
+        data-analytics-feedback
+        role="status"
+        aria-live="polite"
+      >
+        {ga4ActivationEnabled
+          ? 'Analytics is off until you allow it.'
+          : 'No analytics provider is active.'}
+      </p>
+    </section>
+  )
+}
 
 <script>
-  const controls = document.querySelector<HTMLElement>('[data-analytics-consent]');
-  const active = controls?.dataset.analyticsActive === 'true';
-  const consentKey = active ? 'silent-ledger-ga4-consent-v1' : 'silent-ledger-analytics-consent';
-  const feedback = controls?.querySelector('[data-analytics-feedback]');
-  const updateFeedback = (choice: string | null) => {
-    if (feedback)
-      feedback.textContent =
-        choice === 'accepted'
-          ? active
-            ? 'Analytics allowed. Withdraw here at any time.'
-            : 'Preference saved locally; analytics remains disabled.'
-          : choice === 'denied'
-            ? active
-              ? 'Analytics rejected or withdrawn.'
-              : 'Analytics rejected locally.'
-            : active
-              ? 'Analytics is off until you allow it.'
-              : 'No analytics provider is active.';
-  };
+  const consentKey = 'silent-ledger-ga4-consent-v1';
+  const activeConsentKey = 'silent-ledger-ga4-active-consent-v1';
+  const consentControls = [...document.querySelectorAll<HTMLElement>('[data-analytics-consent]')];
+  const active = consentControls.some((element) => element.dataset.analyticsActive === 'true');
+  const validChoice = (choice: string | null) => choice === 'accepted' || choice === 'denied';
+  if (!active) {
+    try {
+      localStorage.removeItem(activeConsentKey);
+    } catch {
+      // Storage can be unavailable in restricted browser contexts.
+    }
+  }
   const readChoice = () => {
     try {
-      return localStorage.getItem(consentKey);
+      const choice = localStorage.getItem(consentKey);
+      if (!validChoice(choice)) return null;
+      if (active && choice === 'accepted' && localStorage.getItem(activeConsentKey) !== 'true') {
+        return null;
+      }
+      return choice;
     } catch {
       return null;
     }
   };
-  updateFeedback(readChoice());
-  controls?.querySelectorAll<HTMLButtonElement>('[data-analytics-choice]').forEach((button) => {
-    button.addEventListener('click', () => {
-      const choice = button.dataset.analyticsChoice ?? 'denied';
-      try {
-        localStorage.setItem(consentKey, choice);
-      } catch {
-        updateFeedback(null);
-        return;
-      }
-      updateFeedback(choice);
-      if (active) {
-        window.dispatchEvent(
-          new CustomEvent('silent-ledger:analytics-consent', { detail: choice }),
-        );
-      }
+  const updateFeedback = (choice: string | null) => {
+    consentControls.forEach((element) => {
+      const feedback = element.querySelector<HTMLElement>('[data-analytics-feedback]');
+      if (feedback)
+        feedback.textContent =
+          choice === 'accepted'
+            ? active
+              ? 'Analytics allowed. Withdraw here at any time.'
+              : 'Preference saved locally; analytics remains disabled.'
+            : choice === 'denied'
+              ? active
+                ? 'Analytics rejected or withdrawn.'
+                : 'Analytics rejected locally.'
+              : active
+                ? 'Analytics is off until you allow it.'
+                : 'No analytics provider is active.';
+    });
+  };
+  const initialChoice = readChoice();
+  consentControls.forEach((element) => {
+    if (element.hasAttribute('data-analytics-banner')) {
+      element.hidden = initialChoice !== null;
+    }
+    element.querySelectorAll<HTMLButtonElement>('[data-analytics-choice]').forEach((button) => {
+      button.addEventListener('keydown', (event) => {
+        if ((event.key !== 'Enter' && event.key !== ' ') || event.repeat) return;
+        event.preventDefault();
+        button.click();
+      });
+      button.addEventListener('click', () => {
+        const choice = button.dataset.analyticsChoice;
+        if (choice !== 'accepted' && choice !== 'denied') return;
+        try {
+          localStorage.setItem(consentKey, choice);
+          if (active) localStorage.setItem(activeConsentKey, 'true');
+          else localStorage.removeItem(activeConsentKey);
+        } catch {
+          updateFeedback(null);
+          return;
+        }
+        consentControls.forEach((control) => {
+          if (control.hasAttribute('data-analytics-banner')) control.hidden = true;
+        });
+        updateFeedback(choice);
+        if (active) {
+          window.dispatchEvent(
+            new CustomEvent('silent-ledger:analytics-consent', { detail: choice }),
+          );
+        }
+      });
     });
   });
+  updateFeedback(initialChoice);
 </script>
