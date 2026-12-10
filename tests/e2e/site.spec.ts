@@ -175,34 +175,22 @@ test('economic charts expose actual observations and period filters without subs
   await expect(charts).toHaveCount(2);
   await expect(charts.nth(0)).toHaveAttribute('data-chart-kind', 'line');
   await expect(charts.nth(1)).toHaveAttribute('data-chart-kind', 'bar');
-  await expect(charts.nth(0).locator('[data-chart-row]')).toHaveCount(100);
+  await expect(charts.nth(0).locator('[data-chart-svg]')).toBeVisible();
+  await expect(charts.nth(0).getByRole('table')).toHaveCount(0);
   for (const indicator of dataVault.indicators.filter((item) => item.status === 'available')) {
     const matchingChart = page.locator(`[data-economic-chart]`).filter({ hasText: indicator.name });
-    const values = await matchingChart
-      .locator('[data-chart-row]')
-      .evaluateAll((rows) =>
-        rows.map((row) => [
-          row.querySelector('td')?.textContent?.trim(),
-          row.querySelectorAll('td')[1]?.textContent?.trim(),
-        ]),
-      );
-    expect(values).toHaveLength(indicator.observations.length);
-    expect(values[0]).toEqual([
-      indicator.observations.at(-1)?.period,
-      String(indicator.observations.at(-1)?.value),
-    ]);
-    expect(values.at(-1)).toEqual([
-      indicator.observations[0]?.period,
-      String(indicator.observations[0]?.value),
-    ]);
+    const chartValues = await matchingChart
+      .locator('[data-value]')
+      .evaluateAll((marks) => marks.map((mark) => Number(mark.getAttribute('data-value'))));
+    expect(chartValues).toEqual(indicator.observations.map(({ value }) => value));
   }
   const selector = charts
     .nth(0)
     .getByLabel('History period for U.S. Treasury marketable debt average rate');
   await selector.selectOption({ label: 'Last 10 observations' });
-  await expect(charts.nth(0).locator('[data-chart-row]:visible')).toHaveCount(10);
   const selectedSeries = charts.nth(0).locator('[data-chart-series]:not([display="none"])');
   await expect(selectedSeries).toHaveAttribute('data-window', '10');
+  await expect(selectedSeries.locator('circle')).toHaveCount(10);
   const selectedLabels = await selectedSeries.locator('text').allTextContents();
   const selectedRange = selectedLabels.map((label) => label.trim());
   const expectedIndicator = dataVault.indicators.find(
@@ -239,22 +227,12 @@ test('economic charts expose actual observations and period filters without subs
     'aria-label',
     new RegExp(`${selectedRange[0]} through ${selectedRange[1]}`),
   );
-  const selectedRows = await charts
-    .nth(0)
-    .locator('[data-chart-row]:visible')
-    .evaluateAll((rows) =>
-      rows.map((row) => [
-        row.querySelector('td')?.textContent?.trim(),
-        row.querySelectorAll('td')[1]?.textContent?.trim(),
-      ]),
-    );
   const expectedObservations = expectedIndicator.observations.slice(-10);
-  expect(selectedRows).toEqual(
-    expectedObservations
-      .slice()
-      .reverse()
-      .map((item) => [item.period, String(item.value)]),
-  );
+  expect(
+    await selectedSeries
+      .locator('circle')
+      .evaluateAll((marks) => marks.map((mark) => Number(mark.getAttribute('data-value')))),
+  ).toEqual(expectedObservations.map(({ value }) => value));
   const barSeries = charts.nth(1).locator('[data-chart-series]').first();
   const barGeometry = await barSeries.locator('rect').evaluateAll((bars) =>
     bars.map((bar) => ({
