@@ -33,7 +33,7 @@ The full policy text remains in [Policy Drafts for Stakeholder Approval](./POLIC
 | --- | --- | --- |
 | Four-article order and earliest release windows | [Proposed publication calendar](./PROPOSED_PUBLICATION_CALENDAR.md) | Approved for planning only; no dates are scheduled releases. |
 | Brevo | [Preferred-candidate due-diligence brief](./BREVO_CANDIDATE_REVIEW.md) | Provider selection approved; implementation and activation not authorized. |
-| Google Search Console | [Verification record and approval steps](./SEARCH_CONSOLE_APPROVAL_PREP.md) | Domain property activation, DNS verification, and sitemap submission authorized; execution results recorded separately. |
+| Google Search Console | [Verification record](./SEARCH_CONSOLE_APPROVAL_PREP.md) | Activated 10 Dec 2026 by stakeholder report: Domain ownership verified through DNS, sitemap submitted, live URL test passed, crawl allowed, page fetch successful, homepage indexing requested. Sitemap processing and actual indexing pending. |
 | CBAM | Counsel must resolve the current legal text, scope, thresholds, and EEA decision. | **Legal hold; outside the publication calendar.** |
 | GA4, advertising, payments, Phase 7 | No new proposal in this review. | Inactive / not started. |
 
@@ -46,7 +46,7 @@ The full policy text remains in [Policy Drafts for Stakeholder Approval](./POLIC
 - Policy-specific decisions and conditions: **Editorial standards approved; corrections and sponsorship conditionally approved; privacy and terms remain on legal hold**.
 - Calendar decision: **Approved for planning only**.
 - Brevo provider-selection decision: **Approved; implementation and activation not authorized**.
-- Search Console activation decision: **Authorized for a Domain property, DNS verification, and sitemap submission; account/DNS execution status in the verification record**.
+- Search Console activation decision: **Authorized and reported completed on 10 December 2026; Domain ownership verified through DNS and sitemap submitted. Live URL test passed, crawl allowed, page fetch successful, and homepage indexing requested. Sitemap processing and actual indexing remain pending.**
 - Separate production release authorizations: **None**.
 
-Keep all five articles and all policies in draft state, CBAM on legal hold, Brevo and GA4 inactive, advertising and payments inactive, and Phase 7 unstarted. Search Console is the only integration authorized for activation in this decision round.
+Keep all five articles and all policies in draft state, CBAM on legal hold, Brevo and GA4 inactive, advertising and payments inactive, and Phase 7 unstarted. Search Console is the only integration activated in this decision round; its processing and indexing outcomes remain pending.

@@ -1,6 +1,6 @@
 # Integration Activation Checklist
 
-Status: **Search Console Domain property activation authorized on 10 December 2026; verification and sitemap submission unconfirmed**. Brevo provider selection is approved, but implementation and activation are not authorized. GA4 remains inactive. No credentials are present or requested by this document.
+Status: **Search Console Domain property activated on 10 December 2026 by stakeholder report; sitemap processing and actual indexing pending**. Brevo provider selection is approved, but implementation and activation are not authorized. GA4 remains inactive. No credentials are present or requested by this document.
 
 For the current decision round, see the [Brevo provider-selection record](./BREVO_CANDIDATE_REVIEW.md) and [Search Console verification record](./SEARCH_CONSOLE_APPROVAL_PREP.md). Provider selection does not authorize implementation or activation.
 
@@ -8,7 +8,7 @@ For the current decision round, see the [Brevo provider-selection record](./BREV
 
 ### Google Search Console
 
-**Authorized:** Domain property setup, DNS TXT verification, and sitemap submission. Execution awaits access to the authorized Google and DNS sessions; see the verification record. This authorization does not extend to GA4 or other integrations.
+**Completed by stakeholder report on 10 December 2026:** Domain ownership verified through DNS; sitemap successfully submitted; sitemap live URL test passed; crawl allowed and page fetch successful; homepage indexing requested. Sitemap processing and actual indexing remain pending. This authorization does not extend to GA4 or other integrations. See the verification record.
 
 1. An authorized site owner signs in to Search Console and adds the approved property. Prefer a **Domain property** for `silentledger.co.in` when the owner controls DNS; it covers protocol and subdomain variants.
 2. Copy the verification TXT record from Google's ownership wizard and add it through the domain's DNS provider. Do not put DNS credentials in the repository or share them in a ticket. Keep any existing owner verification records intact.
@@ -36,7 +36,7 @@ For the current decision round, see the [Brevo provider-selection record](./BREV
 5. Test timeout, invalid address, duplicate, confirmation, withdrawal, unsubscribe, deletion, and provider outage. Confirm that no external provider request occurs before the approved form is submitted.
 6. Activate only after a separately approved deployment and verify the live data flow against the notice.
 
-No Search Console property, DNS change, or sitemap submission was confirmed in the available session. No Brevo account, tag, form endpoint, credential, or newsletter integration has been created or activated by this decision record.
+The Search Console results were supplied by the stakeholder and were not independently inspected in this workspace. No Brevo account, tag, form endpoint, credential, or newsletter integration has been created or activated by this decision record.
 
 ## Newsletter provider
 
@@ -62,12 +62,13 @@ No Search Console property, DNS change, or sitemap submission was confirmed in t
 
 ## Google Search Console
 
-- [ ] Identify an authorized stakeholder with accessible Google account and domain/DNS control.
-- [ ] Verify the authorized Domain property `silentledger.co.in` using an owner-controlled DNS TXT record. Preserve an additional verification method where practical.
+- [ ] Record the named Google account and DNS owners; their identities have not been supplied for this record.
+- [x] Verify the authorized Domain property `silentledger.co.in` through DNS, as reported by the stakeholder on 10 December 2026. Preserve the verification record and an additional method where practical.
 - [ ] Do not expose credentials; the site-verification token is public proof-of-ownership metadata and must be treated as configuration, not a password.
 - [x] Confirm by read-only fetch on 10 December 2026 that the sitemap index is reachable, canonical-host-only, and excludes draft/unapproved entries.
-- [ ] An authorized verified owner may submit `https://www.silentledger.co.in/sitemap-index.xml` in Search Console; confirm success and review processing errors.
-- [ ] Record submission date and owner in the release log. Submission does not guarantee indexing.
+- [x] Submit `https://www.silentledger.co.in/sitemap-index.xml` in Search Console; stakeholder reports success on 10 December 2026.
+- [x] Record that the sitemap live URL test passed, crawl was allowed, page fetch succeeded, and homepage indexing was requested on 10 December 2026.
+- [ ] Review sitemap processing and actual indexing; both remain pending. Submission and an indexing request do not guarantee indexing.
 
 ## Cross-integration release gate
 
