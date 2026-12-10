@@ -169,6 +169,14 @@ const countryJson = mapCountries.map(({ code, name, indicators, research }) => (
     let drag = null;
     const renderTransform = () =>
       svg?.setAttribute('viewBox', `${tx} ${ty} ${960 / scale} ${480 / scale}`);
+    const zoomAt = (factor, x = 480, y = 240) => {
+      const anchorX = tx + (x / 960) * (960 / scale);
+      const anchorY = ty + (y / 480) * (480 / scale);
+      scale = Math.max(1, Math.min(5, scale * factor));
+      tx = Math.max(0, Math.min(960 - 960 / scale, anchorX - (x / 960) * (960 / scale)));
+      ty = Math.max(0, Math.min(480 - 480 / scale, anchorY - (y / 480) * (480 / scale)));
+      renderTransform();
+    };
     const selectCountry = (code) => {
       if (!detail || !select) return;
       select.value = code;
@@ -255,8 +263,7 @@ const countryJson = mapCountries.map(({ code, name, indicators, research }) => (
     });
     root.querySelectorAll('[data-map-zoom]').forEach((button) =>
       button.addEventListener('click', () => {
-        scale = Math.max(1, Math.min(5, scale * (button.dataset.mapZoom === 'in' ? 1.3 : 1 / 1.3)));
-        renderTransform();
+        zoomAt(button.dataset.mapZoom === 'in' ? 1.3 : 1 / 1.3);
       }),
     );
     root.querySelector('[data-map-reset]')?.addEventListener('click', () => {
@@ -270,8 +277,10 @@ const countryJson = mapCountries.map(({ code, name, indicators, research }) => (
       'wheel',
       (event) => {
         event.preventDefault();
-        scale = Math.max(1, Math.min(5, scale * (event.deltaY < 0 ? 1.15 : 1 / 1.15)));
-        renderTransform();
+        const rect = svg.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width) * 960;
+        const y = ((event.clientY - rect.top) / rect.height) * 480;
+        zoomAt(event.deltaY < 0 ? 1.15 : 1 / 1.15, x, y);
       },
       { passive: false },
     );
