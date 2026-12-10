@@ -7,7 +7,7 @@ import {
 } from '../lib/data';
 import { getPublishedContent } from '../lib/content';
 import { getContentUrl } from '../lib/content-utils';
-import { worldCountries, worldMapViewBox } from '../lib/world-map';
+import { kashmirDisputedAreas, worldCountries, worldMapViewBox } from '../lib/world-map';
 
 const published = await getPublishedContent();
 const mapCountries = worldCountries.map((country) => {
@@ -81,6 +81,18 @@ const countryJson = mapCountries.map(({ code, name, indicators, research }) => (
           role="group"
           aria-label="World map. Use the country list for keyboard navigation."
         >
+          <defs>
+            <pattern
+              id="disputed-area-pattern"
+              width="7"
+              height="7"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(35)"
+            >
+              <rect width="7" height="7" fill="var(--color-surface)"></rect>
+              <path d="M0 0V7" stroke="var(--color-steel)" stroke-width="1.5"></path>
+            </pattern>
+          </defs>
           {
             mapCountries.map((country) => (
               <path
@@ -94,11 +106,27 @@ const countryJson = mapCountries.map(({ code, name, indicators, research }) => (
               />
             ))
           }
+          {
+            kashmirDisputedAreas.map((area) => (
+              <path
+                d={area.path}
+                class="map-disputed-area"
+                data-kashmir-disputed-area
+                aria-hidden="true"
+              />
+            ))
+          }
         </svg>
       </div>
       <p class="mt-2 text-xs text-muted">
-        Natural Earth 1:110m Admin 0 Countries v5.1.1 · Made with Natural Earth. Generalized de
-        facto boundaries; boundary representation does not assert legal status.
+        Natural Earth 1:110m Admin 0 Countries v5.1.1 with Kashmir-related disputed areas from
+        Natural Earth 1:10m Admin 0 Disputed Areas. Disputed regions are hatched neutrally and are
+        not assigned to a country in this view. Made with Natural Earth; generalized boundaries do
+        not assert legal status.
+      </p>
+      <p class="mt-2 flex items-center gap-2 text-xs text-muted">
+        <span class="disputed-legend-swatch" aria-hidden="true"></span>
+        Disputed regions: shown without country assignment.
       </p>
     </div>
     <div class="border border-border bg-surface p-4 sm:p-5">
@@ -294,6 +322,21 @@ const countryJson = mapCountries.map(({ code, name, indicators, research }) => (
     stroke: var(--color-ink);
     stroke-width: 1.5;
     outline: none;
+  }
+  .map-disputed-area {
+    fill: url(#disputed-area-pattern);
+    stroke: var(--color-steel);
+    stroke-width: 1;
+    stroke-dasharray: 3 2;
+    vector-effect: non-scaling-stroke;
+    pointer-events: none;
+  }
+  .disputed-legend-swatch {
+    width: 1rem;
+    height: 1rem;
+    border: 1px dashed var(--color-steel);
+    background: var(--color-surface);
+    flex: 0 0 auto;
   }
   .world-map {
     touch-action: none;

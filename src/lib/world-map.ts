@@ -1,8 +1,14 @@
 import rawCountryGeoJson from '../data/natural-earth-admin0-countries.geojson?raw';
+import rawKashmirGeoJson from '../data/kashmir-disputed-areas.geojson?raw';
 
 interface GeoFeature {
   type: string;
   properties: { ADMIN?: string; NAME_EN?: string; ISO_A3?: string; ADM0_A3?: string };
+  geometry: { type: string; coordinates: unknown } | null;
+}
+
+interface DisputedAreaFeature {
+  properties: { name?: string };
   geometry: { type: string; coordinates: unknown } | null;
 }
 
@@ -29,7 +35,7 @@ function polygonPath(polygon: number[][][]): string {
   return polygon.map(ringPath).join('');
 }
 
-function geometryPath(feature: GeoFeature): string {
+function geometryPath(feature: { geometry: GeoFeature['geometry'] }): string {
   const geometry = feature.geometry;
   if (!geometry) return '';
   if (geometry.type === 'Polygon') return polygonPath(geometry.coordinates as number[][][]);
@@ -48,3 +54,14 @@ export const worldCountries = rawCountries.features
   }))
   .filter((country) => country.code && country.path)
   .sort((a, b) => a.name.localeCompare(b.name));
+
+const rawKashmirAreas = JSON.parse(rawKashmirGeoJson) as {
+  features: DisputedAreaFeature[];
+};
+
+export const kashmirDisputedAreas = rawKashmirAreas.features
+  .map((feature) => ({
+    name: feature.properties.name ?? 'Kashmir-related disputed area',
+    path: geometryPath(feature),
+  }))
+  .filter((area) => area.path);
