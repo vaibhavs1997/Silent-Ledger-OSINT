@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getIndicators, getIndicatorSource } from './data';
-import { worldCountries } from './world-map';
+import { kashmirDisputedAreas, worldCountries } from './world-map';
 
 describe('local world map and Data Vault country provenance', () => {
   it('loads Natural Earth countries including USA and India with renderable geometry', () => {
@@ -10,6 +10,23 @@ describe('local world map and Data Vault country provenance', () => {
       expect(country?.path).toMatch(/^M/);
       expect(country?.path).not.toMatch(/NaN|Infinity/);
     }
+  });
+
+  it('shows Kashmir-related disputed areas neutrally above country polygons', () => {
+    expect(kashmirDisputedAreas.map(({ name }) => name).sort()).toEqual(
+      [
+        'Aksai Chin',
+        'Azad Kashmir',
+        'Demchok',
+        'Gilgit-Baltistan',
+        'Jammu and Kashmir',
+        'Shaksam Valley',
+        'Siachen Glacier',
+      ].sort(),
+    );
+    expect(
+      kashmirDisputedAreas.every(({ path }) => /^M/.test(path) && !/NaN|Infinity/.test(path)),
+    ).toBe(true);
   });
 
   it('associates only approved snapshot indicators with their source country', () => {

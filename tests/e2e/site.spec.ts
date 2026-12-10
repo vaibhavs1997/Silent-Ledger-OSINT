@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import dataVault from '../../public/data/data-vault.json';
+import dataVault from '../../public/data/data-vault.json' with { type: 'json' };
 
 const publicRoutes = [
   ['/intelligence', 'Intelligence'],
@@ -29,7 +29,9 @@ test('briefing homepage preserves the public experience', async ({ page }) => {
   await expect(page).toHaveTitle(/The Briefing/);
   await expect(page.getByRole('heading', { name: 'The Briefing' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No published briefs' })).toBeVisible();
-  await expect(page.getByText('U.S. Treasury marketable debt average rate')).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'U.S. Treasury marketable debt average rate' }),
+  ).toBeVisible();
   await expect(page.getByText(/periodic snapshot/).first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Global intelligence map' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Economic intelligence' })).toBeVisible();
