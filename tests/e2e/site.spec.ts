@@ -180,7 +180,7 @@ test('economic charts expose actual observations and period filters without subs
   for (const indicator of dataVault.indicators.filter((item) => item.status === 'available')) {
     const matchingChart = page.locator(`[data-economic-chart]`).filter({ hasText: indicator.name });
     const chartValues = await matchingChart
-      .locator('[data-value]')
+      .locator('[data-chart-series]:not([display="none"]) [data-value]')
       .evaluateAll((marks) => marks.map((mark) => Number(mark.getAttribute('data-value'))));
     expect(chartValues).toEqual(indicator.observations.map(({ value }) => value));
   }
