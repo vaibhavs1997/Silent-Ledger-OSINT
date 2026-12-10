@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import dataVault from '../../public/data/data-vault.json';
+import dataVault from '../../public/data/data-vault.json' with { type: 'json' };
 
 const publicRoutes = [
   ['/intelligence', 'Intelligence'],
