@@ -61,8 +61,10 @@ test('legacy consent cannot suppress the banner or activate analytics', async ({
     if (gaHosts.test(request.url())) googleRequests.push(request.url());
   });
   await page.addInitScript(() => {
+    if (sessionStorage.getItem('silent-ledger-test-consent-seeded') === 'true') return;
     localStorage.setItem('silent-ledger-analytics-consent', 'accepted');
     localStorage.setItem('silent-ledger-ga4-consent-v1', 'unknown');
+    sessionStorage.setItem('silent-ledger-test-consent-seeded', 'true');
   });
   let documentNavigations = 0;
   page.on('framenavigated', (frame) => {
@@ -105,8 +107,10 @@ test('activation gate waits for versioned consent and stops after withdrawal', a
     if (frame === page.mainFrame()) documentNavigations += 1;
   });
   await page.addInitScript(() => {
+    if (sessionStorage.getItem('silent-ledger-test-consent-seeded') === 'true') return;
     localStorage.setItem('silent-ledger-analytics-consent', 'accepted');
     localStorage.setItem('silent-ledger-ga4-consent-v1', 'accepted');
+    sessionStorage.setItem('silent-ledger-test-consent-seeded', 'true');
   });
 
   await page.setViewportSize({ width: 1280, height: 900 });
