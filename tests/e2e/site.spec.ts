@@ -65,13 +65,32 @@ test('homepage intelligence dashboard stacks without overflow in both themes at 
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     const indiaRegion = page.locator('.map-country[data-country-name="India"]');
     const kashmirRegions = page.locator('[data-kashmir-india-region]');
+    const unselectedCountry = page.locator('.map-country[data-country-name="Canada"]');
     await expect(kashmirRegions).toHaveCount(7);
-    await expect(page.getByText(/Kashmir and related areas shown as part of India/)).toBeVisible();
+    await expect(indiaRegion).not.toHaveClass(/is-selected/);
+    await expect(kashmirRegions.first()).not.toHaveClass(/is-selected/);
+    await expect(page.getByText(/Kashmir and related areas shown as part of India/)).toHaveCount(0);
+    await expect(page.getByText(/Map data: Natural Earth/)).toBeVisible();
     const indiaFill = await indiaRegion.evaluate((element) => getComputedStyle(element).fill);
     const kashmirFills = await kashmirRegions.evaluateAll((elements) =>
       elements.map((element) => getComputedStyle(element).fill),
     );
-    expect(kashmirFills.every((fill) => fill === indiaFill)).toBe(true);
+    const unselectedFill = await unselectedCountry.evaluate(
+      (element) => getComputedStyle(element).fill,
+    );
+    expect(indiaFill).toBe(unselectedFill);
+    expect(kashmirFills.every((fill) => fill === unselectedFill)).toBe(true);
+    await page.locator('[data-map-select]').selectOption('IND');
+    await expect(indiaRegion).toHaveClass(/is-selected/);
+    await expect(kashmirRegions.first()).toHaveClass(/is-selected/);
+    const selectedIndiaFill = await indiaRegion.evaluate(
+      (element) => getComputedStyle(element).fill,
+    );
+    expect(selectedIndiaFill).not.toBe(unselectedFill);
+    await page.locator('[data-map-select]').selectOption('');
+    await expect(indiaRegion).not.toHaveClass(/is-selected/);
+    const resetIndiaFill = await indiaRegion.evaluate((element) => getComputedStyle(element).fill);
+    expect(resetIndiaFill).toBe(unselectedFill);
     for (const width of [375, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       expect(
