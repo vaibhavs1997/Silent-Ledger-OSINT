@@ -93,6 +93,10 @@ The stakeholder reports that the GA4 account and property, **Silent Ledger – P
 
 Local ESLint, changed-file formatting, and diff checks passed. The Windows Astro/Rolldown setup prevented Astro check, build, unit-test startup, and browser-server validation; the new isolated consent-flow test is wired into Ubuntu CI but has not yet passed there. Production activation also depends on these checks passing.
 
+### GA4 technical closure
+
+Latest requested run [48514668234](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48514668234) passed the full Ubuntu CI suite on PR #4. PR #4 was already merged at `4aa2df9841ba6f9ced86e0e1239267840232263d`; main CI [48514751650](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48514751650) passed and Vercel reported the production deployment complete. The production homepage returned HTTP 200; direct HTML inspection found no GA script, tag, or measurement ID and the response had no `Set-Cookie`. A live browser network/storage inspection and direct Vercel production/preview environment inspection were unavailable, so those are recorded as unverified. No GA4 activation occurred.
+
 ## Open stakeholder gates
 
 The [stakeholder review record](./phase-6-2/STAKEHOLDER_REVIEW_RECORD.md) tracks the current article and policy decisions. The [responsibility and contact checklist](./phase-6-2/EDITORIAL_RESPONSIBILITY_AND_CONTACT_CHECKLIST.md) records the deferred editorial appointment and absent official contact email. [Brevo](./phase-6-2/BREVO_CANDIDATE_REVIEW.md) is selected but not authorized for implementation or activation. [Search Console](./phase-6-2/SEARCH_CONSOLE_APPROVAL_PREP.md) is active by stakeholder report; sitemap processing and indexing require follow-up.
@@ -104,4 +108,4 @@ The [stakeholder review record](./phase-6-2/STAKEHOLDER_REVIEW_RECORD.md) tracks
 
 ## Completion boundary
 
-Phase 6.2 preparation and post-merge technical validation are complete. [PR #3](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/3) is merged into `main`. Stakeholder decisions are recorded, but article and policy publication remain gated. Search Console activation is reported complete, while sitemap processing and actual indexing remain pending. No article or policy has been published, CBAM, privacy, and terms remain on legal hold, Brevo and GA4 are inactive, and no advertising or payments have been introduced. Phase 7 has not started.
+Phase 6.2 preparation and post-merge technical validation are complete. [PR #3](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/3) and GA4 preparation [PR #4](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/4) are merged into `main`; PR #4 main CI and production deployment completed successfully. GA4 remains disabled and no visitor tracking was activated. Article and policy publication remain gated. Search Console activation is reported complete, while sitemap processing and actual indexing remain pending. No article or policy has been published, CBAM, privacy, and terms remain on legal hold, Brevo is inactive, and no advertising or payments have been introduced. Phase 7 has not started.
