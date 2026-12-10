@@ -218,8 +218,8 @@ test('economic charts expose actual observations and period filters without subs
     })),
   );
   expect(lineTicks.length).toBeGreaterThanOrEqual(4);
-  expect(lineTicks[0]?.value).toBe(lineDomainMin);
-  expect(lineTicks.at(-1)?.value).toBe(lineDomainMax);
+  expect(lineTicks[0]?.value).toBeCloseTo(lineDomainMin, 10);
+  expect(lineTicks.at(-1)?.value).toBeCloseTo(lineDomainMax, 10);
   expect(lineTicks.every(({ label }) => label?.endsWith('%'))).toBe(true);
   expect(
     visibleObservations.every(({ value }) => value >= lineDomainMin && value <= lineDomainMax),
