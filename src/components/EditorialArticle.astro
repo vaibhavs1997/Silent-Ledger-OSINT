@@ -82,9 +82,21 @@ const articleJsonLd = {
       {
         data.featuredImage && (
           <figure class="mt-8">
-            <img class="h-auto w-full" src={data.featuredImage.src} alt={data.featuredImage.alt} />
+            <img
+              class="h-auto w-full"
+              src={data.featuredImage.src}
+              alt={data.featuredImage.alt}
+              width="1200"
+              height="675"
+              loading="lazy"
+              decoding="async"
+            />
             <figcaption class="mt-2 font-mono text-xs text-muted">
-              {data.featuredImage.alt}
+              Illustrative image · not documentary evidence · Photo by{' '}
+              <a class="underline" href={data.featuredImage.sourceUrl} rel="noreferrer">
+                {data.featuredImage.credit}
+              </a>{' '}
+              · {data.featuredImage.license}
             </figcaption>
           </figure>
         )

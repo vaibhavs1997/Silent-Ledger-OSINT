@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import dataVault from '../../public/data/data-vault.json';
 
 const publicRoutes = [
   ['/intelligence', 'Intelligence'],
@@ -29,7 +30,10 @@ test('briefing homepage preserves the public experience', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'The Briefing' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'No published briefs' })).toBeVisible();
   await expect(page.getByText('U.S. Treasury marketable debt average rate')).toBeVisible();
-  await expect(page.getByText('Verified snapshot').first()).toBeVisible();
+  await expect(page.getByText(/periodic snapshot/).first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Global intelligence map' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Economic intelligence' })).toBeVisible();
+  await expect(page.locator('[data-unavailable-indicator]')).toHaveCount(2);
   await expect(page.getByRole('link', { name: /The New Geography/ })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'VAULT', exact: true })).toHaveAttribute(
     'href',
@@ -47,6 +51,124 @@ test('briefing homepage preserves the public experience', async ({ page }) => {
     'content',
     'https://www.silentledger.co.in/',
   );
+});
+
+test('homepage intelligence dashboard stacks without overflow in both themes at target widths', async ({
+  page,
+}) => {
+  await page.goto('/');
+  for (const theme of ['dark', 'light']) {
+    const currentTheme = await page.locator('html').getAttribute('data-theme');
+    if (currentTheme !== theme) await page.locator('[data-theme-toggle]').first().click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    for (const width of [375, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        `${theme} theme should fit ${width}px`,
+      ).toBe(true);
+      const columns = await page
+        .locator('[data-category-grid]')
+        .evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(' ').length);
+      expect(columns).toBe(width >= 1280 ? 4 : width >= 640 ? 2 : 1);
+      await expect(page.locator('[data-world-map]')).toBeVisible();
+    }
+  }
+});
+
+test('illustrative category photography is local, lazy loaded and attributed', async ({ page }) => {
+  await page.goto('/');
+  const photos = page.locator('article img[src^="/images/categories/"]');
+  await expect(photos).toHaveCount(4);
+  for (const image of await photos.all()) {
+    await expect(image).toHaveAttribute('loading', 'lazy');
+    await expect(image).toHaveAttribute('alt', /.+/);
+  }
+  await expect(page.getByText(/Illustrative image · not evidence/)).toHaveCount(4);
+  await expect(page.locator('article a[href^="https://unsplash.com/photos/"]')).toHaveCount(4);
+});
+
+test('map selection is keyboard accessible and shows only approved country provenance', async ({
+  page,
+}) => {
+  const externalMapRequests: string[] = [];
+  page.on('request', (request) => {
+    if (/mapbox|google\.com\/maps|arcgis|openstreetmap\.org\/api/i.test(request.url()))
+      externalMapRequests.push(request.url());
+  });
+  await page.goto('/');
+  const country = page.getByRole('button', { name: 'Select India' });
+  await country.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-map-select]')).toHaveValue('IND');
+  await expect(page.locator('[data-map-detail]')).toContainText('India consumer price inflation');
+  await expect(page.locator('[data-map-detail]')).toContainText('World Bank');
+  await expect(page.locator('[data-map-detail]')).toContainText(
+    'No approved country-specific research',
+  );
+  await page.locator('[data-map-select]').selectOption('USA');
+  await expect(page.locator('[data-map-detail]')).toContainText(
+    'U.S. Treasury marketable debt average rate',
+  );
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await expect(page.locator('[data-world-map]')).toHaveAttribute(
+    'viewBox',
+    '110.76923076923077 55.38461538461539 738.4615384615385 369.2307692307692',
+  );
+  const mapBounds = await page.locator('[data-world-map]').boundingBox();
+  expect(mapBounds).not.toBeNull();
+  await page.mouse.move(mapBounds!.x + 220, mapBounds!.y + 160);
+  await page.mouse.down();
+  await page.mouse.move(mapBounds!.x + 150, mapBounds!.y + 160);
+  await page.mouse.up();
+  const pannedViewBox = await page.locator('[data-world-map]').getAttribute('viewBox');
+  expect(pannedViewBox).not.toBe(
+    '110.76923076923077 55.38461538461539 738.4615384615385 369.2307692307692',
+  );
+  await page.getByRole('button', { name: 'Reset' }).click();
+  await expect(page.locator('[data-world-map]')).toHaveAttribute('viewBox', '0 0 960 480');
+  await expect(page.locator('[data-map-select]')).toHaveValue('');
+  expect(externalMapRequests).toEqual([]);
+});
+
+test('economic charts expose actual observations and period filters without substitute data', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const charts = page.locator('[data-economic-chart]');
+  await expect(charts).toHaveCount(2);
+  await expect(charts.nth(0)).toHaveAttribute('data-chart-kind', 'line');
+  await expect(charts.nth(1)).toHaveAttribute('data-chart-kind', 'bar');
+  await expect(charts.nth(0).locator('[data-chart-row]')).toHaveCount(100);
+  for (const indicator of dataVault.indicators.filter((item) => item.status === 'available')) {
+    const matchingChart = page.locator(`[data-economic-chart]`).filter({ hasText: indicator.name });
+    const values = await matchingChart
+      .locator('[data-chart-row]')
+      .evaluateAll((rows) =>
+        rows.map((row) => [
+          row.querySelector('td')?.textContent?.trim(),
+          row.querySelectorAll('td')[1]?.textContent?.trim(),
+        ]),
+      );
+    expect(values).toHaveLength(indicator.observations.length);
+    expect(values[0]).toEqual([
+      indicator.observations.at(-1)?.period,
+      String(indicator.observations.at(-1)?.value),
+    ]);
+    expect(values.at(-1)).toEqual([
+      indicator.observations[0]?.period,
+      String(indicator.observations[0]?.value),
+    ]);
+  }
+  const selector = charts
+    .nth(0)
+    .getByLabel('History period for U.S. Treasury marketable debt average rate');
+  await selector.selectOption({ label: 'Last 10 observations' });
+  await expect(charts.nth(0).locator('[data-chart-row]:visible')).toHaveCount(10);
+  await expect(
+    page.locator('[data-unavailable-indicator="global-food-price-index"]'),
+  ).toContainText('not displayed as a value');
+  await expect(page.locator('[data-unavailable-indicator="baltic-dry-index"]')).toBeVisible();
 });
 
 test('existing public routes remain available', async ({ page }) => {

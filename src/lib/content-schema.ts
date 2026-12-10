@@ -54,8 +54,15 @@ const contentShape = z.object({
   readingTimeMinutes: z.number().int().positive(),
   featuredImage: z
     .object({
-      src: z.string().trim().min(1),
+      src: z
+        .string()
+        .trim()
+        .regex(/^\/images\/editorial\/[a-z0-9-]+\.(?:webp|avif|jpg)$/),
       alt: z.string().trim().min(1),
+      credit: z.string().trim().min(1),
+      sourceUrl: z.string().url(),
+      license: z.string().trim().min(1),
+      illustrative: z.literal(true),
     })
     .optional(),
   confidenceLevel: z.enum(['unassessed', 'low', 'moderate', 'high']).default('unassessed'),
