@@ -1,6 +1,6 @@
 # Phase 6.2 — Content & Integration Activation
 
-**Status:** Stakeholder decisions recorded 10 December 2026; no article or policy release authorized. Search Console Domain property activated, with sitemap processing and actual indexing pending.
+**Status:** Stakeholder decisions recorded 10 December 2026; no article or policy release authorized. Search Console Domain property activated, with sitemap processing and actual indexing pending. GA4 account setup and Search Console linking reported complete; production visitor tracking remains inactive.
 
 **Review snapshot:** 10 December 2026
 
@@ -40,7 +40,7 @@ The four packages now record separate conditional stakeholder approvals and expl
 
 - The [policy drafts](./phase-6-2/POLICY_DRAFTS_FOR_APPROVAL.md) contain editorial, corrections, privacy, terms, and sponsorship/conflict text. Editorial standards text is approved; corrections and sponsorship/conflicts are conditionally approved pending responsibility and contact assignments. The [approval checklist](./phase-6-2/POLICY_APPROVAL_CHECKLIST.md) records the remaining owners, legal/privacy review, contact route, and release gates. None is approved for publication.
 - The draft privacy page at [privacy.astro](../src/pages/privacy.astro) now reflects self-hosted fonts, disabled newsletter submission and feedback, inactive GA4, local-only preferences, and known Vercel hosting. It remains `noindex`; account-specific logging, retention, access, region, and subprocessors still need confirmation.
-- The [integration activation checklist](./phase-6-2/INTEGRATION_ACTIVATION_CHECKLIST.md) contains gated Search Console, GA4, and newsletter runbooks. The stakeholder reports DNS ownership verification, successful sitemap submission, a passed sitemap live URL test, allowed crawl, successful page fetch, and a homepage indexing request on 10 December 2026. Sitemap processing and actual indexing remain pending. Brevo provider selection was approved without implementation or activation. No credential, tag, or endpoint was configured by these decisions. The local analytics choice does not currently load GA4 or transmit consent.
+- The [integration activation checklist](./phase-6-2/INTEGRATION_ACTIVATION_CHECKLIST.md) contains gated Search Console, GA4, and newsletter runbooks. The stakeholder reports DNS ownership verification, successful sitemap submission, a passed sitemap live URL test, allowed crawl, successful page fetch, and a homepage indexing request on 10 December 2026. Sitemap processing and actual indexing remain pending. GA4 account, property, production web stream, measurement ID, and Search Console linking are reported complete. The site integration is prepared behind a disabled build switch; production tracking is not authorized. Brevo provider selection was approved without implementation or activation.
 - [Audience and monetization readiness metrics](./phase-6-2/AUDIENCE_AND_MONETIZATION_READINESS_METRICS.md) define measures without inventing measured baselines.
 - The [AdSense assessment](./phase-6-2/ADSENSE_READINESS_ASSESSMENT.md) recommends **not applying or serving ads**: drafts remain unpublished, policy and privacy approvals are pending, and operational and audience evidence is incomplete. Advertising and payments remain inactive.
 
@@ -86,6 +86,12 @@ Local `main` was fast-forwarded to `origin/main` at merge commit `499516e73a32bd
 - Public preflight fetched the production sitemap index, child sitemap, and `robots.txt`. The child sitemap contains 18 canonical `www` URLs and excludes all draft articles, policy pages, search, and CBAM. Public DNS nameservers resolve to `ns67.domaincontrol.com` and `ns68.domaincontrol.com`.
 - The earlier local attempt could not access the Google or DNS sessions. The stakeholder subsequently reported that Search Console Domain ownership was verified through DNS and the sitemap was successfully submitted on 10 December 2026. The sitemap live URL test passed, crawl was allowed, page fetch succeeded, and homepage indexing was requested. Sitemap processing and actual indexing remain pending; these Search Console results were supplied by the stakeholder, not independently inspected in this workspace. See the [Search Console verification record](./phase-6-2/SEARCH_CONSOLE_APPROVAL_PREP.md).
 - No Brevo, GA4, advertising, or payment activation was performed. No article or policy status was changed from draft.
+
+## GA4 activation readiness
+
+The stakeholder reports that the GA4 account and property, **Silent Ledger – Production** web stream for `https://www.silentledger.co.in`, measurement ID `G-3ZF4N5LTDQ`, and link to the `silentledger.co.in` Search Console Domain property were completed on 10 December 2026. These account-side settings were not independently inspected. The [GA4 readiness record](./phase-6-2/GA4_ACTIVATION_READINESS.md) documents the code and environment audit, versioned consent gate, data minimization, withdrawal behavior, automated checks, privacy disclosure requirements, and production activation/rollback steps. `PUBLIC_GA4_ENABLED` defaults to `false`; no production visitor tracking is authorized by this work. Property settings, production environment values, accountable owner, legal/privacy review, and final privacy disclosure remain open gates.
+
+Local ESLint, changed-file formatting, and diff checks passed. The Windows Astro/Rolldown setup prevented Astro check, build, unit-test startup, and browser-server validation; the new isolated consent-flow test is wired into Ubuntu CI but has not yet passed there. Production activation also depends on these checks passing.
 
 ## Open stakeholder gates
 

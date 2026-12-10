@@ -1,0 +1,85 @@
+---
+interface Props {
+  measurementId: string;
+}
+
+const { measurementId } = Astro.props;
+---
+
+<script is:inline define:vars={{ measurementId }}>
+  (() => {
+    const consentKey = 'silent-ledger-ga4-consent-v1';
+    const disableKey = `ga-disable-${measurementId}`;
+    let script;
+
+    const getConsent = () => {
+      try {
+        return localStorage.getItem(consentKey);
+      } catch {
+        return null;
+      }
+    };
+
+    const clearGaCookies = () => {
+      const parentDomain = location.hostname.split('.').slice(1).join('.');
+      const domains = ['', location.hostname, `.${location.hostname}`];
+      if (parentDomain.includes('.')) domains.push(`.${parentDomain}`);
+      for (const name of document.cookie.split(';').map((part) => part.trim().split('=')[0])) {
+        if (!/^_ga(?:_|$)/.test(name)) continue;
+        for (const domain of domains) {
+          document.cookie = `${name}=; Max-Age=0; Path=/${domain ? `; Domain=${domain}` : ''}`;
+        }
+      }
+    };
+
+    const stop = () => {
+      window[disableKey] = true;
+      if (window.gtag) {
+        window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      }
+      script?.remove();
+      clearGaCookies();
+      if (script) location.reload();
+    };
+
+    const start = () => {
+      if (getConsent() !== 'accepted' || script) return;
+      window[disableKey] = false;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+      window.gtag('consent', 'update', { analytics_storage: 'granted' });
+      window.gtag('js', new Date());
+      window.gtag('config', measurementId, {
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        page_location: location.origin + location.pathname,
+        page_referrer: '',
+      });
+      window.gtag('event', 'page_view', {
+        send_to: measurementId,
+        page_location: location.origin + location.pathname,
+        page_referrer: '',
+      });
+      script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(measurementId)}`;
+      document.head.append(script);
+    };
+
+    window.addEventListener('silent-ledger:analytics-consent', (event) => {
+      if (event.detail === 'accepted') start();
+      else stop();
+    });
+    if (getConsent() === 'accepted') start();
+    else window[disableKey] = true;
+  })();
+</script>

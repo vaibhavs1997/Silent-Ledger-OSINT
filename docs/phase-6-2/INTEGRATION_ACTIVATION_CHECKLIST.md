@@ -1,6 +1,6 @@
 # Integration Activation Checklist
 
-Status: **Search Console Domain property activated on 10 December 2026 by stakeholder report; sitemap processing and actual indexing pending**. Brevo provider selection is approved, but implementation and activation are not authorized. GA4 remains inactive. No credentials are present or requested by this document.
+Status: **Search Console Domain property activated on 10 December 2026 by stakeholder report; sitemap processing and actual indexing pending**. The stakeholder also reports completed GA4 account, property, web stream, and Search Console linking. GA4 production visitor tracking remains inactive and requires separate approval. Brevo provider selection is approved, but implementation and activation are not authorized. No credentials are present or requested by this document.
 
 For the current decision round, see the [Brevo provider-selection record](./BREVO_CANDIDATE_REVIEW.md) and [Search Console verification record](./SEARCH_CONSOLE_APPROVAL_PREP.md). Provider selection does not authorize implementation or activation.
 
@@ -18,9 +18,11 @@ For the current decision round, see the [Brevo provider-selection record](./BREV
 
 ### Google Analytics 4
 
+**Account-side setup reported complete:** The `https://www.silentledger.co.in` web stream is **Silent Ledger – Production**, measurement ID `G-3ZF4N5LTDQ`, linked to the `silentledger.co.in` Search Console property. These settings were not independently inspected. Site instrumentation is prepared behind a disabled build switch; see [GA4 activation readiness](./GA4_ACTIVATION_READINESS.md). Production visitor tracking is not authorized.
+
 1. Before creating a property, stakeholders document a specific measurement purpose, accountable owner, retention period, data-sharing choices, and regions where visitors are expected.
 2. Obtain privacy/legal review of the consent model, provider terms, disclosures, and applicable laws. The current `silent-ledger-analytics-consent` control only saves a local choice; it does **not** implement GA4 consent gating.
-3. After approval, an authorized Analytics administrator creates the property and web data stream using Google's setup guide. Review enhanced measurement and disable events not needed for the approved purpose; use a minimal event dictionary.
+3. The property and web stream are already created by stakeholder report. Before activation, review enhanced measurement and disable events not needed for the approved purpose; use a minimal event dictionary.
 4. Implement consent gating as a reviewed code change. Do not load GA4, set analytics cookies, or send analytics requests before the required consent. Do not send search text, email addresses, form content, or other direct identifiers.
 5. Keep the measurement ID in the approved deployment configuration; it is an identifier, not a password. Do not add Google account credentials, service-account keys, or other secrets to source control.
 6. Test first visit/no choice, accept, reject, and withdrawal in each relevant region. Inspect network requests, cookies, and local storage to verify that reject/withdrawal prevents collection and that the privacy notice matches behavior. Require a separate release approval before production activation.
@@ -54,8 +56,10 @@ The Search Console results were supplied by the stakeholder and were not indepen
 
 - [ ] Approve a specific measurement purpose, accountable owner, retention, data-sharing settings, and regional applicability with qualified privacy review.
 - [ ] Approve consent categories and policy text before adding any GA tag or measurement ID.
-- [ ] Configure the measurement ID only through protected deployment configuration after approval.
-- [ ] Ensure no analytics request, cookie, or identifier is set before required consent; verify decline and revocation.
+- [x] Record the completed account, property, web stream, measurement ID, and Search Console link as reported on 10 December 2026.
+- [ ] Inspect GA4 Admin, connected tags, enhanced measurement, retention, data sharing, Google signals, and production environment configuration.
+- [ ] Configure the measurement ID and enable the build switch only in the approved deployment environment after separate activation authorization.
+- [ ] Confirm in local, preview, and production checks that no Google script, request, cookie, or identifier appears before explicit versioned consent; verify decline and withdrawal.
 - [ ] Use a minimized event schema. Do not send search query text, email addresses, source form content, or other direct identifiers.
 - [ ] Test network requests and browser storage for accept, reject, revoke, and no-choice states in every relevant region.
 - [ ] Maintain a written event dictionary and retention/deletion process.
