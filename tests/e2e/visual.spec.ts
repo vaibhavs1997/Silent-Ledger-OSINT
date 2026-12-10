@@ -71,6 +71,7 @@ for (const theme of themes) {
           position: style.position,
           bottom: Math.round(window.innerHeight - box.bottom),
           background: style.backgroundColor,
+          theme: document.documentElement.dataset.theme,
           width: box.width,
           right: Math.round(window.innerWidth - box.right),
           buttons,
@@ -78,6 +79,7 @@ for (const theme of themes) {
         };
       });
       expect(layout.position).toBe('fixed');
+      expect(layout.theme).toBe(theme);
       expect(layout.bottom).toBe(0);
       expect(layout.right).toBe(0);
       expect(layout.width).toBe(width);
@@ -87,6 +89,12 @@ for (const theme of themes) {
       expect(layout.buttons[0]?.height).toBeGreaterThanOrEqual(44);
       expect(layout.buttons[0]?.height).toBe(layout.buttons[1]?.height);
       expect(layout.buttons[0]?.width).toBe(layout.buttons[1]?.width);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(banner).toHaveScreenshot(`consent-banner-${theme}-${width}.png`, {
+        animations: 'disabled',
+        caret: 'hide',
+        maxDiffPixelRatio: 0.01,
+      });
     });
   }
 }
