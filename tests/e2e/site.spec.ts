@@ -12,7 +12,7 @@ const publicRoutes = [
   ['/archive', 'Intelligence Archive'],
   ['/signals', 'Emerging Signals'],
   ['/newsletter', 'Newsletter'],
-  ['/about', 'Evidence before reach.'],
+  ['/about', 'About the Ledger'],
   ['/methodology', 'Research Methodology'],
   ['/editorial-policy', 'Editorial Policy'],
   ['/corrections', 'Corrections Policy'],
@@ -66,20 +66,22 @@ test('About page covers the editorial mission and stays within the homepage shel
 }) => {
   await page.goto('/about');
   await expect(page).toHaveTitle(/About Silent Ledger/);
-  await expect(page.getByRole('heading', { name: 'Evidence before reach.' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Four research areas' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'The source trail comes first.' })).toBeVisible();
-  await expect(
-    page.getByRole('heading', { name: 'One publication, connected ways to explore.' }),
-  ).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Who this is for' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'About the Ledger', level: 1 })).toBeVisible();
+  await expect(page.getByText('Beyond Headlines. Beneath the Surface.')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Our Purpose' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Our Mission' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Research areas' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Our Research Approach' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The Silent Ledger Ecosystem' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Who We Serve' })).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Careful claims. Visible limits.' }),
   ).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'Build a more useful public record over time.' }),
   ).toBeVisible();
-  await expect(page.locator('main article')).toHaveCount(0);
+  await expect(page.locator('[data-purpose-grid] > article')).toHaveCount(2);
+  await expect(page.locator('[data-research-categories] > a')).toHaveCount(4);
 
   for (const width of [375, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
@@ -89,6 +91,14 @@ test('About page covers the editorial mission and stays within the homepage shel
       main: document.querySelector('main')?.getBoundingClientRect().width,
       mainLeft: document.querySelector('main')?.getBoundingClientRect().left,
       paddingLeft: getComputedStyle(document.querySelector('main')!).paddingLeft,
+      paddingRight: getComputedStyle(document.querySelector('main')!).paddingRight,
+      purposeCards: [...document.querySelectorAll('[data-purpose-grid] > article')].map((card) => {
+        const { x, y, width } = card.getBoundingClientRect();
+        return { x, y, width };
+      }),
+      categoryColumns: getComputedStyle(
+        document.querySelector('[data-research-categories]')!,
+      ).gridTemplateColumns.split(' ').length,
     }));
     expect(dimensions.page).toBe(dimensions.viewport);
     expect(dimensions.main).toBeGreaterThan(0);
@@ -100,11 +110,23 @@ test('About page covers the editorial mission and stays within the homepage shel
         width: main.getBoundingClientRect().width,
         left: main.getBoundingClientRect().left,
         paddingLeft: getComputedStyle(main).paddingLeft,
+        paddingRight: getComputedStyle(main).paddingRight,
       };
     });
     expect(dimensions.main).toBe(homepageShell.width);
     expect(dimensions.mainLeft).toBe(homepageShell.left);
     expect(dimensions.paddingLeft).toBe(homepageShell.paddingLeft);
+    expect(dimensions.paddingRight).toBe(homepageShell.paddingRight);
+    expect(dimensions.purposeCards[0]?.width).toBe(dimensions.purposeCards[1]?.width);
+    if (width < 640) {
+      expect(dimensions.purposeCards[1]?.y).toBeGreaterThan(dimensions.purposeCards[0]?.y ?? 0);
+      expect(dimensions.categoryColumns).toBe(1);
+    } else if (width < 1024) {
+      expect(dimensions.purposeCards[0]?.y).toBe(dimensions.purposeCards[1]?.y);
+      expect(dimensions.categoryColumns).toBe(2);
+    } else {
+      expect(dimensions.categoryColumns).toBe(4);
+    }
     await page.goto('/about');
   }
 
