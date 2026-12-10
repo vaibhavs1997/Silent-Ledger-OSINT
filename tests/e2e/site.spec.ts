@@ -61,6 +61,63 @@ test('existing public routes remain available', async ({ page }) => {
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
 });
 
+test('About page covers the editorial mission and stays within the homepage shell', async ({
+  page,
+}) => {
+  await page.goto('/about');
+  await expect(page).toHaveTitle(/About Silent Ledger/);
+  await expect(page.getByRole('heading', { name: 'Evidence before reach.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Four research areas' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The source trail comes first.' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'One publication, connected ways to explore.' }),
+  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Who this is for' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Careful claims. Visible limits.' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Build a more useful public record over time.' }),
+  ).toBeVisible();
+  await expect(page.locator('main article')).toHaveCount(0);
+
+  for (const width of [375, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      page: document.documentElement.scrollWidth,
+      main: document.querySelector('main')?.getBoundingClientRect().width,
+      mainLeft: document.querySelector('main')?.getBoundingClientRect().left,
+      paddingLeft: getComputedStyle(document.querySelector('main')!).paddingLeft,
+    }));
+    expect(dimensions.page).toBe(dimensions.viewport);
+    expect(dimensions.main).toBeGreaterThan(0);
+
+    await page.goto('/');
+    const homepageShell = await page.evaluate(() => {
+      const main = document.querySelector('main')!;
+      return {
+        width: main.getBoundingClientRect().width,
+        left: main.getBoundingClientRect().left,
+        paddingLeft: getComputedStyle(main).paddingLeft,
+      };
+    });
+    expect(dimensions.main).toBe(homepageShell.width);
+    expect(dimensions.mainLeft).toBe(homepageShell.left);
+    expect(dimensions.paddingLeft).toBe(homepageShell.paddingLeft);
+    await page.goto('/about');
+  }
+
+  await expect(page.getByRole('link', { name: 'Browse categories →' })).toHaveAttribute(
+    'href',
+    '/categories',
+  );
+  await expect(page.getByRole('link', { name: /Read the research methodology/ })).toHaveAttribute(
+    'href',
+    '/methodology',
+  );
+});
+
 test('Data Vault exposes verified details, history, filtering, and unavailable states', async ({
   page,
 }) => {
