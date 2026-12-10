@@ -24,7 +24,15 @@ The site code prepares only a sanitized page-view event. Its URL omits query str
 
 ## Validation and later activation procedure
 
-Local validation on 10 December 2026: ESLint, changed-file Prettier, and `git diff --check` passed; TypeScript passed before the Windows Astro sync attempt. Astro check and build failed in the repository's existing Windows Rolldown/WASI path-resolution setup, and Vitest could not load its config for the same reason. The isolated Playwright server could not start under that setup. The default and enabled-mode browser checks are wired into Ubuntu CI but have not yet passed there. Treat runtime validation as an open activation gate.
+### Technical validation — 10 December 2026
+
+Ubuntu GitHub Actions run [48514276181](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48514276181) passed on commit `94c307b44babd1512fcdd8a4dcf9e3a4f853e331` (PR #4). Passing steps: `npm ci`, Astro sync, typecheck, Astro check, lint, format check, unit tests, Python tests, Chromium install, production build, standard Playwright E2E, GA4 readiness Playwright tests, and visual regression tests. Visual baselines and thresholds were not changed. GitHub emitted a Node 20 deprecation annotation for the existing `actions/*@v4` workflow actions; it did not fail the run.
+
+Earlier local Windows checks had Astro/Rolldown path-resolution failures; Ubuntu CI validates those paths successfully. Local ESLint and changed-file formatting had passed before the CI run.
+
+The GA4 browser tests verify default-off behavior even after a legacy local “allow”, no Google requests or GA cookies before consent, denial, explicit new consent, a single script request, and withdrawal followed by navigation without another Google request and with `_ga` cookies cleared. The isolated test intercepts the Google script and uses dummy ID `G-TEST12345`; it does not send requests to the production property. The test exercises the omitted production measurement ID as the default configuration and a valid dummy ID in the enabled configuration. The environment schema requires `PUBLIC_GA4_MEASUREMENT_ID` to match the `G-` format when enabled, so missing or malformed IDs fail the build before tag rendering.
+
+Technical CI readiness is **PASS** for the requested code and automated checks. Production activation readiness remains conditional on separate stakeholder approval, privacy/legal review, property/environment inspection, and production network review described above.
 
 1. Run `npm run typecheck`, `npm run astro:check`, `npm run lint`, `npm test`, `npm run build`, and `npm run test:e2e`. The default-mode browser test checks that even a legacy local “allow” choice causes no Google request or GA cookie.
 2. Run `npm run test:ga4-readiness` in the isolated local configuration. The test uses a dummy `G-TEST12345` ID and intercepts the Google script, so it does not send analytics to the production property. It checks no-choice, legacy choice, rejection, acceptance, and withdrawal.
