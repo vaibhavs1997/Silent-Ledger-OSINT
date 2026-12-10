@@ -110,13 +110,8 @@ const countryJson = mapCountries.map(({ code, name, indicators, research }) => (
         </svg>
       </div>
       <p class="mt-2 text-xs text-muted">
-        Kashmir and related areas are shown as part of India in this map. Generalized country and
-        area outlines use Natural Earth 1:110m Admin 0 Countries v5.1.1 and 1:10m Admin 0 Disputed
-        Areas. Made with Natural Earth.
-      </p>
-      <p class="mt-2 flex items-center gap-2 text-xs text-muted">
-        <span class="india-region-legend-swatch" aria-hidden="true"></span>
-        Kashmir and related areas shown as part of India.
+        Map data: Natural Earth 1:110m Admin 0 Countries v5.1.1 and 1:10m Admin 0 Disputed Areas.
+        Made with Natural Earth.
       </p>
     </div>
     <div class="border border-border bg-surface p-4 sm:p-5">
@@ -313,9 +308,6 @@ const countryJson = mapCountries.map(({ code, name, indicators, research }) => (
     stroke-width: 0.75;
     vector-effect: non-scaling-stroke;
     cursor: pointer;
-  }
-  .map-india-region {
-    fill: var(--color-muted-gold);
   }
   .map-country:hover,
   .map-country:focus-visible,
