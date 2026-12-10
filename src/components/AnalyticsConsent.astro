@@ -136,6 +136,11 @@ const isBanner = mode === 'banner';
       element.hidden = initialChoice !== null;
     }
     element.querySelectorAll<HTMLButtonElement>('[data-analytics-choice]').forEach((button) => {
+      button.addEventListener('keydown', (event) => {
+        if ((event.key !== 'Enter' && event.key !== ' ') || event.repeat) return;
+        event.preventDefault();
+        button.click();
+      });
       button.addEventListener('click', () => {
         const choice = button.dataset.analyticsChoice;
         if (choice !== 'accepted' && choice !== 'denied') return;
