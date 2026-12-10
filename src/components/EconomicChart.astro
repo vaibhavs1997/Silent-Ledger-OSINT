@@ -14,21 +14,27 @@ const freshness = isStale(indicator) ? 'stale snapshot' : 'within expected caden
 const width = 720;
 const height = 260;
 const padding = 34;
-const series = [
+const seriesOptions = [
   { label: 'All observations', amount: observations.length },
   { label: 'Last 20 observations', amount: Math.min(20, observations.length) },
   { label: 'Last 10 observations', amount: Math.min(10, observations.length) },
 ];
-function coords(data: Observation[]) {
+const series = seriesOptions.filter(
+  ({ amount }, index) => seriesOptions.findIndex((item) => item.amount === amount) === index,
+);
+function coords(data: Observation[], zeroBaseline: boolean) {
   const values = data.map(({ value }) => value);
-  const min = Math.min(...values);
-  const max = Math.max(...values);
+  const min = zeroBaseline ? Math.min(0, ...values) : Math.min(...values);
+  const max = zeroBaseline ? Math.max(0, ...values) : Math.max(...values);
   const range = max - min || 1;
-  return data.map((point, index) => ({
+  const yForValue = (value: number) =>
+    height - padding - ((value - min) / range) * (height - padding * 2);
+  const points = data.map((point, index) => ({
     ...point,
     x: padding + (index / Math.max(data.length - 1, 1)) * (width - padding * 2),
-    y: height - padding - ((point.value - min) / range) * (height - padding * 2),
+    y: yForValue(point.value),
   }));
+  return { points, baseline: zeroBaseline ? yForValue(0) : height - padding };
 }
 ---
 
@@ -57,27 +63,31 @@ function coords(data: Observation[]) {
     </label>
   </div>
   <p class="mt-1 text-xs text-muted">
-    Source: {source} · {observations[0]?.period} to {observations.at(-1)?.period} · Freshness:
+    Source: {source} · <span data-chart-period-range
+      >{observations[0]?.period} to {observations.at(-1)?.period}</span
+    > · Freshness:
     {freshness} · periodic snapshot
   </p>
   <svg
+    data-chart-svg
     class="mt-3 h-auto w-full"
     viewBox={`0 0 ${width} ${height}`}
     role="img"
     aria-label={`${indicator.name}, ${variant} chart, observations from ${observations[0]?.period} through ${observations.at(-1)?.period}`}
   >
-    <line
-      x1={padding}
-      y1={height - padding}
-      x2={width - padding}
-      y2={height - padding}
-      stroke="currentColor"
-      class="text-border"></line>
     {
       series.map(({ amount }, seriesIndex) => {
-        const points = coords(observations.slice(-amount));
+        const { points, baseline } = coords(observations.slice(-amount), variant === 'bar');
         return (
-          <g data-chart-series data-window={amount} hidden={seriesIndex !== 0}>
+          <g data-chart-series data-window={amount} display={seriesIndex === 0 ? 'inline' : 'none'}>
+            <line
+              x1={padding}
+              y1={baseline}
+              x2={width - padding}
+              y2={baseline}
+              stroke="currentColor"
+              class="text-border"
+            />
             {variant === 'line' &&
               points
                 .slice(0, -1)
@@ -97,6 +107,7 @@ function coords(data: Observation[]) {
                 <circle
                   cx={point.x}
                   cy={point.y}
+                  data-value={point.value}
                   r="4"
                   fill="currentColor"
                   class="text-amber"
@@ -114,9 +125,10 @@ function coords(data: Observation[]) {
                 return (
                   <rect
                     x={point.x - barWidth / 2}
-                    y={point.y}
+                    y={Math.min(point.y, baseline)}
                     width={barWidth}
-                    height={height - padding - point.y}
+                    height={Math.max(1, Math.abs(baseline - point.y))}
+                    data-value={point.value}
                     fill="currentColor"
                     class="text-amber"
                     tabindex="0"
@@ -128,14 +140,21 @@ function coords(data: Observation[]) {
                   </rect>
                 );
               })}
+            <text x={padding} y={height - 8} class="fill-muted text-[10px]">
+              {points[0]?.period}
+            </text>
+            <text
+              x={width - padding}
+              y={height - 8}
+              text-anchor="end"
+              class="fill-muted text-[10px]"
+            >
+              {points.at(-1)?.period}
+            </text>
           </g>
         );
       })
     }
-    <text x={padding} y={height - 8} class="fill-muted text-[10px]">{observations[0]?.period}</text>
-    <text x={width - padding} y={height - 8} text-anchor="end" class="fill-muted text-[10px]"
-      >{observations.at(-1)?.period}</text
-    >
   </svg>
   <div class="mt-3 overflow-x-auto">
     <table class="w-full text-left text-xs" data-chart-table>
@@ -170,18 +189,38 @@ function coords(data: Observation[]) {
 </div>
 
 <script>
-  document.querySelectorAll('[data-economic-chart]:not([data-chart-ready])').forEach((chart) => {
-    chart.setAttribute('data-chart-ready', 'true');
-    const select = chart.querySelector('[data-chart-window]');
-    select?.addEventListener('change', () => {
-      chart.querySelectorAll('[data-chart-series]').forEach((series) => {
-        series.hidden = series.dataset.window !== select.value;
-      });
-      const amount = Number(select.value);
-      let rows = 0;
-      chart.querySelectorAll('[data-chart-row]').forEach((row) => {
-        row.hidden = rows++ >= amount;
+  document
+    .querySelectorAll<HTMLDivElement>('[data-economic-chart]:not([data-chart-ready])')
+    .forEach((chart) => {
+      chart.setAttribute('data-chart-ready', 'true');
+      const select = chart.querySelector<HTMLSelectElement>('[data-chart-window]');
+      select?.addEventListener('change', () => {
+        let activeSeries: SVGGElement | undefined;
+        chart.querySelectorAll<SVGGElement>('[data-chart-series]').forEach((series) => {
+          if (series.dataset.window === select.value) {
+            series.removeAttribute('display');
+            activeSeries = series;
+          } else series.setAttribute('display', 'none');
+        });
+        const labels = activeSeries?.querySelectorAll<SVGTextElement>('text');
+        const firstPeriod = labels?.[0]?.textContent?.trim();
+        const lastPeriod = labels?.[1]?.textContent?.trim();
+        if (firstPeriod && lastPeriod) {
+          chart
+            .querySelector<HTMLElement>('[data-chart-period-range]')
+            ?.replaceChildren(`${firstPeriod} to ${lastPeriod}`);
+          chart
+            .querySelector<SVGSVGElement>('[data-chart-svg]')
+            ?.setAttribute(
+              'aria-label',
+              `${chart.querySelector('h3')?.textContent ?? 'Economic indicator'}, ${chart.dataset.chartKind} chart, observations from ${firstPeriod} through ${lastPeriod}`,
+            );
+        }
+        const amount = Number(select.value);
+        let rows = 0;
+        chart.querySelectorAll<HTMLTableRowElement>('[data-chart-row]').forEach((row) => {
+          row.toggleAttribute('hidden', rows++ >= amount);
+        });
       });
     });
-  });
 </script>

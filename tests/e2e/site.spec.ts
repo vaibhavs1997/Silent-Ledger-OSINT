@@ -165,6 +165,98 @@ test('economic charts expose actual observations and period filters without subs
     .getByLabel('History period for U.S. Treasury marketable debt average rate');
   await selector.selectOption({ label: 'Last 10 observations' });
   await expect(charts.nth(0).locator('[data-chart-row]:visible')).toHaveCount(10);
+  const selectedSeries = charts.nth(0).locator('[data-chart-series]:not([display="none"])');
+  await expect(selectedSeries).toHaveAttribute('data-window', '10');
+  const selectedLabels = await selectedSeries.locator('text').allTextContents();
+  const selectedRange = selectedLabels.map((label) => label.trim());
+  const expectedIndicator = dataVault.indicators.find(
+    (item) => item.name === 'U.S. Treasury marketable debt average rate',
+  )!;
+  expect(selectedRange).toEqual([
+    expectedIndicator.observations.at(-10)?.period,
+    expectedIndicator.observations.at(-1)?.period,
+  ]);
+  const selectedPoints = await selectedSeries.locator('circle').evaluateAll((points) =>
+    points.map((point) => ({
+      x: Number(point.getAttribute('cx')),
+      y: Number(point.getAttribute('cy')),
+      value: Number(point.getAttribute('data-value')),
+    })),
+  );
+  const visibleObservations = expectedIndicator.observations.slice(-10);
+  const lineMinimum = Math.min(...visibleObservations.map(({ value }) => value));
+  const lineMaximum = Math.max(...visibleObservations.map(({ value }) => value));
+  expect(selectedPoints).toHaveLength(visibleObservations.length);
+  selectedPoints.forEach(({ x, y, value }, index) => {
+    const observation = visibleObservations[index]!;
+    expect(value).toBe(observation.value);
+    expect(x).toBeCloseTo(34 + (index / (visibleObservations.length - 1)) * (720 - 34 * 2), 4);
+    expect(y).toBeCloseTo(
+      260 - 34 - ((observation.value - lineMinimum) / (lineMaximum - lineMinimum)) * (260 - 34 * 2),
+      4,
+    );
+  });
+  await expect(charts.nth(0).locator('[data-chart-period-range]')).toHaveText(
+    `${selectedRange[0]} to ${selectedRange[1]}`,
+  );
+  await expect(charts.nth(0).locator('[data-chart-svg]')).toHaveAttribute(
+    'aria-label',
+    new RegExp(`${selectedRange[0]} through ${selectedRange[1]}`),
+  );
+  const selectedRows = await charts
+    .nth(0)
+    .locator('[data-chart-row]:visible')
+    .evaluateAll((rows) =>
+      rows.map((row) => [
+        row.querySelector('td')?.textContent?.trim(),
+        row.querySelectorAll('td')[1]?.textContent?.trim(),
+      ]),
+    );
+  const expectedObservations = expectedIndicator.observations.slice(-10);
+  expect(selectedRows).toEqual(
+    expectedObservations
+      .slice()
+      .reverse()
+      .map((item) => [item.period, String(item.value)]),
+  );
+  const barSeries = charts.nth(1).locator('[data-chart-series]').first();
+  const barGeometry = await barSeries.locator('rect').evaluateAll((bars) =>
+    bars.map((bar) => ({
+      y: Number(bar.getAttribute('y')),
+      height: Number(bar.getAttribute('height')),
+      value: Number(bar.getAttribute('data-value')),
+      baseline: Number(bar.closest('g')?.querySelector('line')?.getAttribute('y1')),
+    })),
+  );
+  const barIndicator = dataVault.indicators.find(
+    (item) => item.name === 'India consumer price inflation',
+  )!;
+  expect(barGeometry).toHaveLength(barIndicator.observations.length);
+  expect(barGeometry.map(({ value }) => value)).toEqual(
+    barIndicator.observations.map(({ value }) => value),
+  );
+  const minObservedValue = Math.min(0, ...barIndicator.observations.map(({ value }) => value));
+  const maxObservedValue = Math.max(0, ...barIndicator.observations.map(({ value }) => value));
+  const yRange = 260 - 34 * 2;
+  const expectedBaseline =
+    260 - 34 - ((0 - minObservedValue) / (maxObservedValue - minObservedValue)) * yRange;
+  expect(barGeometry.every(({ baseline }) => Math.abs(baseline - expectedBaseline) < 0.01)).toBe(
+    true,
+  );
+  barGeometry.forEach(({ height }, index) => {
+    const observedValue = barIndicator.observations[index]!.value;
+    const geometry = barGeometry[index]!;
+    const expectedY =
+      260 -
+      34 -
+      ((observedValue - minObservedValue) / (maxObservedValue - minObservedValue)) * yRange;
+    expect(geometry.value).toBe(observedValue);
+    expect(height).toBeCloseTo(
+      (Math.abs(observedValue) / (maxObservedValue - minObservedValue)) * yRange,
+      1,
+    );
+    expect(geometry.y).toBeCloseTo(Math.min(expectedY, expectedBaseline), 1);
+  });
   await expect(
     page.locator('[data-unavailable-indicator="global-food-price-index"]'),
   ).toContainText('not displayed as a value');
