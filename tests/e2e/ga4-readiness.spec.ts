@@ -75,7 +75,7 @@ test('legacy consent cannot suppress the banner or activate analytics', async ({
   const allow = banner.getByRole('button', { name: 'Allow Analytics' });
   await allow.focus();
   await expect(allow).toBeFocused();
-  await page.keyboard.press('Enter');
+  await page.keyboard.press('Space');
   await expect(banner).toBeHidden();
   expect(documentNavigations).toBe(navigationsOnEntry);
   expect(await page.evaluate((key) => localStorage.getItem(key), consentKey)).toBe('accepted');
