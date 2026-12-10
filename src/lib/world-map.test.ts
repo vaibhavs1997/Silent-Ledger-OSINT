@@ -12,7 +12,7 @@ describe('local world map and Data Vault country provenance', () => {
     }
   });
 
-  it('shows Kashmir-related disputed areas neutrally above country polygons', () => {
+  it('loads the Kashmir-related areas used to complete the India map depiction', () => {
     expect(kashmirDisputedAreas.map(({ name }) => name).sort()).toEqual(
       [
         'Aksai Chin',
