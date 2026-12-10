@@ -138,7 +138,7 @@ const isBanner = mode === 'banner';
     element.querySelectorAll<HTMLButtonElement>('[data-analytics-choice]').forEach((button) => {
       button.addEventListener('click', () => {
         const choice = button.dataset.analyticsChoice;
-        if (!validChoice(choice)) return;
+        if (choice !== 'accepted' && choice !== 'denied') return;
         try {
           localStorage.setItem(consentKey, choice);
           if (active) localStorage.setItem(activeConsentKey, 'true');
