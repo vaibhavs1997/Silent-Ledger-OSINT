@@ -42,9 +42,7 @@ test('the site-wide banner records a choice and stays dismissed across public pa
   expect(
     (await page.context().cookies()).filter((cookie) => /^_ga(?:_|$)/.test(cookie.name)),
   ).toEqual([]);
-  const storageState = await page.context().storageState({
-    origins: [new URL(page.url()).origin],
-  });
+  const storageState = await page.context().storageState();
   const returningContext = await browser.newContext({ storageState });
   const returningPage = await returningContext.newPage();
   await returningPage.goto('http://127.0.0.1:4321/vault');
@@ -83,9 +81,7 @@ test('legacy consent cannot suppress the banner or activate analytics', async ({
   await page.goto('/');
   await expect(page.locator('[data-analytics-banner]')).toBeHidden();
   expect(googleRequests).toEqual([]);
-  const storageState = await page.context().storageState({
-    origins: [new URL(page.url()).origin],
-  });
+  const storageState = await page.context().storageState();
   const returningContext = await browser.newContext({ storageState });
   const returningPage = await returningContext.newPage();
   await returningPage.goto('http://127.0.0.1:4321/vault');
