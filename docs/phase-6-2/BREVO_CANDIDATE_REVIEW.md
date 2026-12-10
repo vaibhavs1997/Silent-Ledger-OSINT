@@ -2,7 +2,7 @@
 
 **Prepared:** 9 December 2026
 
-**Decision state:** Preferred candidate for due diligence only. No vendor has been approved, account opened, credential set, subscriber collected, form enabled, or email sent.
+**Decision state:** Brevo provider selection approved by the stakeholder on 10 December 2026. Implementation and activation are not authorized. No account opening, credential setup, subscriber collection, form enablement, or email sending is recorded.
 
 ## Why Brevo is the preferred candidate
 
@@ -19,6 +19,7 @@ The existing Silent Ledger signup is a disabled preview. The site has no submiss
 - [ ] Confirm unsubscribe links, suppression retention, access and deletion requests, and how a monitored contact route handles them.
 - [ ] Approve a privacy-notice revision that matches the selected configuration and international data flows.
 - [ ] If implementation is later authorized, keep API credentials server-side in protected deployment configuration, avoid subscriber data in the repository or logs, and test invalid, duplicate, timeout, withdrawal, unsubscribe, and provider-outage cases.
-- [ ] Obtain separate stakeholder approval for provider selection, implementation, and production activation. Record each decision and date.
+- [x] Record stakeholder approval of Brevo provider selection on 10 December 2026; individual approver identity was not supplied.
+- [ ] Obtain separate stakeholder authorization for implementation and production activation. Record each decision and date.
 
-**Current gate:** Candidate review may proceed without an account or integration. The newsletter form remains disabled, and no marketing request is sent from the site.
+**Current gate:** Provider selection alone permits no setup or data processing. The newsletter form remains disabled, and no marketing request is sent from the site.

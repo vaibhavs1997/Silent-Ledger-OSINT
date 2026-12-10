@@ -1,12 +1,14 @@
 # Integration Activation Checklist
 
-Status: **planning only**. No integration is activated, no newsletter provider is selected, and no credentials are present or requested by this document. The instructions below do not authorize any setup or activation.
+Status: **Search Console Domain property activation authorized on 10 December 2026; verification and sitemap submission unconfirmed**. Brevo provider selection is approved, but implementation and activation are not authorized. GA4 remains inactive. No credentials are present or requested by this document.
 
-For the current decision round, see the [Brevo preferred-candidate review](./BREVO_CANDIDATE_REVIEW.md) and [Search Console approval preparation](./SEARCH_CONSOLE_APPROVAL_PREP.md). A preferred candidate is not a provider selection or activation approval.
+For the current decision round, see the [Brevo provider-selection record](./BREVO_CANDIDATE_REVIEW.md) and [Search Console verification record](./SEARCH_CONSOLE_APPROVAL_PREP.md). Provider selection does not authorize implementation or activation.
 
-## Activation runbooks — only after separate written approval
+## Activation runbooks and decision gates
 
 ### Google Search Console
+
+**Authorized:** Domain property setup, DNS TXT verification, and sitemap submission. Execution awaits access to the authorized Google and DNS sessions; see the verification record. This authorization does not extend to GA4 or other integrations.
 
 1. An authorized site owner signs in to Search Console and adds the approved property. Prefer a **Domain property** for `silentledger.co.in` when the owner controls DNS; it covers protocol and subdomain variants.
 2. Copy the verification TXT record from Google's ownership wizard and add it through the domain's DNS provider. Do not put DNS credentials in the repository or share them in a ticket. Keep any existing owner verification records intact.
@@ -25,18 +27,20 @@ For the current decision round, see the [Brevo preferred-candidate review](./BRE
 
 ### Newsletter
 
-1. Do not choose a vendor until stakeholders approve the product purpose and privacy owner. Compare provider terms, data location/transfers, subprocessors, security, retention, export/deletion, and unsubscribe/suppression support.
+**Brevo is the approved provider selection only.** Do not implement or activate a newsletter connection without separate authorization.
+
+1. Brevo is selected as the provider. Before implementation, approve the product purpose and privacy owner and review provider terms, data location/transfers, subprocessors, security, retention, export/deletion, and unsubscribe/suppression support.
 2. Approve the fields, consent wording, sender identity, frequency expectation, double-opt-in process, retention, and complaint/withdrawal workflow. Update the privacy notice before collecting any address.
 3. Implement a server-side submission endpoint; the current preview form is disabled and has no provider or endpoint. Keep provider credentials in protected production environment variables, never in browser code or source control.
 4. Add validation, abuse controls, duplicate handling, generic response messages, and failure handling. Verify that consent evidence, unsubscribe, deletion, and suppression work end to end.
 5. Test timeout, invalid address, duplicate, confirmation, withdrawal, unsubscribe, deletion, and provider outage. Confirm that no external provider request occurs before the approved form is submitted.
 6. Activate only after a separately approved deployment and verify the live data flow against the notice.
 
-These are preparation instructions only. No account, property, provider, DNS change, tag, form endpoint, credential, or integration has been created or activated.
+No Search Console property, DNS change, or sitemap submission was confirmed in the available session. No Brevo account, tag, form endpoint, credential, or newsletter integration has been created or activated by this decision record.
 
 ## Newsletter provider
 
-- [ ] Select provider only after editorial and privacy-owner approval.
+- [x] Record Brevo provider selection approval on 10 December 2026; implementation and activation remain unauthorized.
 - [ ] Review processor terms, data location/transfers, subprocessors, security, breach notice, deletion, export, and retention.
 - [ ] Approve sender identity, list ownership, consent copy, signup purpose, and frequency expectations.
 - [ ] Define double opt-in/confirmation, consent timestamp and version, unsubscribe, suppression, deletion, duplicate, and complaint paths.
@@ -58,10 +62,10 @@ These are preparation instructions only. No account, property, provider, DNS cha
 
 ## Google Search Console
 
-- [ ] Confirm an authorized stakeholder controls the Google account and domain/DNS.
-- [ ] Verify the `https://www.silentledger.co.in/` URL-prefix property or the approved domain property using an owner-controlled method. Preserve an additional verification method where practical.
+- [ ] Identify an authorized stakeholder with accessible Google account and domain/DNS control.
+- [ ] Verify the authorized Domain property `silentledger.co.in` using an owner-controlled DNS TXT record. Preserve an additional verification method where practical.
 - [ ] Do not expose credentials; the site-verification token is public proof-of-ownership metadata and must be treated as configuration, not a password.
-- [ ] Confirm the sitemap index is reachable, valid, canonical-host-only, and excludes draft/unapproved entries.
+- [x] Confirm by read-only fetch on 10 December 2026 that the sitemap index is reachable, canonical-host-only, and excludes draft/unapproved entries.
 - [ ] An authorized verified owner may submit `https://www.silentledger.co.in/sitemap-index.xml` in Search Console; confirm success and review processing errors.
 - [ ] Record submission date and owner in the release log. Submission does not guarantee indexing.
 

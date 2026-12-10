@@ -2,9 +2,9 @@
 
 **Prepared:** 9 December 2026
 
-**Status:** Final proposal for stakeholder decisions; no publication is scheduled or authorized.
+**Status:** Approved by the stakeholder on 10 December 2026 for planning only; no publication is scheduled or authorized.
 
-The four source-reviewed articles remain `status: draft` and `workflowStage: approval`. Each needs its own recorded editorial decision and a later, separate release authorization. A missed gate moves the date; it never triggers an automatic release. CBAM is outside this calendar and remains on qualified-counsel legal hold.
+The four source-reviewed articles remain `status: draft` and `workflowStage: approval`. Each is individually conditionally approved, subject to final source verification and a later, separate release authorization. A missed gate moves the date; it never triggers an automatic release. CBAM is outside this calendar and remains on qualified-counsel legal hold.
 
 | Date (IST) | Proposed step | Required decision or evidence |
 | --- | --- | --- |

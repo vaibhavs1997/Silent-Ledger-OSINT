@@ -2,7 +2,7 @@
 
 **Decision requested:** Approve, request revisions, or decline publication of this individual article.
 
-**Current state:** Source and rights review complete for the public executive summary; stakeholder decision pending. This package is not publication authorization.
+**Current state:** Individually conditionally approved on 10 December 2026, subject to final source verification and separate release authorization. The article remains a draft. This package is not publication authorization.
 
 ## Article
 
@@ -25,9 +25,9 @@
 
 ## Stakeholder decision
 
-- Decision: **Pending**
-- Approver / role: **Pending**
-- Date: **Pending**
-- Conditions or requested changes: **Pending**
+- Decision: **Conditionally approved for this article only**
+- Approver / role: **Stakeholder decision supplied; individual name and role not recorded**
+- Date: **10 December 2026**
+- Conditions or requested changes: **Complete and record final source, citation, rights, and copy verification near release; obtain a separate explicit production release authorization.**
 
 Approval here is limited to this article's editorial publication decision. Publication still requires a separately authorized release and confirmation that the live article, citations, policy links, and metadata match the approved draft.

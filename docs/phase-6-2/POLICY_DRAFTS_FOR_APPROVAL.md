@@ -1,6 +1,6 @@
 # Silent Ledger Policy Drafts for Stakeholder Approval
 
-**Status:** final proposed text for stakeholder and qualified legal/privacy review. These drafts are not approved, are not legal advice, and must not be published or substituted into the site until their owners, facts, and wording are approved.
+**Status:** stakeholder decisions recorded 10 December 2026. Editorial standards are approved; corrections and sponsorship/conflicts are conditionally approved pending responsibility and contact assignments. Privacy and terms remain on legal hold. All policy text and site pages remain drafts; no publication is authorized.
 **Version:** 0.2 — 9 December 2026
 
 ## Editorial standards — proposed text
@@ -65,10 +65,10 @@ Stakeholders must approve the disclosure standard, conflict register owner, and 
 
 | Policy | Editorial owner | Legal/privacy reviewer | Stakeholder decision | Date/version |
 |---|---|---|---|---|
-| Editorial standards | Pending | Pending | Pending | Pending |
-| Corrections | Pending | Pending | Pending | Pending |
-| Privacy notice | Pending | Pending | Pending | Pending |
-| Terms/disclaimer | Pending | Pending | Pending | Pending |
-| Sponsorship/conflicts | Pending | Pending | Pending | Pending |
+| Editorial standards | Appointment deferred | Pending | Approved; publication not authorized | 10 Dec 2026 / v0.2 |
+| Corrections | Appointment deferred | Pending | Conditionally approved pending responsible owner and monitored contact | 10 Dec 2026 / v0.2 |
+| Privacy notice | Appointment deferred | Pending | Legal hold; no approval | 10 Dec 2026 / v0.2 |
+| Terms/disclaimer | Appointment deferred | Pending | Qualified legal-review hold; no approval | 10 Dec 2026 / v0.2 |
+| Sponsorship/conflicts | Appointment deferred | Pending | Conditionally approved pending responsibility and contact assignments | 10 Dec 2026 / v0.2 |
 
-Approval of these drafts does not authorize publication, collection, analytics, newsletter activation, advertising, or payments. Each operational change needs its own release approval. The privacy text must be rechecked against deployed code and hosting settings at release time.
+The stakeholder did not supply an individual approver name or role. No official contact email is configured. These text decisions do not authorize publication, collection, analytics, newsletter activation, advertising, or payments. Each operational change needs its own release approval. The privacy text must be rechecked against deployed code and hosting settings at release time.

@@ -1,10 +1,13 @@
 # Legal and Editorial Policy Approval Checklist
 
-Status: **final proposed text prepared for stakeholder and qualified legal/privacy review; not approved for publication**.
+Status: **stakeholder decisions recorded 10 December 2026; no policy approved for publication**. Editorial standards text is approved. Corrections and sponsorship/conflicts text is conditionally approved pending responsibility and contact assignments. Privacy and terms retain legal holds. All policy pages remain drafts.
 
 The existing legal/editorial pages are draft pages and remain excluded from public indexing. This checklist identifies decisions required before their text is finalized or published. It is not legal advice.
 
 ## Editorial policy
+
+- [x] Record approval of editorial standards text; accountable editor appointment is deferred and operational duties remain unassigned.
+- [x] Record conditional approval of corrections and sponsorship/conflicts text; neither condition is satisfied while responsibilities and contact are unassigned.
 
 - [ ] Name the accountable editor and delegate for source verification, publication approval, and correction decisions.
 - [ ] Approve the evidence standard: primary sources preferred, claim-near citations, source dates, methods, and explicit confidence/limitations.
@@ -39,6 +42,9 @@ The existing legal/editorial pages are draft pages and remain excluded from publ
 - [ ] Confirm no payment, premium access, advertising, or service-level commitment is represented as currently available.
 
 ## Publication gate
+
+- [ ] Record the individual stakeholder approver identity and role; the 10 December decision supplied no name.
+- [ ] Configure and test an official monitored contact email; none is currently configured.
 
 - [ ] Obtain explicit stakeholder approval for each final policy text and record approver/date.
 - [ ] Ensure reviewed wording matches actual implementation and vendors.
