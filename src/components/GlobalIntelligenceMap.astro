@@ -81,23 +81,11 @@ const countryJson = mapCountries.map(({ code, name, indicators, research }) => (
           role="group"
           aria-label="World map. Use the country list for keyboard navigation."
         >
-          <defs>
-            <pattern
-              id="disputed-area-pattern"
-              width="7"
-              height="7"
-              patternUnits="userSpaceOnUse"
-              patternTransform="rotate(35)"
-            >
-              <rect width="7" height="7" fill="var(--color-surface)"></rect>
-              <path d="M0 0V7" stroke="var(--color-steel)" stroke-width="1.5"></path>
-            </pattern>
-          </defs>
           {
             mapCountries.map((country) => (
               <path
                 d={country.path}
-                class="map-country"
+                class:list={['map-country', country.code === 'IND' && 'map-india-region']}
                 data-country-code={country.code}
                 data-country-name={country.name}
                 tabindex="0"
@@ -110,23 +98,25 @@ const countryJson = mapCountries.map(({ code, name, indicators, research }) => (
             kashmirDisputedAreas.map((area) => (
               <path
                 d={area.path}
-                class="map-disputed-area"
-                data-kashmir-disputed-area
-                aria-hidden="true"
+                class="map-country map-india-region map-kashmir-area"
+                data-country-code="IND"
+                data-kashmir-india-region
+                tabindex="0"
+                role="button"
+                aria-label={`Kashmir region mapped to India: ${area.name}`}
               />
             ))
           }
         </svg>
       </div>
       <p class="mt-2 text-xs text-muted">
-        Natural Earth 1:110m Admin 0 Countries v5.1.1 with Kashmir-related disputed areas from
-        Natural Earth 1:10m Admin 0 Disputed Areas. Disputed regions are hatched neutrally and are
-        not assigned to a country in this view. Made with Natural Earth; generalized boundaries do
-        not assert legal status.
+        Kashmir and related areas are shown as part of India in this map. Generalized country and
+        area outlines use Natural Earth 1:110m Admin 0 Countries v5.1.1 and 1:10m Admin 0 Disputed
+        Areas. Made with Natural Earth.
       </p>
       <p class="mt-2 flex items-center gap-2 text-xs text-muted">
-        <span class="disputed-legend-swatch" aria-hidden="true"></span>
-        Disputed regions: shown without country assignment.
+        <span class="india-region-legend-swatch" aria-hidden="true"></span>
+        Kashmir and related areas shown as part of India.
       </p>
     </div>
     <div class="border border-border bg-surface p-4 sm:p-5">
@@ -324,6 +314,9 @@ const countryJson = mapCountries.map(({ code, name, indicators, research }) => (
     vector-effect: non-scaling-stroke;
     cursor: pointer;
   }
+  .map-india-region {
+    fill: var(--color-muted-gold);
+  }
   .map-country:hover,
   .map-country:focus-visible,
   .map-country.is-selected {
@@ -332,19 +325,16 @@ const countryJson = mapCountries.map(({ code, name, indicators, research }) => (
     stroke-width: 1.5;
     outline: none;
   }
-  .map-disputed-area {
-    fill: url(#disputed-area-pattern);
-    stroke: var(--color-steel);
-    stroke-width: 1;
-    stroke-dasharray: 3 2;
+  .map-kashmir-area {
+    stroke: var(--color-border);
+    stroke-width: 0.75;
     vector-effect: non-scaling-stroke;
-    pointer-events: none;
   }
-  .disputed-legend-swatch {
+  .india-region-legend-swatch {
     width: 1rem;
     height: 1rem;
-    border: 1px dashed var(--color-steel);
-    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    background: var(--color-muted-gold);
     flex: 0 0 auto;
   }
   .world-map {

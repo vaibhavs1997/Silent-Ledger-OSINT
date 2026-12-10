@@ -63,6 +63,15 @@ test('homepage intelligence dashboard stacks without overflow in both themes at 
     const currentTheme = await page.locator('html').getAttribute('data-theme');
     if (currentTheme !== theme) await page.locator('[data-theme-toggle]').first().click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    const indiaRegion = page.locator('.map-country[data-country-name="India"]');
+    const kashmirRegions = page.locator('[data-kashmir-india-region]');
+    await expect(kashmirRegions).toHaveCount(7);
+    await expect(page.getByText(/Kashmir and related areas shown as part of India/)).toBeVisible();
+    const indiaFill = await indiaRegion.evaluate((element) => getComputedStyle(element).fill);
+    const kashmirFills = await kashmirRegions.evaluateAll((elements) =>
+      elements.map((element) => getComputedStyle(element).fill),
+    );
+    expect(kashmirFills.every((fill) => fill === indiaFill)).toBe(true);
     for (const width of [375, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       expect(
@@ -101,6 +110,12 @@ test('map selection is keyboard accessible and shows only approved country prove
   await page.goto('/');
   const country = page.getByRole('button', { name: 'Select India' });
   await country.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-map-select]')).toHaveValue('IND');
+  const kashmirRegion = page.getByRole('button', {
+    name: 'Kashmir region mapped to India: Azad Kashmir',
+  });
+  await kashmirRegion.focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('[data-map-select]')).toHaveValue('IND');
   await expect(page.locator('[data-map-detail]')).toContainText('India consumer price inflation');
