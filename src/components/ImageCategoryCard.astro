@@ -1,0 +1,43 @@
+---
+import type { Category } from '../lib/categories';
+interface Props {
+  category: Category;
+  count: number;
+  image: string;
+  alt: string;
+  credit: string;
+  photoUrl: string;
+}
+const { category, count, image, alt, credit, photoUrl } = Astro.props;
+---
+
+<article class="overflow-hidden border border-border bg-surface">
+  <img
+    src={image}
+    alt={alt}
+    width="960"
+    height="540"
+    loading="lazy"
+    decoding="async"
+    class="aspect-video w-full object-cover"
+  />
+  <div class="p-4 sm:p-5">
+    <p class="font-mono text-[10px] uppercase tracking-wider text-amber">{count} published items</p>
+    <h3 class="mt-2 font-serif text-lg text-ink">
+      <a
+        href={`/categories/${category.slug}`}
+        class="hover:text-amber focus-visible:outline-2 focus-visible:outline-amber"
+        >{category.name}</a
+      >
+    </h3>
+    <p class="mt-2 text-sm leading-6 text-muted">{category.description}</p>
+    <p class="mt-3 font-mono text-[10px] text-muted">
+      Illustrative image · not evidence · Photo by <a
+        href={photoUrl}
+        rel="noreferrer"
+        class="underline"
+        onclick="event.stopPropagation()">{credit}</a
+      > / Unsplash
+    </p>
+  </div>
+</article>

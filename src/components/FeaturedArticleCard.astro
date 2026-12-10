@@ -5,12 +5,44 @@ interface Props {
   category: string;
   date: Date;
   href: string;
+  featuredImage?: {
+    src: string;
+    alt: string;
+    credit: string;
+    sourceUrl: string;
+    license: string;
+    illustrative: true;
+  };
 }
 
-const { title, summary, category, date, href } = Astro.props;
+const { title, summary, category, date, href, featuredImage } = Astro.props;
 ---
 
 <article class="border border-amber/50 bg-surface p-7 md:p-9">
+  {
+    featuredImage && (
+      <figure class="mb-6">
+        <>
+          <img
+            src={featuredImage.src}
+            alt={featuredImage.alt}
+            width="1200"
+            height="675"
+            loading="lazy"
+            decoding="async"
+            class="aspect-video w-full object-cover"
+          />
+          <figcaption class="mt-2 font-mono text-xs text-muted">
+            Illustrative image · not documentary evidence · Photo by{' '}
+            <a class="underline" href={featuredImage.sourceUrl} rel="noreferrer">
+              {featuredImage.credit}
+            </a>{' '}
+            · {featuredImage.license}
+          </figcaption>
+        </>
+      </figure>
+    )
+  }
   <p class="font-mono text-xs uppercase tracking-wider text-amber">
     {category} · {date.toISOString().slice(0, 10)}
   </p>

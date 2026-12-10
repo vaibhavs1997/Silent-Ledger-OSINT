@@ -13,6 +13,7 @@ export interface DataSourceRecord {
   validation: string[];
   owner: string;
   failureEscalation: string;
+  countryCodes?: string[];
 }
 
 export const dataSourceRegistry: DataSourceRecord[] = [
@@ -34,6 +35,7 @@ export const dataSourceRegistry: DataSourceRecord[] = [
     validation: ['ISO date', 'unique periods', '0–100 percent range', 'non-null numeric value'],
     owner: 'Data maintainer',
     failureEscalation: 'Keep the last known good snapshot and open an ingestion report failure.',
+    countryCodes: ['USA'],
   },
   {
     id: 'world-bank-wdi',
@@ -51,6 +53,7 @@ export const dataSourceRegistry: DataSourceRecord[] = [
     validation: ['ISO year', 'unique periods', '−100–100 percent range', 'non-null numeric value'],
     owner: 'Data maintainer',
     failureEscalation: 'Keep the last known good snapshot and open an ingestion report failure.',
+    countryCodes: ['IND'],
   },
   {
     id: 'fao-food-price-monitoring',

@@ -1,0 +1,187 @@
+---
+import type { Indicator, Observation } from '../lib/data-schema';
+import { isStale } from '../lib/data';
+
+interface Props {
+  indicator: Indicator;
+  observations: Observation[];
+  variant: 'line' | 'bar';
+  source: string;
+}
+
+const { indicator, observations, variant, source } = Astro.props;
+const freshness = isStale(indicator) ? 'stale snapshot' : 'within expected cadence';
+const width = 720;
+const height = 260;
+const padding = 34;
+const series = [
+  { label: 'All observations', amount: observations.length },
+  { label: 'Last 20 observations', amount: Math.min(20, observations.length) },
+  { label: 'Last 10 observations', amount: Math.min(10, observations.length) },
+];
+function coords(data: Observation[]) {
+  const values = data.map(({ value }) => value);
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = max - min || 1;
+  return data.map((point, index) => ({
+    ...point,
+    x: padding + (index / Math.max(data.length - 1, 1)) * (width - padding * 2),
+    y: height - padding - ((point.value - min) / range) * (height - padding * 2),
+  }));
+}
+---
+
+<div
+  class="border border-border bg-surface p-4 sm:p-5"
+  data-economic-chart
+  data-chart-kind={variant}
+>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h3 class="font-serif text-lg text-ink">{indicator.name}</h3>
+    <label class="font-mono text-[10px] uppercase tracking-wider text-muted">
+      History
+      <select
+        class="ml-2 border border-border bg-charcoal px-2 py-1 text-ink focus-visible:outline-2 focus-visible:outline-amber"
+        aria-label={`History period for ${indicator.name}`}
+        data-chart-window
+      >
+        {
+          series.map(({ label, amount }, index) => (
+            <option value={String(amount)} selected={index === 0}>
+              {label}
+            </option>
+          ))
+        }
+      </select>
+    </label>
+  </div>
+  <p class="mt-1 text-xs text-muted">
+    Source: {source} · {observations[0]?.period} to {observations.at(-1)?.period} · Freshness:
+    {freshness} · periodic snapshot
+  </p>
+  <svg
+    class="mt-3 h-auto w-full"
+    viewBox={`0 0 ${width} ${height}`}
+    role="img"
+    aria-label={`${indicator.name}, ${variant} chart, observations from ${observations[0]?.period} through ${observations.at(-1)?.period}`}
+  >
+    <line
+      x1={padding}
+      y1={height - padding}
+      x2={width - padding}
+      y2={height - padding}
+      stroke="currentColor"
+      class="text-border"></line>
+    {
+      series.map(({ amount }, seriesIndex) => {
+        const points = coords(observations.slice(-amount));
+        return (
+          <g data-chart-series data-window={amount} hidden={seriesIndex !== 0}>
+            {variant === 'line' &&
+              points
+                .slice(0, -1)
+                .map((point, index) => (
+                  <line
+                    x1={point.x}
+                    y1={point.y}
+                    x2={points[index + 1]!.x}
+                    y2={points[index + 1]!.y}
+                    stroke="currentColor"
+                    stroke-width="2"
+                    class="text-amber"
+                  />
+                ))}
+            {variant === 'line' &&
+              points.map((point) => (
+                <circle
+                  cx={point.x}
+                  cy={point.y}
+                  r="4"
+                  fill="currentColor"
+                  class="text-amber"
+                  tabindex="0"
+                  aria-label={`${point.period}: ${point.value} ${indicator.unit}`}
+                >
+                  <title>
+                    {point.period}: {point.value} {indicator.unit}
+                  </title>
+                </circle>
+              ))}
+            {variant === 'bar' &&
+              points.map((point) => {
+                const barWidth = Math.max(2, ((width - padding * 2) / points.length) * 0.72);
+                return (
+                  <rect
+                    x={point.x - barWidth / 2}
+                    y={point.y}
+                    width={barWidth}
+                    height={height - padding - point.y}
+                    fill="currentColor"
+                    class="text-amber"
+                    tabindex="0"
+                    aria-label={`${point.period}: ${point.value} ${indicator.unit}`}
+                  >
+                    <title>
+                      {point.period}: {point.value} {indicator.unit}
+                    </title>
+                  </rect>
+                );
+              })}
+          </g>
+        );
+      })
+    }
+    <text x={padding} y={height - 8} class="fill-muted text-[10px]">{observations[0]?.period}</text>
+    <text x={width - padding} y={height - 8} text-anchor="end" class="fill-muted text-[10px]"
+      >{observations.at(-1)?.period}</text
+    >
+  </svg>
+  <div class="mt-3 overflow-x-auto">
+    <table class="w-full text-left text-xs" data-chart-table>
+      <caption class="sr-only">{indicator.name} observations from {source}</caption>
+      <thead
+        ><tr class="border-b border-border text-muted"
+          ><th class="py-2 pr-3">Period</th><th class="py-2 pr-3">Value ({indicator.unit})</th><th
+            class="py-2">Source</th
+          ></tr
+        ></thead
+      >
+      <tbody>
+        {
+          observations
+            .slice()
+            .reverse()
+            .map((item) => (
+              <tr class="border-b border-border/60" data-chart-row data-period={item.period}>
+                <td class="py-2 pr-3 text-ink">{item.period}</td>
+                <td class="py-2 pr-3 tabular-nums text-ink">{item.value}</td>
+                <td class="py-2 text-muted">{source}</td>
+              </tr>
+            ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="mt-2 text-xs text-muted">
+    Each mark represents an observed source value; no interpolation. This is a periodic snapshot,
+    not live data.
+  </p>
+</div>
+
+<script>
+  document.querySelectorAll('[data-economic-chart]:not([data-chart-ready])').forEach((chart) => {
+    chart.setAttribute('data-chart-ready', 'true');
+    const select = chart.querySelector('[data-chart-window]');
+    select?.addEventListener('change', () => {
+      chart.querySelectorAll('[data-chart-series]').forEach((series) => {
+        series.hidden = series.dataset.window !== select.value;
+      });
+      const amount = Number(select.value);
+      let rows = 0;
+      chart.querySelectorAll('[data-chart-row]').forEach((row) => {
+        row.hidden = rows++ >= amount;
+      });
+    });
+  });
+</script>

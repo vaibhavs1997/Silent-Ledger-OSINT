@@ -1,0 +1,301 @@
+---
+import {
+  getIndicatorSource,
+  getIndicators,
+  getLatestObservation,
+  formatIndicatorValue,
+} from '../lib/data';
+import { getPublishedContent } from '../lib/content';
+import { getContentUrl } from '../lib/content-utils';
+import { worldCountries, worldMapViewBox } from '../lib/world-map';
+
+const published = await getPublishedContent();
+const mapCountries = worldCountries.map((country) => {
+  const indicators = getIndicators().filter((indicator) =>
+    getIndicatorSource(indicator).countryCodes?.includes(country.code),
+  );
+  const research = published.filter((post) =>
+    post.data.tags.some(
+      (tag) =>
+        tag.toLowerCase() === country.code.toLowerCase() ||
+        tag.toLowerCase() === country.name.toLowerCase(),
+    ),
+  );
+  return { ...country, indicators, research };
+});
+const countryJson = mapCountries.map(({ code, name, indicators, research }) => ({
+  code,
+  name,
+  research: research.map(({ data, slug }) => ({
+    title: data.title,
+    summary: data.executiveSummary ?? data.summary,
+    href: getContentUrl(data.contentType, slug),
+  })),
+  indicators: indicators.map((indicator) => {
+    const latest = getLatestObservation(indicator);
+    const source = getIndicatorSource(indicator);
+    return {
+      name: indicator.name,
+      slug: indicator.slug,
+      status: indicator.status,
+      value: latest
+        ? `${formatIndicatorValue(latest.value, indicator.unit)} ${indicator.unit}`
+        : null,
+      period: latest?.period ?? null,
+      publisher: source.publisher,
+      href: `/vault/${indicator.slug}`,
+    };
+  }),
+}));
+---
+
+<section
+  class="mb-14 border-y border-border py-8"
+  aria-labelledby="global-map-heading"
+  data-global-map
+>
+  <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <p class="eyebrow">Geographic index</p>
+      <h2 id="global-map-heading" class="mt-2 font-serif text-2xl text-ink">
+        Global intelligence map
+      </h2>
+      <p class="mt-2 max-w-3xl text-sm leading-6 text-muted">
+        Select a country to see approved published research and available Data Vault indicators. No
+        event markers or risk scores are inferred.
+      </p>
+    </div>
+    <div class="flex gap-2" aria-label="Map controls">
+      <button type="button" class="map-control" data-map-zoom="in" aria-label="Zoom in">+</button>
+      <button type="button" class="map-control" data-map-zoom="out" aria-label="Zoom out">−</button>
+      <button type="button" class="map-control px-3" data-map-reset>Reset</button>
+    </div>
+  </div>
+  <div class="grid gap-6 lg:grid-cols-[minmax(0,1.7fr)_minmax(17rem,0.8fr)] lg:items-start">
+    <div class="min-w-0">
+      <div class="overflow-hidden border border-border bg-surface">
+        <svg
+          data-world-map
+          class="world-map h-auto w-full"
+          viewBox={worldMapViewBox}
+          role="group"
+          aria-label="World map. Use the country list for keyboard navigation."
+        >
+          {
+            mapCountries.map((country) => (
+              <path
+                d={country.path}
+                class="map-country"
+                data-country-code={country.code}
+                data-country-name={country.name}
+                tabindex="0"
+                role="button"
+                aria-label={`Select ${country.name}`}
+              />
+            ))
+          }
+        </svg>
+      </div>
+      <p class="mt-2 text-xs text-muted">
+        Natural Earth 1:110m Admin 0 Countries v5.1.1 · Made with Natural Earth. Generalized de
+        facto boundaries; boundary representation does not assert legal status.
+      </p>
+    </div>
+    <div class="border border-border bg-surface p-4 sm:p-5">
+      <label for="map-country" class="eyebrow">Select a country</label>
+      <select
+        id="map-country"
+        class="mt-2 w-full border border-border bg-charcoal px-3 py-2 text-sm text-ink focus-visible:outline-2 focus-visible:outline-amber"
+        data-map-select
+      >
+        <option value="">Choose a country</option>
+        {mapCountries.map((country) => <option value={country.code}>{country.name}</option>)}
+      </select>
+      <div class="mt-5" aria-live="polite" aria-atomic="true" data-map-detail>
+        <h3 class="font-serif text-lg text-ink">Country research index</h3>
+        <p class="mt-2 text-sm leading-6 text-muted">
+          Choose a country to inspect approved public research and recorded indicators.
+        </p>
+      </div>
+      <noscript
+        ><p class="mt-4 text-sm text-muted">
+          Interactive country selection requires JavaScript. The map is shown for reference; browse
+          the <a class="text-amber underline" href="/vault">Data Vault</a> for the complete validated
+          indicator record.
+        </p></noscript
+      >
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ countryJson }}>
+  const root = document.querySelector('[data-global-map]');
+  if (root) {
+    const svg = root.querySelector('[data-world-map]');
+    const select = root.querySelector('[data-map-select]');
+    const detail = root.querySelector('[data-map-detail]');
+    const countries = new Map(countryJson.map((item) => [item.code, item]));
+    let scale = 1;
+    let tx = 0;
+    let ty = 0;
+    let drag = null;
+    const renderTransform = () =>
+      svg?.setAttribute('viewBox', `${tx} ${ty} ${960 / scale} ${480 / scale}`);
+    const selectCountry = (code) => {
+      if (!detail || !select) return;
+      select.value = code;
+      root
+        .querySelectorAll('.map-country')
+        .forEach((path) => path.classList.toggle('is-selected', path.dataset.countryCode === code));
+      const item = countries.get(code);
+      detail.replaceChildren();
+      if (!item) {
+        const heading = document.createElement('h3');
+        heading.className = 'font-serif text-lg text-ink';
+        heading.textContent = 'Country research index';
+        detail.append(heading);
+        const p = document.createElement('p');
+        p.className = 'mt-2 text-sm leading-6 text-muted';
+        p.textContent =
+          'Choose a country to inspect approved public research and recorded indicators.';
+        detail.append(p);
+        return;
+      }
+      const heading = document.createElement('h3');
+      heading.className = 'font-serif text-lg text-ink';
+      heading.textContent = item.name;
+      detail.append(heading);
+      const researchTitle = document.createElement('h4');
+      researchTitle.className = 'mt-4 font-mono text-xs uppercase tracking-wider text-amber';
+      researchTitle.textContent = 'Approved research';
+      detail.append(researchTitle);
+      if (item.research.length)
+        item.research.forEach((entry) => {
+          const p = document.createElement('p');
+          p.className = 'mt-2 text-sm text-ink';
+          const a = document.createElement('a');
+          a.href = entry.href;
+          a.className = 'underline decoration-border underline-offset-4 hover:text-amber';
+          a.textContent = entry.title;
+          p.append(a);
+          detail.append(p);
+        });
+      else {
+        const p = document.createElement('p');
+        p.className = 'mt-2 text-sm leading-6 text-muted';
+        p.textContent = 'No approved country-specific research is currently published.';
+        detail.append(p);
+      }
+      const dataTitle = document.createElement('h4');
+      dataTitle.className = 'mt-4 font-mono text-xs uppercase tracking-wider text-amber';
+      dataTitle.textContent = 'Data Vault indicators';
+      detail.append(dataTitle);
+      if (item.indicators.length)
+        item.indicators.forEach((indicator) => {
+          const p = document.createElement('p');
+          p.className = 'mt-2 text-sm leading-6 text-ink';
+          const a = document.createElement('a');
+          a.href = indicator.href;
+          a.className = 'underline decoration-border underline-offset-4 hover:text-amber';
+          a.textContent = indicator.name;
+          p.append(a);
+          const meta = document.createElement('span');
+          meta.className = 'block text-xs text-muted';
+          meta.textContent = indicator.value
+            ? `${indicator.value} · ${indicator.period} · ${indicator.publisher}`
+            : `Unavailable · ${indicator.publisher}`;
+          p.append(meta);
+          detail.append(p);
+        });
+      else {
+        const p = document.createElement('p');
+        p.className = 'mt-2 text-sm leading-6 text-muted';
+        p.textContent =
+          'No approved Data Vault indicator is currently associated with this country.';
+        detail.append(p);
+      }
+    };
+    select?.addEventListener('change', () => selectCountry(select.value));
+    root.querySelectorAll('.map-country').forEach((path) => {
+      path.addEventListener('click', () => selectCountry(path.dataset.countryCode ?? ''));
+      path.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          selectCountry(path.dataset.countryCode ?? '');
+        }
+      });
+    });
+    root.querySelectorAll('[data-map-zoom]').forEach((button) =>
+      button.addEventListener('click', () => {
+        scale = Math.max(1, Math.min(5, scale * (button.dataset.mapZoom === 'in' ? 1.3 : 1 / 1.3)));
+        renderTransform();
+      }),
+    );
+    root.querySelector('[data-map-reset]')?.addEventListener('click', () => {
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      renderTransform();
+      selectCountry('');
+    });
+    svg?.addEventListener(
+      'wheel',
+      (event) => {
+        event.preventDefault();
+        scale = Math.max(1, Math.min(5, scale * (event.deltaY < 0 ? 1.15 : 1 / 1.15)));
+        renderTransform();
+      },
+      { passive: false },
+    );
+    svg?.addEventListener('pointerdown', (event) => {
+      drag = { x: event.clientX, y: event.clientY, tx, ty };
+      svg.setPointerCapture(event.pointerId);
+    });
+    svg?.addEventListener('pointermove', (event) => {
+      if (!drag || !svg) return;
+      const rect = svg.getBoundingClientRect();
+      tx = Math.max(
+        0,
+        Math.min(
+          960 - 960 / scale,
+          drag.tx - ((event.clientX - drag.x) / rect.width) * (960 / scale),
+        ),
+      );
+      ty = Math.max(
+        0,
+        Math.min(
+          480 - 480 / scale,
+          drag.ty - ((event.clientY - drag.y) / rect.height) * (480 / scale),
+        ),
+      );
+      renderTransform();
+    });
+    svg?.addEventListener('pointerup', () => {
+      drag = null;
+    });
+  }
+</script>
+
+<style>
+  .map-control {
+    @apply min-h-10 min-w-10 border border-border bg-surface text-ink hover:border-amber focus-visible:outline-2 focus-visible:outline-amber;
+  }
+  .map-country {
+    fill: var(--color-surface);
+    stroke: var(--color-border);
+    stroke-width: 0.75;
+    vector-effect: non-scaling-stroke;
+    cursor: pointer;
+  }
+  .map-country:hover,
+  .map-country:focus-visible,
+  .map-country.is-selected {
+    fill: var(--color-muted-gold);
+    stroke: var(--color-ink);
+    stroke-width: 1.5;
+    outline: none;
+  }
+  .world-map {
+    touch-action: none;
+  }
+</style>
