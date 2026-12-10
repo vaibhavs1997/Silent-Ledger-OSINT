@@ -1,30 +1,253 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { categories } from '../lib/categories';
+
+const researchPrinciples = [
+  {
+    number: '01',
+    title: 'Start with the record',
+    description:
+      'Begin with public documents, datasets, official statements, and other traceable material. Prefer primary sources where available.',
+  },
+  {
+    number: '02',
+    title: 'Separate fact from assessment',
+    description:
+      'Show what a source directly establishes, what has been calculated, and where analysis or interpretation begins.',
+  },
+  {
+    number: '03',
+    title: 'Show uncertainty',
+    description:
+      'Include scope, dates, limitations, counter-signals, and gaps that affect how a claim should be read.',
+  },
+  {
+    number: '04',
+    title: 'Correct the record',
+    description:
+      'Make material corrections visible and explain what changed as the evidence develops.',
+  },
+];
+
+const ecosystem = [
+  {
+    title: 'Briefing',
+    href: '/',
+    description: 'The front door to published analysis and sourced updates.',
+  },
+  {
+    title: 'Intelligence',
+    href: '/intelligence',
+    description: 'A browsable record of published briefs and analysis.',
+  },
+  {
+    title: 'Research dossiers',
+    href: '/research',
+    description: 'A home for deeper, source-led work when it is ready to publish.',
+  },
+  {
+    title: 'Data Vault',
+    href: '/vault',
+    description: 'Public indicator snapshots with provenance and update context.',
+  },
+];
 ---
 
 <BaseLayout
-  title="About the Ledger · Silent Ledger OSINT"
-  description="Learn about Silent Ledger's public research focus and editorial approach."
+  title="About Silent Ledger | Independent Public Research"
+  description="Learn about Silent Ledger’s mission, research areas, methodology, editorial philosophy, and public research tools."
   breadcrumbs={[{ label: 'About the Ledger' }]}
 >
-  <article class="mx-auto max-w-[680px]">
-    <p class="eyebrow">About</p>
-    <h1 class="display-title mt-5">About the Ledger</h1>
-    <div class="prose prose-theme mt-8 prose-headings:font-serif prose-p:font-serif">
-      <p>
-        Silent Ledger OSINT is an independent public research project focused on open-source signals
-        that may reveal changes in geopolitical and economic systems.
-      </p>
-      <p>
-        Published work is intended to separate observable evidence from interpretation, state
-        uncertainty, and avoid unsupported prediction. No source-verified intelligence briefs are
-        currently published.
-      </p>
-      <p>
-        Read the <a href="/methodology">research methodology</a>, <a href="/editorial-policy"
-          >editorial policy</a
-        >, and <a href="/corrections">corrections policy</a> for further detail.
+  <section
+    class="mb-16 grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)] lg:items-end"
+    aria-labelledby="about-title"
+  >
+    <div>
+      <p class="eyebrow">About the Ledger · Public research desk</p>
+      <h1 id="about-title" class="display-title mt-5 max-w-4xl">Evidence before reach.</h1>
+      <p class="mt-5 max-w-3xl font-serif text-lg leading-8 text-muted">
+        Silent Ledger is an independent public research project examining geopolitical and economic
+        systems through open sources. The aim is to make the evidence trail visible, separate
+        observation from interpretation, and leave uncertainty in view.
       </p>
     </div>
-  </article>
+    <aside class="editorial-card p-6">
+      <p class="eyebrow">Purpose</p>
+      <p class="mt-4 font-serif text-xl leading-8 text-ink">
+        A clearer record of how strategic change is reported, measured, and understood.
+      </p>
+      <a
+        class="mt-5 inline-block font-mono text-xs uppercase tracking-wider text-amber underline"
+        href="/methodology">Explore the methodology →</a
+      >
+    </aside>
+  </section>
+
+  <section class="mb-14" aria-labelledby="mission-title">
+    <div
+      class="grid gap-8 border-y border-border py-8 md:grid-cols-[minmax(12rem,0.7fr)_minmax(0,1.3fr)] md:gap-12"
+    >
+      <div>
+        <p class="eyebrow">Mission</p>
+        <h2 id="mission-title" class="mt-3 font-serif text-2xl text-ink sm:text-3xl">
+          Context that can be checked.
+        </h2>
+      </div>
+      <div class="max-w-3xl space-y-4 font-serif leading-7 text-muted">
+        <p>
+          The project follows public signals that may reveal shifts in statecraft, trade,
+          technology, and economic relationships. It connects developments to the records that
+          support them, rather than presenting a conclusion without its working.
+        </p>
+        <p>
+          The site is a public research publication. Its current tools include an editorial
+          briefing, an intelligence archive, research sections, and a data vault. Coverage is
+          limited to what can be supported by available sources; publication is not a promise of
+          real-time monitoring.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-14" aria-labelledby="research-areas-title">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">Coverage</p>
+        <h2 id="research-areas-title" class="mt-3 font-serif text-2xl text-ink sm:text-3xl">
+          Four research areas
+        </h2>
+      </div>
+      <a class="font-mono text-xs uppercase tracking-wider text-amber underline" href="/categories">
+        Browse categories →
+      </a>
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      {
+        categories.map((category, index) => (
+          <a
+            class="group border border-border p-5 transition-colors hover:border-amber sm:p-6"
+            href={`/categories/${category.slug}`}
+          >
+            <p class="font-mono text-xs tracking-widest text-amber">0{index + 1} / RESEARCH AREA</p>
+            <h3 class="mt-4 font-serif text-xl text-ink group-hover:text-amber">{category.name}</h3>
+            <p class="mt-3 max-w-xl font-serif leading-7 text-muted">{category.description}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mb-14" aria-labelledby="method-title">
+    <div class="mb-6 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(18rem,0.7fr)] md:items-end">
+      <div>
+        <p class="eyebrow">Method</p>
+        <h2 id="method-title" class="mt-3 font-serif text-2xl text-ink sm:text-3xl">
+          The source trail comes first.
+        </h2>
+      </div>
+      <p class="max-w-xl font-serif leading-7 text-muted">
+        Research is built to make its basis and limits understandable. The method is a standard for
+        the work, not a claim that every topic is already covered or every process is automated.
+      </p>
+    </div>
+    <ol class="grid gap-x-6 gap-y-7 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        researchPrinciples.map((principle) => (
+          <li>
+            <p class="font-mono text-xs text-amber">{principle.number}</p>
+            <h3 class="mt-3 font-serif text-lg text-ink">{principle.title}</h3>
+            <p class="mt-2 font-serif text-sm leading-6 text-muted">{principle.description}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <a
+      class="mt-6 inline-block font-mono text-xs uppercase tracking-wider text-amber underline"
+      href="/methodology">Read the research methodology →</a
+    >
+  </section>
+
+  <section class="mb-14" aria-labelledby="ecosystem-title">
+    <div class="mb-6 md:flex md:items-end md:justify-between md:gap-8">
+      <div>
+        <p class="eyebrow">Platform ecosystem</p>
+        <h2 id="ecosystem-title" class="mt-3 font-serif text-2xl text-ink sm:text-3xl">
+          One publication, connected ways to explore.
+        </h2>
+      </div>
+      <p class="mt-3 max-w-xl font-serif leading-7 text-muted md:mt-0">
+        These sections are the current public structure. They organize research; they do not imply
+        live intelligence services, client work, or real-time alerts.
+      </p>
+    </div>
+    <div class="grid gap-x-8 gap-y-6 border-y border-border py-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        ecosystem.map((item) => (
+          <div>
+            <h3 class="font-serif text-lg text-ink">
+              <a
+                class="underline decoration-border underline-offset-4 hover:text-amber"
+                href={item.href}
+              >
+                {item.title}
+              </a>
+            </h3>
+            <p class="mt-2 font-serif text-sm leading-6 text-muted">{item.description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mb-14 grid gap-10 lg:grid-cols-2" aria-label="Audience and editorial philosophy">
+    <div>
+      <p class="eyebrow">For readers</p>
+      <h2 class="mt-3 font-serif text-2xl text-ink sm:text-3xl">Who this is for</h2>
+      <p class="mt-4 max-w-2xl font-serif leading-7 text-muted">
+        Silent Ledger is for readers who want to follow connections across policy, markets,
+        technology, and regional developments—and who value sources and caveats alongside an
+        analytical view. That can include researchers, students, journalists, practitioners, and
+        curious members of the public; the site does not claim to serve or represent these groups.
+      </p>
+    </div>
+    <div class="border-l-2 border-amber pl-6 sm:pl-8">
+      <p class="eyebrow">Editorial philosophy</p>
+      <h2 class="mt-3 font-serif text-2xl text-ink sm:text-3xl">Careful claims. Visible limits.</h2>
+      <p class="mt-4 max-w-2xl font-serif leading-7 text-muted">
+        Evidence should be attributable, interpretation should be recognizable as interpretation,
+        and uncertainty should not disappear for the sake of a sharper headline. Corrections matter
+        when the record changes. Sponsorship, if introduced, should be disclosed and kept distinct
+        from editorial judgement.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-x-6 gap-y-3 font-mono text-xs uppercase tracking-wider">
+        <a class="text-amber underline" href="/editorial-policy">Editorial policy →</a>
+        <a class="text-amber underline" href="/corrections">Corrections policy →</a>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="grid gap-8 border-t border-border pt-8 md:grid-cols-[minmax(0,1fr)_minmax(18rem,0.65fr)] md:items-start"
+    aria-labelledby="vision-title"
+  >
+    <div>
+      <p class="eyebrow">Long-term vision</p>
+      <h2 id="vision-title" class="mt-3 font-serif text-2xl text-ink sm:text-3xl">
+        Build a more useful public record over time.
+      </h2>
+    </div>
+    <div class="max-w-3xl">
+      <p class="font-serif leading-7 text-muted">
+        The ambition is a durable, navigable body of evidence-led research: work that can be traced
+        back to sources, revisited as facts change, and compared across time. Broader coverage and
+        deeper tools are future possibilities, dependent on source quality, review capacity, and
+        responsible publication. They are not presented as current services.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-5 font-mono text-xs uppercase tracking-wider">
+        <a class="text-amber underline" href="/intelligence">Explore the archive →</a>
+        <a class="text-amber underline" href="/vault">Open the Data Vault →</a>
+        <a class="text-amber underline" href="/contact">Contact</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
