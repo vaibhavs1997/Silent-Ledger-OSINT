@@ -19,6 +19,8 @@ Both themes and all four widths were inspected; no threshold was weakened. An ar
 
 ## Existing functional layout coverage
 
-E2E source checks both themes, no overflow at all four viewports, map selection and unselected state, keyboard navigation, zoom/pan/reset, and no external map-service requests. Chart tests compare all chart marks with source observations, check selected-period labels and axis math, ensure percent unit labeling and zero-based bar geometry. Full candidate CI has not run, so the snapshot update is prepared but not accepted.
+E2E source checks both themes, no overflow at all four viewports, map selection and unselected state, keyboard navigation, zoom/pan/reset, and no external map-service requests. Chart tests compare all chart marks with source observations, check selected-period labels and axis math, ensure percent unit labeling and zero-based bar geometry. The merged candidate’s full Ubuntu workflow passed three consecutive attempts on main SHA `0e9014c7aa6cf3e69ba3da5c24370250de52bd26` in [run #89](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48742155446). Each attempt passed `test:visual`.
 
-**Status: PARTIAL.** Candidate visual CI must pass, including unaffected page and consent baselines, before visual acceptance.
+GitHub Actions did not attach screenshots to run #89. The committed actual/expected baseline inventory is available in `tests/e2e/visual-baselines/`; the screenshots embedded in the [mobile](https://pagespeed.web.dev/analysis/https-www-silentledger-co-in/o7zenu98zhtrtszoc32bgn?form_factor=mobile) and [desktop](https://pagespeed.web.dev/analysis/https-www-silentledger-co-in/o7zenu98zhtrtszoc32bgn?form_factor=desktop) PageSpeed reports are from the live homepage and are not per-viewport/theme regression screenshots.
+
+**Status: PASS for the configured CI screenshot suite; PARTIAL for fresh manual production visual review.** No visual threshold was weakened. Overall Phase A remains NO-GO due to nonvisual blockers recorded in `PHASE_A_COMPLETION_REPORT.md`.

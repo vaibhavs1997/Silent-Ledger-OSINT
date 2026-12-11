@@ -1,7 +1,7 @@
 # Website Crawl Report
 
 **Target:** `https://www.silentledger.co.in/`
-**Method:** Read-only HTTP GET crawl combining sitemap index/child sitemap, static repository route inventory, internal anchors, and category/query variants. A prior crawl observed 60 request URLs including canonical/trailing-slash and query variants. The current execution environment cannot resolve the production hostname; live-browser rechecks are therefore explicitly not claimed.
+**Method:** Prior read-only HTTP GET crawl combining sitemap index/child sitemap, static repository route inventory, internal anchors, and category/query variants. A prior crawl observed 60 request URLs including canonical/trailing-slash and query variants. On 2026-12-11, production was rechecked in Chrome; system DNS still prevented a fresh shell-based status/metadata crawl. Thus this is a mixed-date report, not a complete fresh live crawl.
 
 ## Summary
 
@@ -13,6 +13,7 @@
 | External link reachability | Medium | Untested; 64 external links were found but not probed. |
 | Production browser console and dynamic interactions | Medium | Untested by the HTTP crawler. See E2E suite and CI gate. |
 | Search/design-system crawler policy | Low | `robots.txt` disallows `/search` and `/design-system`; these are still routable for users. Their exclusion from crawling is not the same as access control. |
+| Fresh live crawl coverage | Medium | Live Chrome confirmed robots and sitemap documents plus homepage, map interactions and an unknown-route branded not-found view; all-route HTTP status, metadata and redirect checks were not available. |
 | Legal and restricted content | High | No public content leak observed in crawled pages. Full direct-route enumeration of unpublished records is pending final E2E/CI confirmation. |
 
 ## Robots, feeds, and sitemap
@@ -62,6 +63,14 @@ Repository-generated route families also include `/categories/{slug}`, `/tags/{t
 - The visual crawl parser treated `alt=""` on the decorative emblem as missing alt; that is a parser false positive, not a missing-alt defect.
 - CSS-referenced font requests and all 64 external hyperlinks were not independently availability-checked in this crawl.
 
+## Fresh live recheck (2026-12-11)
+
+- `https://www.silentledger.co.in/robots.txt` displayed valid directives in Chrome: `Allow: /`, `Disallow: /search`, `Disallow: /design-system`, and sitemap URL `/sitemap-index.xml`.
+- `/sitemap-index.xml` displayed XML naming `/sitemap-0.xml`; the child sitemap displayed 18 URLs: home, About, archive, category index and four category slugs, contact, intelligence, newsletter, research, signals, vault index and four vault records.
+- `/sitemap.xml` displayed the branded not-found page. This URL is not the one advertised by robots.txt; the advertised sitemap index works.
+- Production homepage loaded in Chrome. Its dark theme, navigation/footer, map and validated indicator were visually inspected. The unknown route loaded the branded “Signal not found” view. Browser tooling here did not expose HTTP response codes, response headers or browser console logs, so no 404/status/header value is asserted from these views.
+- The map started with no selected country; zoom, drag-pan and reset worked. Selecting India highlighted the India region and displayed the available 2025 World Bank CPI observation. This is a spot check, not full route/asset crawling.
+
 ## Explicitly unverified
 
-Live console errors, production security headers, all external-link status codes, Lighthouse scores, interactive browser behavior on production, and exhaustive unpublished-slug access checks require network/browser/CI validation. Do not interpret HTTP success or robots rules as proof of access control.
+**Still unverified:** fresh HTTP status/redirect and title/description/canonical checks for all routes; external-link and asset reachability; browser console errors; raw production security headers; per-route mobile behavior; all unpublished-slug access; and comprehensive interaction checks outside the sampled homepage/map. The earlier GET crawl remains useful historical evidence, but it is not a substitute for these live checks. Do not interpret sitemap inclusion or robots rules as proof of access control.
