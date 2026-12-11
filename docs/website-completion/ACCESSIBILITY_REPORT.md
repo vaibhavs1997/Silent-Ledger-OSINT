@@ -1,6 +1,6 @@
 # Accessibility Report
 
-**Status: PARTIAL — Medium finding.** Source inspection and existing test definitions cover keyboard, semantic and responsive behavior; no completed assistive-technology review or final Ubuntu run is available.
+**Status: PARTIAL — Medium finding.** The final merged commit passed three consecutive Ubuntu CI attempts. Lighthouse scores 97 on mobile and desktop because it reports insufficient foreground/background contrast. Manual screen-reader and full WCAG 2.2 AA review remain incomplete.
 
 ## Verified in source / defined in E2E tests
 
@@ -14,10 +14,12 @@
 
 ## Untested
 
+- Lighthouse contrast failure is unresolved; inspect the flagged element in Lighthouse before changing styles.
 - WCAG 2.2 AA manual keyboard and screen-reader evaluation, including chart SVG announcements.
 - Automated axe or equivalent audit (no dedicated scanner found in inspected CI workflow).
-- Production contrast/focus evaluation across all routes.
-- Full consent acceptance, rejection, dismissal, withdrawal and network-request audit in Ubuntu browser CI.
-- Lighthouse Accessibility score.
+- Production contrast/focus evaluation across all routes and themes.
+- Lighthouse marks 10 additional items for manual review. Automated contrast finding must be triaged; the audit detail was not accessible in this session.
+- Full consent acceptance, rejection, dismissal, withdrawal and network-request behavior is covered by CI tests, but production request traces were not captured during this closure.
+- Lighthouse Accessibility: 97 mobile and desktop (contrast issue).
 
 No accessibility threshold was lowered; no unrelated UI was modified.

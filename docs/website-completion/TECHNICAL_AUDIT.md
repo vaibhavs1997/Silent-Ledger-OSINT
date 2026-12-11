@@ -1,17 +1,18 @@
 # Technical Audit
 
-**Base:** `e7e01ac4d242962945dd7dce686c73eb066cfca9`
-**Branch:** `feat/phase-a-technical-stabilization`
+**Reviewed main commit:** `0e9014c7aa6cf3e69ba3da5c24370250de52bd26` (PR #19 merge)
+**PR #19 feature head:** `342ec9fc0a70c27b1ab5a4a12119783151be0ee8`
 
 ## Safeguards and merge history
 
 | Finding | Severity | Evidence |
 |---|---|---|
-| `main` has no protection/ruleset | High | Branch-protection endpoint returned 404; repository rulesets query returned empty. No repository setting changed. |
-| Auto-merge disabled | Low | Repository metadata `allow_auto_merge=false`. |
-| Required review and CI enforcement absent | High | No branch ruleset/protection was present. Audited merge PRs had no submitted reviews. |
+| `main` has no protection/ruleset | High | Authenticated GitHub Settings > Branches page showed only the Add ruleset / Add classic protection actions and no configured rules. No repository setting changed. |
+| Auto-merge disabled | Low | Earlier repository metadata showed `allow_auto_merge=false`; it was not enabled by this closure. |
+| Required review and CI enforcement absent | High | No branch rule/ruleset is configured, so required review and CI enforcement are not enforced at repository level. |
 | Prior merges proceeded while validation failed | High | PR #10 Astro check failed; PR #17 and #18 visual tests failed. Observed main merge CI runs for #11–#18 also failed. GitHub identifies the repository owner as merger; intent/authorization cannot be inferred. |
 | Intervention needed | High | Administrator should require PRs, at least one independent approval and full `Quality validation`, require up-to-date branches, prevent force-push/deletion, and keep auto-merge off. |
+| Dependabot alerts disabled | High | Authenticated GitHub Security > Dependabot alerts reports “Dependabot alerts are disabled.” No setting was changed. |
 
 ## Local check results
 
@@ -24,7 +25,7 @@
 | Astro sync/check/build | BLOCKED by Windows Application Control | Policy blocks `@bruits/satteri-win32-arm64-msvc/satteri_napi.win32-arm64-msvc.node`. No bypass was attempted. |
 | Vitest | BLOCKED locally | Vite `UNRESOLVED_ENTRY` for existing `vitest.config.ts` in this Windows installation. |
 | Formatting | FAIL (pre-existing files) | `npm run format:check` flags 19 existing files across unrelated config/pages/style/test code. No broad formatting changes applied. |
-| Online dependency audit | NOT RUN | DNS request to `registry.npmjs.org` failed. |
+| Online dependency audit | BLOCKED | DNS request to `registry.npmjs.org` failed. Cached offline audit is not a fresh vulnerability check. GitHub Dependabot alert inventory is unavailable while alerts are disabled. |
 
 ## Source and behavior review
 
@@ -35,7 +36,7 @@
 
 ## Production security and vulnerability posture
 
-Production security headers could not be inspected because the current environment could not resolve the target hostname. Do not assume CSP/HSTS/referrer/clickjacking controls are present. Registry-backed vulnerability checks are similarly unverified; offline audit returned zero findings in cached metadata.
+Production Lighthouse Best Practices scored 100 and did not report a security-audit failure, but raw response header values could not be retrieved because the current shell cannot resolve the production hostname. Do not infer the exact CSP/HSTS/referrer/clickjacking header values from the Lighthouse score. Registry-backed dependency checks remain unverified; the offline audit returned zero findings in cached metadata, and GitHub Dependabot alerts are disabled.
 
 ## Exact Windows native compiler restriction
 
