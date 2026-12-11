@@ -287,5 +287,5 @@ await writeFile(output, JSON.stringify(result, null, 2));
 console.log(
   `Production crawl: ${routes.length} sitemap routes, ${targetChecks.length} internal links/assets, ${externalChecks.length} external links, ${errors.length} findings.`,
 );
-console.log(`Security headers missing: ${headers.missing.join(', ') || 'none'}`);
+console.log(`Security headers missing: ${result.securityHeaders.missing.join(', ') || 'none'}`);
 if (sitemapStatus !== 200 || robotsStatus !== 200 || errors.length) process.exitCode = 1;
