@@ -337,7 +337,7 @@ test('research page follows the shared shell and responsive layout in both theme
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     themeSurfaces.push(
       await emptyLayout
-        .locator('div')
+        .locator('[role="status"]')
         .evaluate((element) => getComputedStyle(element).backgroundColor),
     );
 
