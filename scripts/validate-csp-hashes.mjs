@@ -11,7 +11,16 @@ if (!policy) {
   throw new Error('vercel.json must define a Content-Security-Policy header.');
 }
 
-const allowedSources = new Set(policy.split(/\s+/));
+const scriptSources = policy
+  .split(';')
+  .map((directive) => directive.trim())
+  .find((directive) => directive.startsWith('script-src '));
+
+if (!scriptSources) {
+  throw new Error('Content-Security-Policy must define a script-src directive.');
+}
+
+const allowedSources = new Set(scriptSources.split(/\s+/).slice(1));
 const htmlFiles = [];
 
 async function collectHtmlFiles(directory) {
