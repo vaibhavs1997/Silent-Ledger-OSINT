@@ -316,6 +316,54 @@ test('existing public routes remain available', async ({ page }) => {
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex,follow');
 });
 
+test('research page follows the shared shell and responsive layout in both themes', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('silent-ledger-theme', 'dark');
+    localStorage.setItem('silent-ledger-ga4-consent-v1', 'accepted');
+  });
+  await page.goto('/research');
+  await expect(page.getByRole('heading', { name: 'Research Dossiers', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Published dossiers', level: 2 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Publication standard', level: 2 })).toBeVisible();
+
+  const emptyLayout = page.locator('[data-research-empty-layout]');
+  const themeSurfaces: string[] = [];
+  for (const theme of ['dark', 'light']) {
+    if ((await page.locator('html').getAttribute('data-theme')) !== theme) {
+      await page.locator('[data-theme-toggle]').first().click();
+    }
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
+    themeSurfaces.push(
+      await emptyLayout
+        .locator('aside')
+        .evaluate((element) => getComputedStyle(element).backgroundColor),
+    );
+
+    for (const width of [375, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const metrics = await page.evaluate(() => {
+        const header = document.querySelector('[data-research-header]')!.getBoundingClientRect();
+        const library = document.querySelector('[data-research-library]')!.getBoundingClientRect();
+        const layout = document.querySelector('[data-research-empty-layout]');
+        return {
+          documentWidth: document.documentElement.scrollWidth,
+          headerLeft: header.left,
+          libraryLeft: library.left,
+          columns: layout ? getComputedStyle(layout).gridTemplateColumns.split(' ').length : 0,
+        };
+      });
+      expect(metrics.documentWidth).toBe(width);
+      expect(metrics.headerLeft).toBe(metrics.libraryLeft);
+      if (await emptyLayout.count()) {
+        expect(metrics.columns).toBe(width >= 1024 ? 2 : 1);
+      }
+    }
+  }
+  expect(themeSurfaces[0]).not.toBe(themeSurfaces[1]);
+});
+
 test('About page covers the editorial mission and stays within the homepage shell', async ({
   page,
 }) => {

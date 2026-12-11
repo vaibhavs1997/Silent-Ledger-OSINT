@@ -1,7 +1,8 @@
 ---
-import ContentPage from '../components/ContentPage.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import EmptyState from '../components/EmptyState.astro';
 import ResearchDossierCard from '../components/ResearchDossierCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import { getPublishedContent } from '../lib/content';
 import { getContentUrl } from '../lib/content-utils';
 
@@ -10,34 +11,69 @@ const dossiers = (await getPublishedContent()).filter(
 );
 ---
 
-<ContentPage
-  title="Research Dossiers"
+<BaseLayout
+  title="Research Dossiers · Silent Ledger OSINT"
   description="In-depth research will be listed here after evidence review and editorial completion."
-  eyebrow="Research"
   breadcrumbs={[{ label: 'Research dossiers' }]}
 >
-  {
-    dossiers.length ? (
-      <div class="space-y-4">
-        {dossiers.map(({ data, slug }) => (
-          <ResearchDossierCard
-            title={data.title}
-            summary={data.executiveSummary ?? data.summary}
-            href={getContentUrl(data.contentType, slug)}
-            {...(data.modifiedDate ? { updated: data.modifiedDate } : {})}
+  <header class="mb-10 border-b border-border pb-8" data-research-header>
+    <p class="eyebrow">Independent research</p>
+    <h1 class="display-title mt-4 text-ink">Research Dossiers</h1>
+    <p class="mt-4 max-w-3xl font-serif text-lg leading-8 text-muted">
+      In-depth research will be listed here after evidence review and editorial completion.
+    </p>
+  </header>
+
+  <section aria-labelledby="published-dossiers" data-research-library>
+    <SectionHeading title="Published dossiers" />
+    {
+      dossiers.length ? (
+        <>
+          <div class="space-y-4">
+            {dossiers.map(({ data, slug }) => (
+              <ResearchDossierCard
+                title={data.title}
+                summary={data.executiveSummary ?? data.summary}
+                href={getContentUrl(data.contentType, slug)}
+                {...(data.modifiedDate ? { updated: data.modifiedDate } : {})}
+              />
+            ))}
+          </div>
+          <section class="mt-12 border-t border-border pt-8" aria-labelledby="publication-standard">
+            <p class="eyebrow">Editorial commitment</p>
+            <h2 id="publication-standard" class="mt-3 font-serif text-2xl text-ink">
+              Publication standard
+            </h2>
+            <p class="mt-3 max-w-3xl font-serif leading-7 text-muted">
+              Any future dossier will identify its scope, evidence base, limitations, and
+              publication date. No paid research product is currently available.
+            </p>
+          </section>
+        </>
+      ) : (
+        <div
+          class="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(18rem,0.65fr)]"
+          data-research-empty-layout
+        >
+          <EmptyState
+            title="No dossiers published"
+            message="No completed research dossiers are available. Paid reports and membership access are not offered."
           />
-        ))}
-      </div>
-    ) : (
-      <EmptyState
-        title="No dossiers published"
-        message="No completed research dossiers are available. Paid reports and membership access are not offered."
-      />
-    )
-  }
-  <h2>Publication standard</h2>
-  <p>
-    Any future dossier will identify its scope, evidence base, limitations, and publication date. No
-    paid research product is currently available.
-  </p>
-</ContentPage>
+          <aside
+            class="border border-border bg-surface p-5 sm:p-6"
+            aria-labelledby="publication-standard"
+          >
+            <p class="eyebrow">Editorial commitment</p>
+            <h2 id="publication-standard" class="mt-3 font-serif text-2xl text-ink">
+              Publication standard
+            </h2>
+            <p class="mt-3 font-serif leading-7 text-muted">
+              Any future dossier will identify its scope, evidence base, limitations, and
+              publication date. No paid research product is currently available.
+            </p>
+          </aside>
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>
