@@ -78,9 +78,11 @@ test('homepage audit screenshots at supported viewport widths and both themes', 
   for (const theme of ['dark', 'light']) {
     await page.setViewportSize({ width: 375, height: 900 });
     await page.goto('/');
-    if ((await page.locator('html').getAttribute('data-theme')) !== theme) {
-      await page.locator('[data-theme-toggle]').first().click();
-    }
+    await page.evaluate((initialTheme) => {
+      localStorage.setItem('silent-ledger-theme', initialTheme);
+      localStorage.setItem('silent-ledger-ga4-consent-v1', 'denied');
+    }, theme);
+    await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     for (const width of [375, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
@@ -117,7 +119,7 @@ test('keyboard-only navigation reaches map, charts, theme and consent controls',
   await historyFilter.focus();
   await historyFilter.selectOption({ label: 'Last 10 observations' });
   await expect(
-    page.locator('[data-economic-chart]').first().locator('[data-chart-series]'),
+    page.locator('[data-economic-chart]').first().locator('[data-chart-series]:visible'),
   ).toHaveAttribute('data-window', '10');
 
   const consent = page.locator('[data-analytics-banner]');

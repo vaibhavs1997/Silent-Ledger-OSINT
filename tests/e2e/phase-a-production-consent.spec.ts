@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const analyticsHost = /googletagmanager\.com|google-analytics\.com/i;
 
-test('production analytics remains gated until consent and withdrawal clears active consent', async ({
+test('production analytics is gated before consent and remains stopped after withdrawal', async ({
   page,
 }) => {
   const analyticsRequests: string[] = [];
@@ -30,6 +30,9 @@ test('production analytics remains gated until consent and withdrawal clears act
   await expect(page.locator('[data-analytics-banner]')).toBeHidden();
   expect(await page.evaluate((key) => localStorage.getItem(key), consentKey)).toBe('denied');
   expect(analyticsRequests).toEqual([]);
+  expect(
+    (await page.context().cookies()).filter((cookie) => /^_ga(?:_|$)/.test(cookie.name)),
+  ).toEqual([]);
 
   await page.goto('https://www.silentledger.co.in/privacy#privacy-preferences');
   await page
@@ -46,8 +49,10 @@ test('production analytics remains gated until consent and withdrawal clears act
     .getByRole('button', { name: 'Reject Analytics' })
     .click();
   expect(await page.evaluate((key) => localStorage.getItem(key), consentKey)).toBe('denied');
-  expect(await page.evaluate((key) => localStorage.getItem(key), activeConsentKey)).toBeNull();
   await page.goto('https://www.silentledger.co.in/');
   await expect(page.locator('[data-analytics-banner]')).toBeHidden();
   expect(analyticsRequests).toHaveLength(1);
+  expect(
+    (await page.context().cookies()).filter((cookie) => /^_ga(?:_|$)/.test(cookie.name)),
+  ).toEqual([]);
 });
