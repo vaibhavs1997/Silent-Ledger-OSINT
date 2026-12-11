@@ -2,6 +2,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { chromium } from '@playwright/test';
 
 const origin = new URL(process.env.PHASE_A_ORIGIN ?? 'https://www.silentledger.co.in');
+const expectedCanonicalOrigin = new URL(process.env.PHASE_A_CANONICAL_ORIGIN ?? origin.origin)
+  .origin;
 const output =
   process.env.PHASE_A_CRAWL_OUTPUT ?? 'test-results/phase-a-audit/production-crawl.json';
 const checkedAt = new Date().toISOString();
@@ -68,12 +70,27 @@ const indexResponse = await request(new URL('/sitemap-index.xml', origin));
 const childUrls = urls(await indexResponse.text());
 const sitemapUrls = [];
 for (const childUrl of childUrls) {
-  const response = await request(childUrl);
-  if (!response.ok) errors.push({ type: 'sitemap', url: childUrl, status: response.status });
+  const child = new URL(childUrl);
+  const checkedChildUrl =
+    child.origin === expectedCanonicalOrigin && origin.origin !== expectedCanonicalOrigin
+      ? new URL(`${child.pathname}${child.search}`, origin)
+      : child;
+  const response = await request(checkedChildUrl);
+  if (!response.ok)
+    errors.push({ type: 'sitemap', url: checkedChildUrl.href, status: response.status });
   sitemapUrls.push(...urls(await response.text()));
 }
 
-const routeUrls = [...new Set(sitemapUrls)];
+const routeUrls = [
+  ...new Set(
+    sitemapUrls.map((value) => {
+      const url = new URL(value);
+      if (url.origin === expectedCanonicalOrigin && origin.origin !== expectedCanonicalOrigin)
+        return new URL(`${url.pathname}${url.search}`, origin).href;
+      return url.href;
+    }),
+  ),
+];
 const inspectedRoutes = new Set();
 for (let routeIndex = 0; routeIndex < routeUrls.length; routeIndex += 1) {
   const routeUrl = routeUrls[routeIndex];
@@ -154,7 +171,7 @@ for (let routeIndex = 0; routeIndex < routeUrls.length; routeIndex += 1) {
         });
       if (
         response.ok &&
-        (!record.canonical || new URL(record.canonical, origin).origin !== origin.origin)
+        (!record.canonical || new URL(record.canonical, origin).origin !== expectedCanonicalOrigin)
       )
         errors.push({ type: 'canonical', url: routeUrl, canonical: record.canonical });
     }
