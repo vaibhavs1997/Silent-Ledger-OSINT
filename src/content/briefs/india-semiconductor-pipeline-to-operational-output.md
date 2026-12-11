@@ -27,7 +27,7 @@ sources:
     sourceType: primary
     license: "Live government information page; accessed 2026-12-09. It separately lists approvals, facility milestones, and production status. Specific reuse terms for dynamic content were not shown; this draft uses factual status statements only and reproduces no graphics."
   - id: meity-semicon-status-2026-11
-    title: "Semicon India Programme: Government update on approved projects and production milestones"
+    title: "Union Minister Ashwini Vaishnaw Launches Semicon 2.0 Web Application Portal and Announces 12 Approved Applicants under Electronics Components Manufacturing Scheme"
     publisher: "Press Information Bureau, Ministry of Electronics and Information Technology, Government of India"
     url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333716&lang=2&reg=48"
     accessedAt: 2026-12-11
