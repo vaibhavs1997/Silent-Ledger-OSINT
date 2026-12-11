@@ -74,7 +74,11 @@ for (const childUrl of childUrls) {
 }
 
 const routeUrls = [...new Set(sitemapUrls)];
-for (const routeUrl of routeUrls) {
+const inspectedRoutes = new Set();
+for (let routeIndex = 0; routeIndex < routeUrls.length; routeIndex += 1) {
+  const routeUrl = routeUrls[routeIndex];
+  if (inspectedRoutes.has(routeUrl)) continue;
+  inspectedRoutes.add(routeUrl);
   try {
     const response = await request(routeUrl);
     const contentType = response.headers.get('content-type') ?? '';
@@ -106,7 +110,15 @@ for (const routeUrl of routeUrls) {
         if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:'))
           continue;
         const url = new URL(href, finalUrl);
-        if (url.origin === origin.origin) localTargets.add(url.href.split('#')[0]);
+        if (url.origin === origin.origin) {
+          const targetUrl = url.href.split('#')[0];
+          localTargets.add(targetUrl);
+          if (
+            !/\.[a-z\d]{2,8}$/i.test(url.pathname) &&
+            !routeUrls.includes(targetUrl)
+          )
+            routeUrls.push(targetUrl);
+        }
         else if (url.protocol === 'http:' || url.protocol === 'https:') externalLinks.add(url.href);
         record.links.push(url.href);
       }
