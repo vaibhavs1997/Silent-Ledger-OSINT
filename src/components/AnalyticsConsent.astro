@@ -146,7 +146,7 @@ const isBanner = mode === 'banner';
         if (choice !== 'accepted' && choice !== 'denied') return;
         try {
           localStorage.setItem(consentKey, choice);
-          if (active) localStorage.setItem(activeConsentKey, 'true');
+          if (active && choice === 'accepted') localStorage.setItem(activeConsentKey, 'true');
           else localStorage.removeItem(activeConsentKey);
         } catch {
           updateFeedback(null);

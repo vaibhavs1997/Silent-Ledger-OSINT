@@ -99,7 +99,12 @@ const csvHref = `data:text/csv;charset=utf-8,period,value,retrievedAt%0A${encode
             unit={indicator.unit}
             label={indicator.name}
           />
-          <div class="mt-6 overflow-x-auto">
+          <div
+            class="mt-6 overflow-x-auto"
+            role="region"
+            aria-label={`Observation history for ${indicator.name}`}
+            tabindex="0"
+          >
             <table
               class="w-full min-w-[34rem] border-collapse text-left text-sm"
               data-observation-table

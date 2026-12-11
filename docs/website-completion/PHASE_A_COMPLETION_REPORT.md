@@ -1,61 +1,77 @@
 # Phase A Completion Report
 
-**Decision: NO-GO — technical CI is stable, but launch acceptance remains incomplete.**
+**Decision: NO-GO.** Application validation is passing on the current candidate, but Phase A still has outstanding production security, repository safeguard, and manual screen-reader findings.
 
-**Production candidate:** `main` at merge commit `0e9014c7aa6cf3e69ba3da5c24370250de52bd26` (PR #19, merged 2026-12-11 08:08 UTC). The feature head `342ec9fc0a70c27b1ab5a4a12119783151be0ee8` is the merged parent. No Phase B work, integration activation, article release, additional merge, or deployment promotion was performed by this closure review.
+## Candidate and CI
 
-## Acceptance summary
+- Latest main used as the PR base: `128e356dd3cd29bfff32af2e7cc9781bef42500e`.
+- Current reviewed candidate: `14dbffccc1db9923c8ed274e334dd9c156ea7674` (`codex/phase-a-blocker-resolution`).
+- Draft PR #21: [Phase A blocker resolution](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/21). It remains unmerged; no auto-merge was enabled.
+- Full Ubuntu CI run #100 passed on the candidate SHA: [workflow run](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48757273091).
+- The run passed npm and Python dependency audits, typecheck, Astro check, lint, formatting, Vitest, Python tests, production build, E2E, GA4 readiness, visual regression, production crawl, and Lighthouse capture.
+- npm audit reported 0 vulnerabilities. `pip-audit` reported no known vulnerabilities.
+- The earlier three-consecutive-run stability gate on merged main SHA `0e9014c7aa6cf3e69ba3da5c24370250de52bd26` remains historical evidence; no application code changed after candidate SHA `14dbffc` for this report update.
 
-| Gate | Result | Evidence / outstanding work |
-|---|---|---|
-| PR #19 merge status | PASS | GitHub reports PR #19 closed and merged; merge SHA `0e9014c7aa6cf3e69ba3da5c24370250de52bd26`. |
-| Three consecutive full Ubuntu CI runs on final SHA | PASS | Run #89 attempts 1, 2 and 3 all completed successfully on the same SHA; see CI evidence below. |
-| Full live route crawl | PARTIAL | Current browser rechecked `robots.txt`, both sitemap documents, production homepage behavior, and one unknown route; shell DNS prevents a fresh status/metadata crawl across every URL and linked asset. Prior 60-URL crawl remains historical evidence, not a fresh full crawl. |
-| Homepage Lighthouse | PARTIAL | Mobile and desktop PageSpeed reports are available. Accessibility is 97 due to an unresolved contrast audit. Performance/Best Practices/SEO are 100 for both; real-user data is unavailable. |
-| Manual accessibility | PARTIAL | Keyboard operated map zoom/pan/reset and country selection. No screen-reader/WCAG 2.2 AA audit. Lighthouse still flags contrast and 10 manual items. |
-| Dependency vulnerability refresh | BLOCKED | Local online npm audit cannot resolve `registry.npmjs.org`; GitHub Dependabot alerts are disabled, so the repository has no fresh alert inventory. |
-| Production response headers | PARTIAL | Lighthouse Best Practices is 100 and its security audits show no reported failures; raw production header values could not be fetched in this environment. |
-| Map interaction / chart accuracy | PASS for sampled production behavior; data accuracy confirmed by configured CI | No default country highlight; India selection highlights its map region and shows the approved 2025 World Bank observation. Zoom, pan and reset worked. CI validated chart marks, source observations, axes and filters. |
-| Repository safeguards | FAIL / stakeholder action | GitHub settings show no branch protection rules or rulesets. Dependabot alerts are disabled. Enable appropriate protections and review vulnerability-alert settings manually. Auto-merge was not enabled. |
-| Windows native checks | BLOCKED by policy | Windows Application Control blocks the Astro `satteri` ARM64 native binding; no bypass attempted. Ubuntu CI supplies typecheck/build evidence. |
+## Contrast and accessibility
 
-## Ubuntu CI evidence
+The contrast finding in the fresh Lighthouse reports is from the **currently deployed production site**, which Lighthouse audits independently of this unmerged candidate. The failing light-theme accent is `#8d6b2f` on ivory/surface backgrounds (ratios 3.89:1 and 4.26:1 for the examples Lighthouse flagged; 4.5:1 is required for these text sizes). Both production Lighthouse form factors scored Accessibility 97 and report the same contrast failure.
 
-The GitHub Actions workflow is [Quality validation run #89](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48742155446), on final main SHA `0e9014c7aa6cf3e69ba3da5c24370250de52bd26`:
+The candidate has already corrected the light-theme muted-gold token in `src/styles/global.css` from `#8d6b2f` to `#7b5d24`. Its axe Playwright suite passed in CI for both dark and light themes across all configured public routes (including the Data Vault records). No threshold or rule was weakened. This candidate-level result is the validation of the fix; production Lighthouse will continue reporting the old deployed color until an authorized merge and deployment. Dark-theme brand colors are unchanged.
 
-| Run attempt | Started (UTC) | Result |
-|---|---:|---|
-| 1 | 2026-12-11 08:08:15 | PASS |
-| 2 | 2026-12-11 08:12:13 | PASS |
-| 3 | 2026-12-11 08:14:29 | PASS |
+Automated keyboard checks passed for the homepage skip link, map country selection, chart history control, and consent control. E2E also passed homepage layout/screenshot checks at 375, 768, 1024, and 1440 pixels in both themes. **A human screen-reader session was not completed**, so screen-reader and full manual WCAG review remain open.
 
-All three consecutive attempts ran the same single `validate` job. Attempt 3 reports successful `npm ci`, Python dependency installation, Astro sync, typecheck, Astro check, lint, formatting, Vitest, Python tests, Playwright installation, production build, E2E, GA4 readiness and visual regression. No GitHub Actions screenshot artifacts were attached to run #89; the repository baselines are in `tests/e2e/visual-baselines/`. No CI thresholds were changed for this review.
+## Fresh production crawl
 
-## Live checks, screenshots, and route evidence
+GitHub Actions ran the production crawler from Ubuntu at `2026-12-11T09:48:47Z`. The crawler consumed the advertised sitemap, followed linked public HTML routes, and checked response metadata, internal links/assets, external links, browser errors, consent-time requests, `robots.txt`, RSS, the sitemap and a known-absent route.
 
-- [Mobile PageSpeed/Lighthouse report](https://pagespeed.web.dev/analysis/https-www-silentledger-co-in/o7zenu98zhtrtszoc32bgn?form_factor=mobile): Performance 100, Accessibility 97, Best Practices 100, SEO 100. FCP 1.4s, LCP 1.4s, TBT 0ms, CLS 0.019, Speed Index 1.8s. Lighthouse 13.7.0, emulated Moto G Power. Real-user field data: No Data.
-- [Desktop PageSpeed/Lighthouse report](https://pagespeed.web.dev/analysis/https-www-silentledger-co-in/o7zenu98zhtrtszoc32bgn?form_factor=desktop): Performance 100, Accessibility 97, Best Practices 100, SEO 100. FCP 0.3s, LCP 0.3s, TBT 0ms, CLS 0.023, Speed Index 0.7s. Lighthouse 13.7.0, emulated desktop. Real-user field data: No Data.
-- PageSpeed embeds the rendered final-page screenshots. The CI run has no downloadable screenshot artifact. Existing page/theme/viewport baseline files (including all eight homepage cases and the About page cases) are linked from the visual report.
-- Live `robots.txt` returned its text in Chrome: allows `/`, disallows `/search` and `/design-system`, and names `/sitemap-index.xml`.
-- Live `/sitemap-index.xml` and `/sitemap-0.xml` displayed valid XML. The child sitemap lists 18 URLs (home, About, archive, categories and four category routes, contact, intelligence, newsletter, research, signals, vault and four vault records). Sitemap exclusions for legal/feed routes remain noted in the crawl report.
-- Direct `/sitemap.xml` displayed the site’s not-found page. It is not the advertised sitemap URL; the URL advertised in robots.txt works.
-- A direct nonexistent page displayed the branded “Signal not found” content. Browser access does not expose the HTTP response status here, so this is not counted as a fresh HTTP 404 verification.
-- The homepage map began without a selected/highlighted country. Zoom, drag-pan and reset worked; choosing India highlighted India, and the details panel showed “India consumer price inflation 2.4% · 2025 · World Bank.” The map’s Kashmir overlay remains represented as India per the approved product direction. CI tests cover chart observation values, historical periods, axis scale/unit and zero-based bars.
-- Production was reachable through Chrome and PageSpeed, but system DNS prevented shell-based requests. Full fresh route-by-route status, title/meta/canonical, redirects, links/assets, console errors, direct unpublished-route access, raw security headers and all-route responsive behavior are not claimed.
+- 45 discovered public routes returned HTTP 200; no redirects were observed. All 45 had a title, meta description and canonical URL.
+- 35 internal links/assets were checked; all returned successful responses. No browser console errors were recorded.
+- `robots.txt` and RSS returned 200; the tested unknown route returned 404.
+- No analytics network requests were observed before consent in the crawl browser. Production consent acceptance, rejection, dismissal and withdrawal tests passed in the production-consent E2E suite; GA4 was not activated.
+- The 10 external links returned 3 HTTP 200s, 4 HTTP 401s and 3 HTTP 404s to the automated HEAD requests. These are not treated as confirmed dead links: Unsplash, the Baltic Exchange and Google Analytics help URLs were independently found accessible through browser/search retrieval, while the direct checker was met with access challenges or unsupported HEAD responses. This is a crawler limitation; retain as a manual follow-up rather than changing unrelated content.
+- The public crawl did not enumerate unpublished slugs. Existing route and build tests ensure unpublished/restricted entries are not published in public route inventories; no restricted content was released.
 
-## Remaining blockers and severity
+## Lighthouse and browser artifacts
 
-| Severity | Finding | Required closure |
-|---|---|---|
-| High | `main` has no branch protection/rulesets; required independent approval and required CI enforcement are absent. | Repository administrator must configure branch protections/rulesets, approval requirements, required CI checks, up-to-date branches, and force-push/deletion controls. |
-| High | GitHub Dependabot alerts are disabled; fresh online npm advisory lookup was blocked by DNS. | Repository administrator should review/enable vulnerability monitoring; rerun registry-backed audit from a network-enabled environment and record findings. |
-| Medium | Lighthouse flags insufficient foreground/background contrast in both form factors (Accessibility 97). | Identify the flagged element(s), verify contrast against WCAG target, fix in a reviewed change, and rerun Lighthouse. |
-| Medium | Full fresh live crawl and direct raw-header verification were unavailable from this environment. | Re-run an HTTP-based crawl/security-header audit from a network-enabled Ubuntu runner and inspect every sitemap, route family, asset and link. |
-| Medium | Screen-reader and full manual accessibility checks remain outstanding; Lighthouse lists 10 manual audits. | Complete keyboard/screen-reader and WCAG 2.2 AA review across representative routes and themes. |
-| Low | PageSpeed shows estimated image-delivery savings (mobile report) / 264 KiB (desktop report) and small render-blocking/layout-shift opportunities. | Review optimization opportunities without compromising local asset provenance or visual quality. |
+Production Lighthouse run #100 (dark default theme; production URL) recorded:
+
+| Form factor | Performance | Accessibility | Best Practices | SEO | Agentic Browsing |
+| ----------- | ----------: | ------------: | -------------: | --: | ---------------: |
+| Desktop     |         100 |            97 |             96 | 100 |              100 |
+| Mobile      |         100 |            97 |             96 | 100 |              100 |
+
+The Lighthouse Accessibility score is below 100 because production still serves the old contrast token. Candidate axe accessibility results passed both themes, and the CI visual suite passed the tested viewport/theme matrix. Download the [run #100 audit artifacts](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48757273091/artifacts/16507073752) for Lighthouse HTML/JSON, crawl JSON and browser reports. The repository’s visual snapshots are under `tests/e2e/visual-baselines/`.
+
+## Production response headers
+
+The live homepage returned `Strict-Transport-Security: max-age=63072000`. The response did not include these six headers:
+
+- `Content-Security-Policy`
+- `X-Content-Type-Options`
+- `X-Frame-Options`
+- `Referrer-Policy`
+- `Permissions-Policy`
+- `Cross-Origin-Opener-Policy`
+
+No header policy was changed as part of this candidate. Platform/repository owners should review and configure missing headers without breaking the static site or existing functionality.
+
+## Repository safeguards
+
+Read-only review of repository settings found no branch rulesets or classic branch-protection rules. Dependabot alerts and security updates are off, and there is no repository Dependabot configuration. The GitHub integration did not have administrator permission to read the branch-protection REST endpoint; the repository settings UI showed no configured rules. An administrator must configure protected-branch requirements (including review approval and required CI) and decide/enable vulnerability alerts and updates. No safeguards were changed, no auto-merge was enabled, and no PR was merged.
+
+## Remaining findings
+
+| Severity | Finding                                                                                               | Closure required                                                                                                        |
+| -------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| High     | Main has no branch rulesets/classic protections; Dependabot alerts and security updates are disabled. | Repository administrator configures branch review and required CI protections, plus approved dependency-alert settings. |
+| High     | Six production security headers are absent.                                                           | Platform owner reviews and configures an appropriate production header policy.                                          |
+| Medium   | Production still fails contrast checks because the unmerged candidate color fix is not deployed.      | Review and merge PR #21 only with explicit approval; confirm production Lighthouse after deployment.                    |
+| Medium   | Manual screen-reader validation is incomplete.                                                        | Complete a human screen-reader and WCAG review across representative routes/themes.                                     |
+| Low      | Some external host HEAD requests returned access-challenge/unsupported responses.                     | Manually verify external references when reviewing affected content; no automated result was treated as a dead link.    |
+| Low      | Direct Windows Astro build is unavailable under the existing native compiler restriction.             | No bypass attempted; Ubuntu CI supplies the successful build evidence.                                                  |
 
 ## Safeguards and final decision
 
-PR #19 is merged; this report does not authorize another merge. No auto-merge or branch setting was changed. Dependabot alerts were not enabled during this audit. Publication/legal holds and inactive GA4, newsletter, advertising, payment, and provider integrations remain untouched. No unapproved article was released.
+Legal and publication holds remain in force. No unapproved articles were published; no new provider, GA4, newsletter, advertising or payment integration was activated. PR #21 remains a draft and has not been merged.
 
-**Final assessment: NO-GO for declaring Phase A complete or launch-stable.** The three-run CI gate is satisfied, but the unresolved branch protections, disabled vulnerability alerts, Lighthouse contrast failure, and incomplete fresh live crawl/manual accessibility work prevent acceptance. Do not begin Phase B until those findings are resolved and a new approval is provided.
+**Final assessment: NO-GO for Phase A closure and launch readiness.** Candidate CI and automated accessibility validation pass, and the light-theme contrast correction is present in the unmerged candidate. Production still serves the failing token, six security headers are absent, repository protections and Dependabot require administrator action, and manual screen-reader review is outstanding. Stop at Phase A; do not merge or begin Phase B without explicit approval.

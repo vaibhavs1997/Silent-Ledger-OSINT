@@ -21,7 +21,11 @@ jobs:
         with:
           python-version: '3.x'
       - run: npm ci
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=low
       - run: pip install -r scripts/requirements.txt
+      - name: Audit Python dependencies
+        run: pip install pip-audit && pip-audit -r scripts/requirements.txt
       - run: npx astro sync
       - run: npm run typecheck
       - run: npm run astro:check
@@ -34,3 +38,21 @@ jobs:
       - run: npm run test:e2e
       - run: npm run test:ga4-readiness
       - run: npm run test:visual
+      - name: Crawl production routes, links, assets, metadata and headers
+        run: node scripts/phase-a-production-crawl.mjs
+      - name: Capture Lighthouse reports for production
+        run: |
+          mkdir -p test-results/phase-a-audit/lighthouse
+          npx --yes lighthouse@13.7.0 https://www.silentledger.co.in/ --chrome-path="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" --chrome-flags="--headless --no-sandbox" --preset=desktop --output=json,html --output-path=test-results/phase-a-audit/lighthouse/desktop
+          npx --yes lighthouse@13.7.0 https://www.silentledger.co.in/ --chrome-path="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" --chrome-flags="--headless --no-sandbox" --output=json,html --output-path=test-results/phase-a-audit/lighthouse/mobile
+      - name: Save audit and visual artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase-a-validation-${{ github.sha }}
+          path: |
+            test-results/phase-a-audit
+            test-results/phase-a-accessibility
+            test-results/phase-a-screenshots
+            playwright-report
+          if-no-files-found: ignore

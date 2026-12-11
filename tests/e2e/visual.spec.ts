@@ -110,6 +110,13 @@ for (const [route, name] of routes) {
         }, theme);
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.goto(route);
+        await page.evaluate(async () => {
+          const images = [...document.images];
+          images.forEach((image) => {
+            image.loading = 'eager';
+          });
+          await Promise.all(images.map((image) => image.decode()));
+        });
         await page.evaluate(() => document.fonts.ready);
         await page.evaluate(
           () =>
@@ -117,7 +124,6 @@ for (const [route, name] of routes) {
               requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
             ),
         );
-        await page.waitForTimeout(250);
         await expect(page).toHaveScreenshot(`${name}-${theme}-${width}.png`, {
           fullPage: true,
           animations: 'disabled',
