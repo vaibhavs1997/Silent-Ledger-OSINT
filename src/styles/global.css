@@ -54,7 +54,7 @@
 :root[data-theme='light'] {
   --color-obsidian: #e7e5dc;
   --color-slate: #f1efe7;
-  --color-muted-gold: #8d6b2f;
+  --color-muted-gold: #7b5d24;
   --color-ivory: #101419;
   --color-steel: #526171;
   --color-surface: #f1efe7;
@@ -188,6 +188,9 @@ select {
     --tw-prose-headings: var(--color-ivory);
     --tw-prose-links: var(--color-muted-gold);
     --tw-prose-bold: var(--color-ivory);
+    --tw-prose-code: var(--color-ivory);
+    --tw-prose-pre-code: var(--color-ivory);
+    --tw-prose-pre-bg: var(--color-surface);
     --tw-prose-counters: var(--color-steel);
     --tw-prose-bullets: var(--color-muted-gold);
     --tw-prose-quotes: var(--color-ivory);

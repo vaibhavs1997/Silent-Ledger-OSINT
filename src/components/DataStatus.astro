@@ -14,7 +14,7 @@ const labels = {
 };
 ---
 
-<aside class="border-l-2 border-amber bg-surface px-5 py-4" role="status">
+<div class="border-l-2 border-amber bg-surface px-5 py-4" role="status">
   <p class="font-mono text-xs uppercase tracking-wider text-amber">{labels[status]}</p>
   {
     status === 'unavailable' ? (
@@ -26,4 +26,4 @@ const labels = {
       </p>
     )
   }
-</aside>
+</div>

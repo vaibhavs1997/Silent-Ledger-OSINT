@@ -1,0 +1,648 @@
+{
+  "checkedAt": "2026-12-11T08:39:12.4400872Z",
+  "origin": "https://www.silentledger.co.in",
+  "robots": "User-agent: *\nAllow: /\nDisallow: /search\nDisallow: /design-system\nSitemap: https://www.silentledger.co.in/sitemap-index.xml\n",
+  "sitemapUrlCount": 31,
+  "sitemapRoutes": [
+    "/",
+    "/about/",
+    "/archive/",
+    "/categories/",
+    "/categories/geopolitics-strategy/",
+    "/categories/global-economy-trade/",
+    "/categories/india-south-asia/",
+    "/categories/technology-strategic-resources/",
+    "/contact/",
+    "/intelligence/",
+    "/newsletter/",
+    "/research/",
+    "/signals/",
+    "/vault/",
+    "/vault/baltic-dry-index/",
+    "/vault/global-food-price-index/",
+    "/vault/india-consumer-price-inflation/",
+    "/vault/us-treasury-marketable-average-rate/",
+    "/corrections/",
+    "/disclaimer/",
+    "/editorial-policy/",
+    "/methodology/",
+    "/privacy/",
+    "/terms/",
+    "/design-system/",
+    "/search/",
+    "/robots.txt",
+    "/rss.xml",
+    "/sitemap-index.xml",
+    "/sitemap-0.xml",
+    "/__phase_a_not_found_check__"
+  ],
+  "routes": [
+    {
+      "url": "https://www.silentledger.co.in/disclaimer/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/disclaimer/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/corrections/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/corrections/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/privacy/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/privacy/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/robots.txt",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/robots.txt",
+      "contentType": "text/plain; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/terms/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/terms/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/editorial-policy/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/editorial-policy/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/methodology/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/methodology/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/design-system/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/design-system/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/search/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/search/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/sitemap.xml",
+      "status": 404,
+      "finalUrl": "https://www.silentledger.co.in/sitemap.xml",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/rss.xml",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/rss.xml",
+      "contentType": "application/xml",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/sitemap-0.xml",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/sitemap-0.xml",
+      "contentType": "application/xml",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/sitemap-index.xml",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/sitemap-index.xml",
+      "contentType": "application/xml",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/__phase_a_not_found_check__",
+      "status": 404,
+      "finalUrl": "https://www.silentledger.co.in/__phase_a_not_found_check__",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/archive/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/archive/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/about/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/about/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/categories/geopolitics-strategy/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/categories/geopolitics-strategy/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/categories/global-economy-trade/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/categories/global-economy-trade/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/categories/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/categories/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/categories/technology-strategic-resources/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/categories/technology-strategic-resources/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/categories/india-south-asia/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/categories/india-south-asia/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/contact/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/contact/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/signals/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/signals/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/newsletter/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/newsletter/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/intelligence/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/intelligence/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/research/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/research/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/vault/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/vault/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/vault/baltic-dry-index/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/vault/baltic-dry-index/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/vault/global-food-price-index/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/vault/global-food-price-index/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/vault/india-consumer-price-inflation/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/vault/india-consumer-price-inflation/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    },
+    {
+      "url": "https://www.silentledger.co.in/vault/us-treasury-marketable-average-rate/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/vault/us-treasury-marketable-average-rate/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null
+    }
+  ],
+  "metadata": [
+    {
+      "url": "https://www.silentledger.co.in/disclaimer/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/disclaimer/",
+      "title": "Disclaimer · Silent Ledger OSINT",
+      "description": "Important limitations on the use of Silent Ledger OSINT content and demonstration data.",
+      "canonical": "https://www.silentledger.co.in/disclaimer/",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/corrections/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/corrections/",
+      "title": "Corrections Policy · Silent Ledger OSINT",
+      "description": "How material errors in published Silent Ledger research are intended to be handled.",
+      "canonical": "https://www.silentledger.co.in/corrections/",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/privacy/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/privacy/",
+      "title": "Privacy Policy · Silent Ledger OSINT",
+      "description": "Draft privacy information for the Silent Ledger public website; pending stakeholder approval.",
+      "canonical": "https://www.silentledger.co.in/privacy/",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/terms/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/terms/",
+      "title": "Terms of Use · Silent Ledger OSINT",
+      "description": "Terms governing use of publicly available Silent Ledger OSINT website content.",
+      "canonical": "https://www.silentledger.co.in/terms/",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/editorial-policy/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/editorial-policy/",
+      "title": "Editorial Policy · Silent Ledger OSINT",
+      "description": "Editorial standards for sourcing, independence, uncertainty, and public research.",
+      "canonical": "https://www.silentledger.co.in/editorial-policy/",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/methodology/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/methodology/",
+      "title": "Research Methodology · Silent Ledger OSINT",
+      "description": "How Silent Ledger intends to source, assess, and present open-source research.",
+      "canonical": "https://www.silentledger.co.in/methodology/",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/design-system/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/design-system/",
+      "title": "Design System · Silent Ledger OSINT",
+      "description": "Internal design-system reference for Silent Ledger.",
+      "canonical": "https://www.silentledger.co.in/design-system/",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/search/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/search/",
+      "title": "Search · Silent Ledger OSINT",
+      "description": "Search published Silent Ledger research.",
+      "canonical": "https://www.silentledger.co.in/search/",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/sitemap.xml",
+      "status": 404,
+      "finalUrl": "https://www.silentledger.co.in/sitemap.xml",
+      "title": "Signal Not Found · Silent Ledger OSINT",
+      "description": "The requested Silent Ledger page does not exist or is no longer published.",
+      "canonical": "https://www.silentledger.co.in/404/",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/__phase_a_not_found_check__",
+      "status": 404,
+      "finalUrl": "https://www.silentledger.co.in/__phase_a_not_found_check__",
+      "title": "Signal Not Found · Silent Ledger OSINT",
+      "description": "The requested Silent Ledger page does not exist or is no longer published.",
+      "canonical": "https://www.silentledger.co.in/404/",
+      "robots": "noindex,follow",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/archive/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/archive/",
+      "title": "Intelligence Archive · Silent Ledger OSINT",
+      "description": "Browse the archive of published, source-reviewed Silent Ledger intelligence.",
+      "canonical": "https://www.silentledger.co.in/archive/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/about/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/about/",
+      "title": "About Silent Ledger | Independent Public Research",
+      "description": "Learn about Silent Ledger’s mission, research areas, methodology, editorial philosophy, and public research tools.",
+      "canonical": "https://www.silentledger.co.in/about/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/categories/geopolitics-strategy/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/categories/geopolitics-strategy/",
+      "title": "Geopolitics &amp; Strategy · Silent Ledger OSINT",
+      "description": "Statecraft, strategic competition, and shifts in international alignment.",
+      "canonical": "https://www.silentledger.co.in/categories/geopolitics-strategy/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/categories/global-economy-trade/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/categories/global-economy-trade/",
+      "title": "Global Economy &amp; Trade · Silent Ledger OSINT",
+      "description": "Trade, industrial policy, capital flows, and the global economic system.",
+      "canonical": "https://www.silentledger.co.in/categories/global-economy-trade/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/categories/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/categories/",
+      "title": "Categories · Silent Ledger OSINT",
+      "description": "Explore Silent Ledger research by its four initial intelligence categories.",
+      "canonical": "https://www.silentledger.co.in/categories/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/categories/technology-strategic-resources/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/categories/technology-strategic-resources/",
+      "title": "Technology &amp; Strategic Resources · Silent Ledger OSINT",
+      "description": "Critical technologies, supply chains, and resources with strategic importance.",
+      "canonical": "https://www.silentledger.co.in/categories/technology-strategic-resources/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/categories/india-south-asia/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/categories/india-south-asia/",
+      "title": "India &amp; South Asia · Silent Ledger OSINT",
+      "description": "Political, economic, and strategic developments across India and South Asia.",
+      "canonical": "https://www.silentledger.co.in/categories/india-south-asia/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/",
+      "title": "The Briefing · Silent Ledger OSINT",
+      "description": "The Silent Ledger briefing: independent analysis of geopolitical and economic systems, published when evidence is ready.",
+      "canonical": "https://www.silentledger.co.in/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/contact/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/contact/",
+      "title": "Contact · Silent Ledger OSINT",
+      "description": "Contact information for Silent Ledger OSINT.",
+      "canonical": "https://www.silentledger.co.in/contact/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/signals/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/signals/",
+      "title": "Emerging Signals · Silent Ledger OSINT",
+      "description": "Early-stage observations published only after evidence review and editorial approval.",
+      "canonical": "https://www.silentledger.co.in/signals/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/newsletter/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/newsletter/",
+      "title": "Newsletter · Silent Ledger OSINT",
+      "description": "Newsletter status and information about future research digests from Silent Ledger.",
+      "canonical": "https://www.silentledger.co.in/newsletter/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/intelligence/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/intelligence/",
+      "title": "Intelligence · Silent Ledger OSINT",
+      "description": "Source-reviewed public intelligence briefs from Silent Ledger.",
+      "canonical": "https://www.silentledger.co.in/intelligence/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/research/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/research/",
+      "title": "Research Dossiers · Silent Ledger OSINT",
+      "description": "In-depth research will be listed here after evidence review and editorial completion.",
+      "canonical": "https://www.silentledger.co.in/research/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/vault/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/vault/",
+      "title": "Data Vault · Silent Ledger OSINT",
+      "description": "Verified, source-linked economic indicators with historical observations and explicit freshness states.",
+      "canonical": "https://www.silentledger.co.in/vault/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/vault/baltic-dry-index/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/vault/baltic-dry-index/",
+      "title": "Baltic Dry Index · Data Vault",
+      "description": "Baltic Exchange benchmark withheld because public redistribution requires a licence.",
+      "canonical": "https://www.silentledger.co.in/vault/baltic-dry-index/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/vault/global-food-price-index/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/vault/global-food-price-index/",
+      "title": "Global Food Price Index · Data Vault",
+      "description": "FAO benchmark under licensing review; no observations are displayed until redistribution permission is confirmed.",
+      "canonical": "https://www.silentledger.co.in/vault/global-food-price-index/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/vault/india-consumer-price-inflation/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/vault/india-consumer-price-inflation/",
+      "title": "India consumer price inflation · Data Vault",
+      "description": "Annual percentage change in consumer prices for India.",
+      "canonical": "https://www.silentledger.co.in/vault/india-consumer-price-inflation/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    },
+    {
+      "url": "https://www.silentledger.co.in/vault/us-treasury-marketable-average-rate/",
+      "status": 200,
+      "finalUrl": "https://www.silentledger.co.in/vault/us-treasury-marketable-average-rate/",
+      "title": "U.S. Treasury marketable debt average rate · Data Vault",
+      "description": "Average interest rate reported for total marketable U.S. Treasury securities.",
+      "canonical": "https://www.silentledger.co.in/vault/us-treasury-marketable-average-rate/",
+      "robots": "",
+      "h1Count": 0,
+      "canonicalCount": 1
+    }
+  ],
+  "securityHeaders": {
+    "Permissions-Policy": null,
+    "Content-Security-Policy-Report-Only": null,
+    "Strict-Transport-Security": "max-age=63072000",
+    "X-Frame-Options": null,
+    "Content-Security-Policy": null,
+    "Referrer-Policy": null,
+    "Cross-Origin-Opener-Policy": null,
+    "X-Content-Type-Options": null
+  },
+  "uniqueLinksChecked": 72,
+  "externalLinkResults": [
+    {
+      "url": "https://unsplash.com/photos/aerial-view-of-a-city-skyline-at-dusk-3mdHgIGJdrM",
+      "status": 403,
+      "finalUrl": "https://unsplash.com/photos/aerial-view-of-a-city-skyline-at-dusk-3mdHgIGJdrM",
+      "error": null
+    },
+    {
+      "url": "https://unsplash.com/photos/silicon-wafer-with-iridescent-microchip-grid-qOx9KsvpqcM",
+      "status": 403,
+      "finalUrl": "https://unsplash.com/photos/silicon-wafer-with-iridescent-microchip-grid-qOx9KsvpqcM",
+      "error": null
+    },
+    {
+      "url": "https://unsplash.com/photos/a-city-with-tall-buildings-nq5fsoTxwnw",
+      "status": 403,
+      "finalUrl": "https://unsplash.com/photos/a-city-with-tall-buildings-nq5fsoTxwnw",
+      "error": null
+    },
+    {
+      "url": "https://unsplash.com/photos/nighttime-view-of-a-brightly-lit-cargo-port-WntMSebuWBo",
+      "status": 403,
+      "finalUrl": "https://unsplash.com/photos/nighttime-view-of-a-brightly-lit-cargo-port-WntMSebuWBo",
+      "error": null
+    },
+    {
+      "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+      "status": 403,
+      "finalUrl": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+      "error": null
+    },
+    {
+      "url": "https://www.balticexchange.com/en/data-services/methodology/market-data.html",
+      "status": 200,
+      "finalUrl": "https://www.balticexchange.com/en/data-services/methodology/market-data.html",
+      "error": null
+    },
+    {
+      "url": "https://support.google.com/analytics/answer/11397207",
+      "status": 200,
+      "finalUrl": "https://support.google.com/analytics/answer/11397207",
+      "error": null
+    },
+    {
+      "url": "https://support.google.com/analytics/answer/11593727",
+      "status": 200,
+      "finalUrl": "https://support.google.com/analytics/answer/11593727",
+      "error": null
+    },
+    {
+      "url": "https://fiscaldata.treasury.gov/datasets/average-interest-rates-treasury-securities/",
+      "status": 200,
+      "finalUrl": "https://fiscaldata.treasury.gov/datasets/average-interest-rates-treasury-securities/",
+      "error": null
+    },
+    {
+      "url": "https://www.fao.org/prices/en",
+      "status": 200,
+      "finalUrl": "https://www.fao.org/prices/en",
+      "error": null
+    }
+  ]
+}

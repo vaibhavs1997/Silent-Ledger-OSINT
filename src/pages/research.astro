@@ -59,7 +59,7 @@ const dossiers = (await getPublishedContent()).filter(
             title="No dossiers published"
             message="No completed research dossiers are available. Paid reports and membership access are not offered."
           />
-          <aside
+          <div
             class="border border-border bg-surface p-5 sm:p-6"
             aria-labelledby="publication-standard"
           >
@@ -71,7 +71,7 @@ const dossiers = (await getPublishedContent()).filter(
               Any future dossier will identify its scope, evidence base, limitations, and
               publication date. No paid research product is currently available.
             </p>
-          </aside>
+          </div>
         </div>
       )
     }

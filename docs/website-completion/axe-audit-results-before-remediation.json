@@ -1,0 +1,1753 @@
+[
+  {
+    "route": "/",
+    "theme": "dark",
+    "status": 200,
+    "title": "The Briefing · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "help": "Aside should not be contained in another landmark",
+        "nodes": [
+          {
+            "target": [".border-l-2"],
+            "html": "<aside class=\"border-l-2 border-amber pl-5\">",
+            "summary": "Fix any of the following:\n  The null landmark is contained in another landmark."
+          },
+          {
+            "target": [".p-6"],
+            "html": "<aside class=\"border border-border bg-surface p-6 md:p-8\">",
+            "summary": "Fix any of the following:\n  The null landmark is contained in another landmark."
+          }
+        ]
+      }
+    ],
+    "passes": 48,
+    "incomplete": 3
+  },
+  {
+    "route": "/about/",
+    "theme": "dark",
+    "status": 200,
+    "title": "About Silent Ledger | Independent Public Research",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 2
+  },
+  {
+    "route": "/archive/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Intelligence Archive · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/categories/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Categories · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/categories/geopolitics-strategy/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Geopolitics & Strategy · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/categories/global-economy-trade/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Global Economy & Trade · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/categories/india-south-asia/",
+    "theme": "dark",
+    "status": 200,
+    "title": "India & South Asia · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/categories/technology-strategic-resources/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Technology & Strategic Resources · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/contact/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Contact · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/intelligence/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Intelligence · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/newsletter/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Newsletter · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "help": "Aside should not be contained in another landmark",
+        "nodes": [
+          {
+            "target": ["aside"],
+            "html": "<aside class=\"border border-border bg-surface p-6 md:p-8\">",
+            "summary": "Fix any of the following:\n  The null landmark is contained in another landmark."
+          }
+        ]
+      }
+    ],
+    "passes": 46,
+    "incomplete": 1
+  },
+  {
+    "route": "/research/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Research Dossiers · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "help": "Aside should not be contained in another landmark",
+        "nodes": [
+          {
+            "target": ["aside"],
+            "html": "<aside class=\"border border-border bg-surface p-5 sm:p-6\" aria-labelledby=\"publication-standard\">",
+            "summary": "Fix any of the following:\n  The complementary landmark is contained in another landmark."
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/signals/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Emerging Signals · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 3
+  },
+  {
+    "route": "/vault/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Data Vault · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/vault/baltic-dry-index/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Baltic Dry Index · Data Vault",
+    "violations": [
+      {
+        "id": "aria-allowed-role",
+        "impact": "minor",
+        "help": "ARIA role should be appropriate for the element",
+        "nodes": [
+          {
+            "target": ["aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\"><p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Unavailable</p><p class=\"mt-2 font-serif leading-7 text-ink\">No redistribution licence or permission is available for this project.</p></aside>",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          }
+        ]
+      }
+    ],
+    "passes": 44,
+    "incomplete": 1
+  },
+  {
+    "route": "/vault/global-food-price-index/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Global Food Price Index · Data Vault",
+    "violations": [
+      {
+        "id": "aria-allowed-role",
+        "impact": "minor",
+        "help": "ARIA role should be appropriate for the element",
+        "nodes": [
+          {
+            "target": ["aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\"><p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Unavailable</p><p class=\"mt-2 font-serif leading-7 text-ink\">Dataset-level commercial and redistribution terms have not been approved.</p></aside>",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          }
+        ]
+      }
+    ],
+    "passes": 44,
+    "incomplete": 1
+  },
+  {
+    "route": "/vault/india-consumer-price-inflation/",
+    "theme": "dark",
+    "status": 200,
+    "title": "India consumer price inflation · Data Vault",
+    "violations": [
+      {
+        "id": "aria-allowed-role",
+        "impact": "minor",
+        "help": "ARIA role should be appropriate for the element",
+        "nodes": [
+          {
+            "target": ["aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\">",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          }
+        ]
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "help": "Scrollable region must have keyboard access",
+        "nodes": [
+          {
+            "target": [".overflow-x-auto"],
+            "html": "<div class=\"mt-6 overflow-x-auto\">",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          }
+        ]
+      }
+    ],
+    "passes": 52,
+    "incomplete": 1
+  },
+  {
+    "route": "/vault/us-treasury-marketable-average-rate/",
+    "theme": "dark",
+    "status": 200,
+    "title": "U.S. Treasury marketable debt average rate · Data Vault",
+    "violations": [
+      {
+        "id": "aria-allowed-role",
+        "impact": "minor",
+        "help": "ARIA role should be appropriate for the element",
+        "nodes": [
+          {
+            "target": ["aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\">",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          }
+        ]
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "help": "Scrollable region must have keyboard access",
+        "nodes": [
+          {
+            "target": [".overflow-x-auto"],
+            "html": "<div class=\"mt-6 overflow-x-auto\">",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          }
+        ]
+      }
+    ],
+    "passes": 52,
+    "incomplete": 1
+  },
+  {
+    "route": "/corrections/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Corrections Policy · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/design-system/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Design System · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "aria-allowed-role",
+        "impact": "minor",
+        "help": "ARIA role should be appropriate for the element",
+        "nodes": [
+          {
+            "target": [".p-5.editorial-card:nth-child(1) > aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\"><p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Verified snapshot</p><p class=\"mt-2 font-serif leading-7 text-ink\">Latest period: . Retrieved . This is periodically refreshed data, not real-time.</p></aside>",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          },
+          {
+            "target": [".p-5.editorial-card:nth-child(2) > aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\"><p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Stale snapshot</p><p class=\"mt-2 font-serif leading-7 text-ink\">Latest period: . Retrieved . This is periodically refreshed data, not real-time.</p></aside>",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          },
+          {
+            "target": [".p-5.editorial-card:nth-child(3) > aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\"><p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Unavailable</p><p class=\"mt-2 font-serif leading-7 text-ink\">No approved observation is available.</p></aside>",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          }
+        ]
+      }
+    ],
+    "passes": 43,
+    "incomplete": 1
+  },
+  {
+    "route": "/disclaimer/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Disclaimer · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/editorial-policy/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Editorial Policy · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 43,
+    "incomplete": 1
+  },
+  {
+    "route": "/methodology/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Research Methodology · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/privacy/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Privacy Policy · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": ["p:nth-child(4) > code:nth-child(1)"],
+            "html": "<code>silent-ledger-ga4-consent-v1</code>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.04 (foreground color: #111827, background color: #101419, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["p:nth-child(4) > code:nth-child(2)"],
+            "html": "<code>_ga</code>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.04 (foreground color: #111827, background color: #101419, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["code:nth-child(3)"],
+            "html": "<code>_ga_*</code>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.04 (foreground color: #111827, background color: #101419, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["p:nth-child(6) > code:nth-child(1)"],
+            "html": "<code>silent-ledger-theme</code>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.04 (foreground color: #111827, background color: #101419, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["p:nth-child(6) > code:nth-child(2)"],
+            "html": "<code>silent-ledger-ga4-consent-v1</code>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.04 (foreground color: #111827, background color: #101419, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["p:nth-child(8) > code"],
+            "html": "<code>/fonts/</code>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 1.04 (foreground color: #111827, background color: #101419, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 43,
+    "incomplete": 1
+  },
+  {
+    "route": "/terms/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Terms of Use · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/search/",
+    "theme": "dark",
+    "status": 200,
+    "title": "Search · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 47,
+    "incomplete": 1
+  },
+  {
+    "route": "/404-audit-probe/",
+    "theme": "dark",
+    "status": 404,
+    "title": "Signal Not Found · Silent Ledger OSINT",
+    "violations": [],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/",
+    "theme": "light",
+    "status": 200,
+    "title": "The Briefing · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".mb-12 > div > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Independent strategic intelligence</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".border-l-2 > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Public research desk</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-4.mb-5.items-end > div:nth-child(1) > .eyebrow"],
+            "html": "<p class=\"eyebrow\" data-astro-cid-viufvnwr=\"\">Geographic index</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["label[for=\"map-country\"]"],
+            "html": "<label for=\"map-country\" class=\"eyebrow\" data-astro-cid-viufvnwr=\"\">Select a country</label>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["a[href=\"/vault/global-food-price-index\"]"],
+            "html": "<a href=\"/vault/global-food-price-index\" class=\"mt-3 inline-block font-mono text-[10px] uppercase tracking-wider text-amber underline\">Provenance and status</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["a[href=\"/vault/baltic-dry-index\"]"],
+            "html": "<a href=\"/vault/baltic-dry-index\" class=\"mt-3 inline-block font-mono text-[10px] uppercase tracking-wider text-amber underline\">Provenance and status</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".mt-5.inline-block[href$=\"vault\"]"],
+            "html": "<a class=\"mt-5 inline-block font-mono text-xs uppercase tracking-wider text-amber underline\" href=\"/vault\">Browse the full Data Vault</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".mt-4.inline-block[href$=\"intelligence\"]"],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs text-amber hover:text-ink\" href=\"/intelligence\">Browse intelligence</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".hover\\:text-ink.text-xs[href$=\"categories\"]"],
+            "html": "<a class=\"font-mono text-xs text-amber hover:text-ink\" href=\"/categories\">All categories</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".overflow-hidden:nth-child(1) > .sm\\:p-5.p-4 > .tracking-wider.uppercase.text-\\[10px\\]"
+            ],
+            "html": "<p class=\"font-mono text-[10px] uppercase tracking-wider text-amber\">0 published items</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".overflow-hidden:nth-child(2) > .sm\\:p-5.p-4 > .tracking-wider.uppercase.text-\\[10px\\]"
+            ],
+            "html": "<p class=\"font-mono text-[10px] uppercase tracking-wider text-amber\">0 published items</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".overflow-hidden:nth-child(3) > .sm\\:p-5.p-4 > .tracking-wider.uppercase.text-\\[10px\\]"
+            ],
+            "html": "<p class=\"font-mono text-[10px] uppercase tracking-wider text-amber\">0 published items</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".overflow-hidden:nth-child(4) > .sm\\:p-5.p-4 > .tracking-wider.uppercase.text-\\[10px\\]"
+            ],
+            "html": "<p class=\"font-mono text-[10px] uppercase tracking-wider text-amber\">0 published items</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".pb-3.mb-5.items-end > .hover\\:text-ink.text-xs[href$=\"intelligence\"]"],
+            "html": "<a class=\"font-mono text-xs text-amber hover:text-ink\" href=\"/intelligence\">All intelligence</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".mt-4.inline-block[href$=\"methodology\"]"],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs text-amber hover:text-ink\" href=\"/methodology\">Read the methodology</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".pb-3.mb-5.items-end > .hover\\:text-ink.text-xs[href$=\"research\"]"],
+            "html": "<a class=\"font-mono text-xs text-amber hover:text-ink\" href=\"/research\">Research desk</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".mt-4.inline-block[href$=\"research\"]"],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs text-amber hover:text-ink\" href=\"/research\">About research dossiers</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".hover\\:text-ink.text-xs[href$=\"signals\"]"],
+            "html": "<a class=\"font-mono text-xs text-amber hover:text-ink\" href=\"/signals\">Signal archive</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".pb-3.mb-5.items-end > .hover\\:text-ink.text-xs[href$=\"methodology\"]"],
+            "html": "<a class=\"font-mono text-xs text-amber hover:text-ink\" href=\"/methodology\">Read the methodology</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".tracking-\\[0\\.2em\\].uppercase.text-xs"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.2em] text-amber\">Newsletter</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["a[href$=\"newsletter\"]"],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs text-amber hover:text-ink\" href=\"/newsletter\">Newsletter status</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .font-bold.items-center[href=\"/\"] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".analytics-consent-banner__copy > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Privacy choice</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "help": "Aside should not be contained in another landmark",
+        "nodes": [
+          {
+            "target": [".border-l-2"],
+            "html": "<aside class=\"border-l-2 border-amber pl-5\">",
+            "summary": "Fix any of the following:\n  The null landmark is contained in another landmark."
+          },
+          {
+            "target": [".p-6"],
+            "html": "<aside class=\"border border-border bg-surface p-6 md:p-8\">",
+            "summary": "Fix any of the following:\n  The null landmark is contained in another landmark."
+          }
+        ]
+      }
+    ],
+    "passes": 48,
+    "incomplete": 3
+  },
+  {
+    "route": "/about/",
+    "theme": "light",
+    "status": 200,
+    "title": "About Silent Ledger | Independent Public Research",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".pb-7 > .eyebrow"],
+            "html": "<p class=\"eyebrow\">About · Independent strategic intelligence</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["article:nth-child(1) > .text-xl"],
+            "html": "<h2 class=\"font-serif text-xl text-amber\">Our Purpose</h2>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["article:nth-child(2) > .text-xl"],
+            "html": "<h2 class=\"font-serif text-xl text-amber\">Our Mission</h2>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 15.0pt (20px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".items-end > div > .eyebrow"],
+            "html": "<p class=\"eyebrow\">What we cover</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".uppercase.tracking-wider[href$=\"categories\"]"],
+            "html": "<a class=\"font-mono text-xs uppercase tracking-wider text-amber underline\" href=\"/categories\">Browse categories →</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["section[aria-labelledby=\"method-title\"] > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Method</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["li:nth-child(1) > .text-xs.font-mono.text-amber"],
+            "html": "<p class=\"font-mono text-xs text-amber\">01</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["li:nth-child(2) > .text-xs.font-mono.text-amber"],
+            "html": "<p class=\"font-mono text-xs text-amber\">02</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["li:nth-child(3) > .text-xs.font-mono.text-amber"],
+            "html": "<p class=\"font-mono text-xs text-amber\">03</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["li:nth-child(4) > .text-xs.font-mono.text-amber"],
+            "html": "<p class=\"font-mono text-xs text-amber\">04</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".mt-5"],
+            "html": "<a class=\"mt-5 inline-block font-mono text-xs uppercase tracking-wider text-amber underline\" href=\"/methodology\">Read the research methodology →</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["div[aria-labelledby=\"ecosystem-title\"] > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Platform ecosystem</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["div[aria-labelledby=\"audience-title\"] > .eyebrow"],
+            "html": "<p class=\"eyebrow\">For readers</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["div[aria-labelledby=\"editorial-title\"] > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Editorial philosophy</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".underline.text-amber[href$=\"editorial-policy\"]"],
+            "html": "<a class=\"text-amber underline\" href=\"/editorial-policy\">Editorial policy →</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".underline.text-amber[href$=\"corrections\"]"],
+            "html": "<a class=\"text-amber underline\" href=\"/corrections\">Corrections policy →</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["div[aria-labelledby=\"vision-title\"] > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Long-term vision</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".underline.text-amber[href$=\"intelligence\"]"],
+            "html": "<a class=\"text-amber underline\" href=\"/intelligence\">Explore the archive →</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".underline.text-amber[href$=\"vault\"]"],
+            "html": "<a class=\"text-amber underline\" href=\"/vault\">Open the Data Vault →</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".underline.text-amber[href$=\"contact\"]"],
+            "html": "<a class=\"text-amber underline\" href=\"/contact\">Contact</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .font-bold.tracking-\\[0\\.2em\\].gap-3 > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 2
+  },
+  {
+    "route": "/archive/",
+    "theme": "light",
+    "status": 200,
+    "title": "Intelligence Archive · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Chronological record</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".inline-block"],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs text-amber hover:text-ink\" href=\"/methodology\">Read the methodology</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .font-bold.gap-3.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/categories/",
+    "theme": "light",
+    "status": 200,
+    "title": "Categories · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Research taxonomy</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .font-bold.gap-3.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/categories/geopolitics-strategy/",
+    "theme": "light",
+    "status": 200,
+    "title": "Geopolitics & Strategy · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Intelligence category</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".inline-block"],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs text-amber hover:text-ink\" href=\"/intelligence\">View all intelligence</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .font-bold.gap-3.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/categories/global-economy-trade/",
+    "theme": "light",
+    "status": 200,
+    "title": "Global Economy & Trade · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Intelligence category</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".inline-block"],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs text-amber hover:text-ink\" href=\"/intelligence\">View all intelligence</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .font-bold.gap-3.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/categories/india-south-asia/",
+    "theme": "light",
+    "status": 200,
+    "title": "India & South Asia · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Intelligence category</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".inline-block"],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs text-amber hover:text-ink\" href=\"/intelligence\">View all intelligence</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .font-bold.gap-3.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/categories/technology-strategic-resources/",
+    "theme": "light",
+    "status": 200,
+    "title": "Technology & Strategic Resources · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Intelligence category</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".inline-block"],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs text-amber hover:text-ink\" href=\"/intelligence\">View all intelligence</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .font-bold.gap-3.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/contact/",
+    "theme": "light",
+    "status": 200,
+    "title": "Contact · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".uppercase"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Contact</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .gap-3.font-bold.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".eyebrow"],
+            "html": "<p class=\"eyebrow\">Privacy choice</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/intelligence/",
+    "theme": "light",
+    "status": 200,
+    "title": "Intelligence · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Public research</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".inline-block"],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs text-amber hover:text-ink\" href=\"/categories\">Browse categories</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .font-bold.gap-3.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/newsletter/",
+    "theme": "light",
+    "status": 200,
+    "title": "Newsletter · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Audience updates</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".inline-block"],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs text-amber hover:text-ink\" href=\"/newsletter\">Newsletter status</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .gap-3.font-bold.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "help": "Aside should not be contained in another landmark",
+        "nodes": [
+          {
+            "target": ["aside"],
+            "html": "<aside class=\"border border-border bg-surface p-6 md:p-8\">",
+            "summary": "Fix any of the following:\n  The null landmark is contained in another landmark."
+          }
+        ]
+      }
+    ],
+    "passes": 46,
+    "incomplete": 1
+  },
+  {
+    "route": "/research/",
+    "theme": "light",
+    "status": 200,
+    "title": "Research Dossiers · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".mb-10 > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Independent research</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["aside > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Editorial commitment</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .font-bold.gap-3.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "landmark-complementary-is-top-level",
+        "impact": "moderate",
+        "help": "Aside should not be contained in another landmark",
+        "nodes": [
+          {
+            "target": ["aside"],
+            "html": "<aside class=\"border border-border bg-surface p-5 sm:p-6\" aria-labelledby=\"publication-standard\">",
+            "summary": "Fix any of the following:\n  The complementary landmark is contained in another landmark."
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/signals/",
+    "theme": "light",
+    "status": 200,
+    "title": "Emerging Signals · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Watchlist</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .font-bold.gap-3.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 3
+  },
+  {
+    "route": "/vault/",
+    "theme": "light",
+    "status": 200,
+    "title": "Data Vault · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Structured data</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["aside > .text-amber.tracking-wider.uppercase"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Source and freshness disclosure</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".px-3.py-2[href$=\"vault\"]"],
+            "html": "<a class=\"border border-border px-3 py-2 font-mono text-xs uppercase tracking-wider text-amber\" href=\"/vault\">All indicators</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".px-3.py-2.border:nth-child(2)"],
+            "html": "<a class=\"border border-border px-3 py-2 font-mono text-xs uppercase tracking-wider text-amber\" href=\"/vault?category=monetary-conditions\">Monetary conditions</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".px-3.py-2.border:nth-child(3)"],
+            "html": "<a class=\"border border-border px-3 py-2 font-mono text-xs uppercase tracking-wider text-amber\" href=\"/vault?category=food-and-agriculture\">Food and agriculture</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".px-3.py-2.border:nth-child(4)"],
+            "html": "<a class=\"border border-border px-3 py-2 font-mono text-xs uppercase tracking-wider text-amber\" href=\"/vault?category=shipping-and-trade\">Shipping and trade</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "div[data-category=\"monetary-conditions\"] > article > .inline-block.underline[data-analytics-event=\"indicator_view\"]"
+            ],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs uppercase tracking-wider text-amber underline\" href=\"/vault/us-treasury-marketable-average-rate\" data-analytics-event=\"indicator_view\">View indicator</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              "div[data-category=\"food-and-agriculture\"][data-indicator-card=\"\"]:nth-child(2) > article > .inline-block.underline[data-analytics-event=\"indicator_view\"]"
+            ],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs uppercase tracking-wider text-amber underline\" href=\"/vault/india-consumer-price-inflation\" data-analytics-event=\"indicator_view\">View indicator</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["a[href=\"/vault/global-food-price-index\"]"],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs uppercase tracking-wider text-amber underline\" href=\"/vault/global-food-price-index\" data-analytics-event=\"indicator_view\">View indicator</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["a[href=\"/vault/baltic-dry-index\"]"],
+            "html": "<a class=\"mt-4 inline-block font-mono text-xs uppercase tracking-wider text-amber underline\" href=\"/vault/baltic-dry-index\" data-analytics-event=\"indicator_view\">View indicator</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .tracking-\\[0\\.2em\\].gap-3[href=\"/\"] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/vault/baltic-dry-index/",
+    "theme": "light",
+    "status": 200,
+    "title": "Baltic Dry Index · Data Vault",
+    "violations": [
+      {
+        "id": "aria-allowed-role",
+        "impact": "minor",
+        "help": "ARIA role should be appropriate for the element",
+        "nodes": [
+          {
+            "target": ["aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\"><p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Unavailable</p><p class=\"mt-2 font-serif leading-7 text-ink\">No redistribution licence or permission is available for this project.</p></aside>",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          }
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Data Vault indicator</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".tracking-wider.uppercase.text-amber"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Unavailable</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".underline"],
+            "html": "<a class=\"text-amber underline\" href=\"https://www.balticexchange.com/en/data-services/methodology/market-data.html\">https://www.balticexchange.com/en/data-services/methodology/market-data.html</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .gap-3.font-bold.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".eyebrow"],
+            "html": "<p class=\"eyebrow\">Privacy choice</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 44,
+    "incomplete": 1
+  },
+  {
+    "route": "/vault/global-food-price-index/",
+    "theme": "light",
+    "status": 200,
+    "title": "Global Food Price Index · Data Vault",
+    "violations": [
+      {
+        "id": "aria-allowed-role",
+        "impact": "minor",
+        "help": "ARIA role should be appropriate for the element",
+        "nodes": [
+          {
+            "target": ["aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\"><p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Unavailable</p><p class=\"mt-2 font-serif leading-7 text-ink\">Dataset-level commercial and redistribution terms have not been approved.</p></aside>",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          }
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Data Vault indicator</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".tracking-wider.uppercase.text-amber"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Unavailable</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".underline"],
+            "html": "<a class=\"text-amber underline\" href=\"https://www.fao.org/prices/en\">https://www.fao.org/prices/en</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .gap-3.font-bold.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 44,
+    "incomplete": 1
+  },
+  {
+    "route": "/vault/india-consumer-price-inflation/",
+    "theme": "light",
+    "status": 200,
+    "title": "India consumer price inflation · Data Vault",
+    "violations": [
+      {
+        "id": "aria-allowed-role",
+        "impact": "minor",
+        "help": "ARIA role should be appropriate for the element",
+        "nodes": [
+          {
+            "target": ["aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\">",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          }
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Data Vault indicator</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["aside > .tracking-wider.uppercase"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Verified snapshot</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".inline-block"],
+            "html": "<a class=\"mt-6 inline-block border border-border px-4 py-3 font-mono text-xs uppercase tracking-wider text-amber\" href=\"data:text/csv;charset=utf-8,period,value,retrievedAt%0A1960%2C1.7798778467739%2C2026-12-09T10%3A31%3A16.000Z%0A1961%2C1.69521293914432%2C2026-12-09T10%3A31%3A16.000Z%0A1962%2C3.63221497106987%2C2026-12-09T10%3A31%3A16.000Z%0A1963%2C2.94616135685225%2C2026-12-09T10%3A31%3A16.000Z%0A1964%2C13.3552611508153%2C2026-12-09T10%3A31%3A16.000Z%0A1965%2C9.47475859170695%2C2026-12-09T10%3A31%3A16.000Z%0A1966%2C10.801848348934%2C2026-12-09T10%3A31%3A16.000Z%0A1967%2C13.0622024777969%2C2026-12-09T10%3A31%3A16.000Z%0A1968%2C3.23741242627507%2C2026-12-09T10%3A31%3A16.000Z%0A1969%2C-0.584136610466281%2C2026-12-09T10%3A31%3A16.000Z%0A1970%2C5.09226161997544%2C2026-12-09T10%3A31%3A16.000Z%0A1971%2C3.07993868406546%2C2026-12-09T10%3A31%3A16.000Z%0A1972%2C6.44209746158234%2C2026-12-09T10%3A31%3A16.000Z%0A1973%2C16.9408159791736%2C2026-12-09T10%3A31%3A16.000Z%0A1974%2C28.5987340775089%2C2026-12-09T10%3A31%3A16.000Z%0A1975%2C5.74843029767442%2C2026-12-09T10%3A31%3A16.000Z%0A1976%2C-7.6339476339288%2C2026-12-09T10%3A31%3A16.000Z%0A1977%2C8.30747009171166%2C2026-12-09T10%3A31%3A16.000Z%0A1978%2C2.52304875695178%2C2026-12-09T10%3A31%3A16.000Z%0A1979%2C6.27568336762337%2C2026-12-09T10%3A31%3A16.000Z%0A1980%2C11.3460734795095%2C2026-12-09T10%3A31%3A16.000Z%0A1981%2C13.1125468976419%2C2026-12-09T10%3A31%3A16.000Z%0A1982%2C7.89074279377487%2C2026-12-09T10%3A31%3A16.000Z%0A1983%2C11.8680812986733%2C2026-12-09T10%3A31%3A16.000Z%0A1984%2C8.31890711860072%2C2026-12-09T10%3A31%3A16.000Z%0A1985%2C5.55642423236554%2C2026-12-09T10%3A31%3A16.000Z%0A1986%2C8.72972072702581%2C2026-12-09T10%3A31%3A16.000Z%0A1987%2C8.80112581251833%2C2026-12-09T10%3A31%3A16.000Z%0A1988%2C9.38347186185335%2C2026-12-09T10%3A31%3A16.000Z%0A1989%2C7.07428002942296%2C2026-12-09T10%3A31%3A16.000Z%0A1990%2C8.97123250273255%2C2026-12-09T10%3A31%3A16.000Z%0A1991%2C13.8702461773683%2C2026-12-09T10%3A31%3A16.000Z%0A1992%2C11.7878170418133%2C2026-12-09T10%3A31%3A16.000Z%0A1993%2C6.32689048779867%2C2026-12-09T10%3A31%3A16.000Z%0A1994%2C10.2479355556118%2C2026-12-09T10%3A31%3A16.000Z%0A1995%2C10.2248861637545%2C2026-12-09T10%3A31%3A16.000Z%0A1996%2C8.97715233826452%2C2026-12-09T10%3A31%3A16.000Z%0A1997%2C7.16425211462721%2C2026-12-09T10%3A31%3A16.000Z%0A1998%2C13.2308389767977%2C2026-12-09T10%3A31%3A16.000Z%0A1999%2C4.66982038037589%2C2026-12-09T10%3A31%3A16.000Z%0A2000%2C4.0094359104519%2C2026-12-09T10%3A31%3A16.000Z%0A2001%2C3.77929312235637%2C2026-12-09T10%3A31%3A16.000Z%0A2002%2C4.29715203929561%2C2026-12-09T10%3A31%3A16.000Z%0A2003%2C3.80585899528852%2C2026-12-09T10%3A31%3A16.000Z%0A2004%2C3.76725173477517%2C2026-12-09T10%3A31%3A16.000Z%0A2005%2C4.24634362031923%2C2026-12-09T10%3A31%3A16.000Z%0A2006%2C5.79652337561633%2C2026-12-09T10%3A31%3A16.000Z%0A2007%2C6.37288135593231%2C2026-12-09T10%3A31%3A16.000Z%0A2008%2C8.34926704907574%2C2026-12-09T10%3A31%3A16.000Z%0A2009%2C10.8823529411764%2C2026-12-09T10%3A31%3A16.000Z%0A2010%2C11.9893899204244%2C2026-12-09T10%3A31%3A16.000Z%0A2011%2C8.9117933648336%2C2026-12-09T10%3A31%3A16.000Z%0A2012%2C9.47899691419792%2C2026-12-09T10%3A31%3A16.000Z%0A2013%2C10.0178784746104%2C2026-12-09T10%3A31%3A16.000Z%0A2014%2C6.66565671867899%2C2026-12-09T10%3A31%3A16.000Z%0A2015%2C4.90697344127249%2C2026-12-09T10%3A31%3A16.000Z%0A2016%2C4.94821634062134%2C2026-12-09T10%3A31%3A16.000Z%0A2017%2C3.32817337461304%2C2026-12-09T10%3A31%3A16.000Z%0A2018%2C3.93882646691642%2C2026-12-09T10%3A31%3A16.000Z%0A2019%2C3.72950573539123%2C2026-12-09T10%3A31%3A16.000Z%0A2020%2C6.62343677628529%2C2026-12-09T10%3A31%3A16.000Z%0A2021%2C5.13140747176363%2C2026-12-09T10%3A31%3A16.000Z%0A2022%2C6.69903414079857%2C2026-12-09T10%3A31%3A16.000Z%0A2023%2C5.64914318907925%2C2026-12-09T10%3A31%3A16.000Z%0A2024%2C4.9530355097366%2C2026-12-09T10%3A31%3A16.000Z%0A2025%2C2.39884954182294%2C2026-12-09T10%3A31%3A16.000Z\" data-analytics-event=\"dataset_download\" download=\"india-consumer-price-inflation.csv\">",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .gap-3.tracking-\\[0\\.2em\\].font-bold > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".eyebrow"],
+            "html": "<p class=\"eyebrow\">Privacy choice</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "help": "Scrollable region must have keyboard access",
+        "nodes": [
+          {
+            "target": [".overflow-x-auto"],
+            "html": "<div class=\"mt-6 overflow-x-auto\">",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          }
+        ]
+      }
+    ],
+    "passes": 52,
+    "incomplete": 1
+  },
+  {
+    "route": "/vault/us-treasury-marketable-average-rate/",
+    "theme": "light",
+    "status": 200,
+    "title": "U.S. Treasury marketable debt average rate · Data Vault",
+    "violations": [
+      {
+        "id": "aria-allowed-role",
+        "impact": "minor",
+        "help": "ARIA role should be appropriate for the element",
+        "nodes": [
+          {
+            "target": ["aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\">",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          }
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Data Vault indicator</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["aside > .tracking-wider.uppercase"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Verified snapshot</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".inline-block"],
+            "html": "<a class=\"mt-6 inline-block border border-border px-4 py-3 font-mono text-xs uppercase tracking-wider text-amber\" href=\"data:text/csv;charset=utf-8,period,value,retrievedAt%0A2018-08-31%2C2.337%2C2026-12-09T10%3A31%3A16.000Z%0A2018-09-30%2C2.365%2C2026-12-09T10%3A31%3A16.000Z%0A2018-10-31%2C2.402%2C2026-12-09T10%3A31%3A16.000Z%0A2018-11-30%2C2.429%2C2026-12-09T10%3A31%3A16.000Z%0A2018-12-31%2C2.455%2C2026-12-09T10%3A31%3A16.000Z%0A2019-01-31%2C2.479%2C2026-12-09T10%3A31%3A16.000Z%0A2019-02-28%2C2.488%2C2026-12-09T10%3A31%3A16.000Z%0A2019-03-31%2C2.501%2C2026-12-09T10%3A31%3A16.000Z%0A2019-04-30%2C2.507%2C2026-12-09T10%3A31%3A16.000Z%0A2019-05-31%2C2.508%2C2026-12-09T10%3A31%3A16.000Z%0A2019-06-30%2C2.507%2C2026-12-09T10%3A31%3A16.000Z%0A2019-07-31%2C2.492%2C2026-12-09T10%3A31%3A16.000Z%0A2019-08-31%2C2.463%2C2026-12-09T10%3A31%3A16.000Z%0A2019-09-30%2C2.436%2C2026-12-09T10%3A31%3A16.000Z%0A2019-10-31%2C2.404%2C2026-12-09T10%3A31%3A16.000Z%0A2019-11-30%2C2.378%2C2026-12-09T10%3A31%3A16.000Z%0A2019-12-31%2C2.36%2C2026-12-09T10%3A31%3A16.000Z%0A2020-01-31%2C2.344%2C2026-12-09T10%3A31%3A16.000Z%0A2020-02-29%2C2.32%2C2026-12-09T10%3A31%3A16.000Z%0A2020-03-31%2C2.213%2C2026-12-09T10%3A31%3A16.000Z%0A2020-04-30%2C1.964%2C2026-12-09T10%3A31%3A16.000Z%0A2020-05-31%2C1.843%2C2026-12-09T10%3A31%3A16.000Z%0A2020-06-30%2C1.753%2C2026-12-09T10%3A31%3A16.000Z%0A2020-07-31%2C1.714%2C2026-12-09T10%3A31%3A16.000Z%0A2020-08-31%2C1.661%2C2026-12-09T10%3A31%3A16.000Z%0A2020-09-30%2C1.635%2C2026-12-09T10%3A31%3A16.000Z%0A2020-10-31%2C1.625%2C2026-12-09T10%3A31%3A16.000Z%0A2020-11-30%2C1.583%2C2026-12-09T10%3A31%3A16.000Z%0A2020-12-31%2C1.552%2C2026-12-09T10%3A31%3A16.000Z%0A2021-01-31%2C1.541%2C2026-12-09T10%3A31%3A16.000Z%0A2021-02-28%2C1.512%2C2026-12-09T10%3A31%3A16.000Z%0A2021-03-31%2C1.499%2C2026-12-09T10%3A31%3A16.000Z%0A2021-04-30%2C1.491%2C2026-12-09T10%3A31%3A16.000Z%0A2021-05-31%2C1.485%2C2026-12-09T10%3A31%3A16.000Z%0A2021-06-30%2C1.472%2C2026-12-09T10%3A31%3A16.000Z%0A2021-07-31%2C1.476%2C2026-12-09T10%3A31%3A16.000Z%0A2021-08-31%2C1.458%2C2026-12-09T10%3A31%3A16.000Z%0A2021-09-30%2C1.47%2C2026-12-09T10%3A31%3A16.000Z%0A2021-10-31%2C1.455%2C2026-12-09T10%3A31%3A16.000Z%0A2021-11-30%2C1.437%2C2026-12-09T10%3A31%3A16.000Z%0A2021-12-31%2C1.432%2C2026-12-09T10%3A31%3A16.000Z%0A2022-01-31%2C1.424%2C2026-12-09T10%3A31%3A16.000Z%0A2022-02-28%2C1.436%2C2026-12-09T10%3A31%3A16.000Z%0A2022-03-31%2C1.482%2C2026-12-09T10%3A31%3A16.000Z%0A2022-04-30%2C1.528%2C2026-12-09T10%3A31%3A16.000Z%0A2022-05-31%2C1.607%2C2026-12-09T10%3A31%3A16.000Z%0A2022-06-30%2C1.693%2C2026-12-09T10%3A31%3A16.000Z%0A2022-07-31%2C1.777%2C2026-12-09T10%3A31%3A16.000Z%0A2022-08-31%2C1.886%2C2026-12-09T10%3A31%3A16.000Z%0A2022-09-30%2C1.994%2C2026-12-09T10%3A31%3A16.000Z%0A2022-10-31%2C2.104%2C2026-12-09T10%3A31%3A16.000Z%0A2022-11-30%2C2.237%2C2026-12-09T10%3A31%3A16.000Z%0A2022-12-31%2C2.32%2C2026-12-09T10%3A31%3A16.000Z%0A2023-01-31%2C2.434%2C2026-12-09T10%3A31%3A16.000Z%0A2023-02-28%2C2.519%2C2026-12-09T10%3A31%3A16.000Z%0A2023-03-31%2C2.576%2C2026-12-09T10%3A31%3A16.000Z%0A2023-04-30%2C2.6%2C2026-12-09T10%3A31%3A16.000Z%0A2023-05-31%2C2.691%2C2026-12-09T10%3A31%3A16.000Z%0A2023-06-30%2C2.792%2C2026-12-09T10%3A31%3A16.000Z%0A2023-07-31%2C2.873%2C2026-12-09T10%3A31%3A16.000Z%0A2023-08-31%2C2.962%2C2026-12-09T10%3A31%3A16.000Z%0A2023-09-30%2C3.016%2C2026-12-09T10%3A31%3A16.000Z%0A2023-10-31%2C3.096%2C2026-12-09T10%3A31%3A16.000Z%0A2023-11-30%2C3.155%2C2026-12-09T10%3A31%3A16.000Z%0A2023-12-31%2C3.174%2C2026-12-09T10%3A31%3A16.000Z%0A2024-01-31%2C3.211%2C2026-12-09T10%3A31%3A16.000Z%0A2024-02-29%2C3.259%2C2026-12-09T10%3A31%3A16.000Z%0A2024-03-31%2C3.277%2C2026-12-09T10%3A31%3A16.000Z%0A2024-04-30%2C3.297%2C2026-12-09T10%3A31%3A16.000Z%0A2024-05-31%2C3.334%2C2026-12-09T10%3A31%3A16.000Z%0A2024-06-30%2C3.344%2C2026-12-09T10%3A31%3A16.000Z%0A2024-07-31%2C3.391%2C2026-12-09T10%3A31%3A16.000Z%0A2024-08-31%2C3.415%2C2026-12-09T10%3A31%3A16.000Z%0A2024-09-30%2C3.392%2C2026-12-09T10%3A31%3A16.000Z%0A2024-10-31%2C3.363%2C2026-12-09T10%3A31%3A16.000Z%0A2024-11-30%2C3.355%2C2026-12-09T10%3A31%3A16.000Z%0A2024-12-31%2C3.336%2C2026-12-09T10%3A31%3A16.000Z%0A2025-01-31%2C3.337%2C2026-12-09T10%3A31%3A16.000Z%0A2025-02-28%2C3.346%2C2026-12-09T10%3A31%3A16.000Z%0A2025-03-31%2C3.347%2C2026-12-09T10%3A31%3A16.000Z%0A2025-04-30%2C3.354%2C2026-12-09T10%3A31%3A16.000Z%0A2025-05-31%2C3.362%2C2026-12-09T10%3A31%3A16.000Z%0A2025-06-30%2C3.375%2C2026-12-09T10%3A31%3A16.000Z%0A2025-07-31%2C3.399%2C2026-12-09T10%3A31%3A16.000Z%0A2025-08-31%2C3.415%2C2026-12-09T10%3A31%3A16.000Z%0A2025-09-30%2C3.406%2C2026-12-09T10%3A31%3A16.000Z%0A2025-10-31%2C3.393%2C2026-12-09T10%3A31%3A16.000Z%0A2025-11-30%2C3.382%2C2026-12-09T10%3A31%3A16.000Z%0A2025-12-31%2C3.362%2C2026-12-09T10%3A31%3A16.000Z%0A2026-01-31%2C3.348%2C2026-12-09T10%3A31%3A16.000Z%0A2026-02-28%2C3.355%2C2026-12-09T10%3A31%3A16.000Z%0A2026-03-31%2C3.365%2C2026-12-09T10%3A31%3A16.000Z%0A2026-04-30%2C3.373%2C2026-12-09T10%3A31%3A16.000Z%0A2026-05-31%2C3.386%2C2026-12-09T10%3A31%3A16.000Z%0A2026-06-30%2C3.411%2C2026-12-09T10%3A31%3A16.000Z%0A2026-07-31%2C3.443%2C2026-12-09T10%3A31%3A16.000Z%0A2026-08-31%2C3.475%2C2026-12-09T10%3A31%3A16.000Z%0A2026-09-30%2C3.518%2C2026-12-09T10%3A31%3A16.000Z%0A2026-10-31%2C3.57%2C2026-12-09T10%3A31%3A16.000Z%0A2026-11-30%2C3.625%2C2026-12-09T10%3A31%3A16.000Z\" data-analytics-event=\"dataset_download\" download=\"us-treasury-marketable-average-rate.csv\">",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .gap-3.tracking-\\[0\\.2em\\].font-bold > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      },
+      {
+        "id": "scrollable-region-focusable",
+        "impact": "serious",
+        "help": "Scrollable region must have keyboard access",
+        "nodes": [
+          {
+            "target": [".overflow-x-auto"],
+            "html": "<div class=\"mt-6 overflow-x-auto\">",
+            "summary": "Fix any of the following:\n  Element should have focusable content\n  Element should be focusable"
+          }
+        ]
+      }
+    ],
+    "passes": 52,
+    "incomplete": 1
+  },
+  {
+    "route": "/corrections/",
+    "theme": "light",
+    "status": 200,
+    "title": "Corrections Policy · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Accountability</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".tracking-wider"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Draft · stakeholder approval required</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .gap-3.font-bold.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".eyebrow"],
+            "html": "<p class=\"eyebrow\">Privacy choice</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/design-system/",
+    "theme": "light",
+    "status": 200,
+    "title": "Design System · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "aria-allowed-role",
+        "impact": "minor",
+        "help": "ARIA role should be appropriate for the element",
+        "nodes": [
+          {
+            "target": [".p-5.editorial-card:nth-child(1) > aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\"><p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Verified snapshot</p><p class=\"mt-2 font-serif leading-7 text-ink\">Latest period: . Retrieved . This is periodically refreshed data, not real-time.</p></aside>",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          },
+          {
+            "target": [".p-5.editorial-card:nth-child(2) > aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\"><p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Stale snapshot</p><p class=\"mt-2 font-serif leading-7 text-ink\">Latest period: . Retrieved . This is periodically refreshed data, not real-time.</p></aside>",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          },
+          {
+            "target": [".p-5.editorial-card:nth-child(3) > aside"],
+            "html": "<aside class=\"border-l-2 border-amber bg-surface px-5 py-4\" role=\"status\"><p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Unavailable</p><p class=\"mt-2 font-serif leading-7 text-ink\">No approved observation is available.</p></aside>",
+            "summary": "Fix any of the following:\n  ARIA role status is not allowed for given element"
+          }
+        ]
+      },
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".mb-12 > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Internal reference</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".p-5.editorial-card:nth-child(1) > aside > .uppercase.tracking-wider.text-amber"
+            ],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Verified snapshot</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".p-5.editorial-card:nth-child(2) > aside > .uppercase.tracking-wider.text-amber"
+            ],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Stale snapshot</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [
+              ".p-5.editorial-card:nth-child(3) > aside > .uppercase.tracking-wider.text-amber"
+            ],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Unavailable</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .font-bold.tracking-\\[0\\.2em\\].gap-3 > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 43,
+    "incomplete": 1
+  },
+  {
+    "route": "/disclaimer/",
+    "theme": "light",
+    "status": 200,
+    "title": "Disclaimer · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Legal</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".tracking-wider"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Draft · stakeholder approval required</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .gap-3.font-bold.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".eyebrow"],
+            "html": "<p class=\"eyebrow\">Privacy choice</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/editorial-policy/",
+    "theme": "light",
+    "status": 200,
+    "title": "Editorial Policy · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Standards</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".tracking-wider"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Draft · stakeholder approval required</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["p:nth-child(6) > a[href$=\"corrections\"]"],
+            "html": "<a href=\"/corrections\">corrections policy</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .gap-3.font-bold.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".eyebrow"],
+            "html": "<p class=\"eyebrow\">Privacy choice</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 43,
+    "incomplete": 1
+  },
+  {
+    "route": "/methodology/",
+    "theme": "light",
+    "status": 200,
+    "title": "Research Methodology · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Research standards</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".tracking-wider"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Draft · stakeholder approval required</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .gap-3.font-bold.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".eyebrow"],
+            "html": "<p class=\"eyebrow\">Privacy choice</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/privacy/",
+    "theme": "light",
+    "status": 200,
+    "title": "Privacy Policy · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Legal</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".tracking-wider"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Draft · stakeholder approval required</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["a[rel=\"noreferrer\"]:nth-child(4)"],
+            "html": "<a href=\"https://support.google.com/analytics/answer/11593727\" rel=\"noreferrer\">Google Analytics data collection</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["a[rel=\"noreferrer\"]:nth-child(5)"],
+            "html": "<a href=\"https://support.google.com/analytics/answer/11397207\" rel=\"noreferrer\">GA4 cookie usage</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": ["#privacy-preferences > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Privacy preferences</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .font-bold.tracking-\\[0\\.2em\\].gap-3 > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".analytics-consent-banner__copy > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Privacy choice</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 43,
+    "incomplete": 1
+  },
+  {
+    "route": "/terms/",
+    "theme": "light",
+    "status": 200,
+    "title": "Terms of Use · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".tracking-\\[0\\.3em\\]"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-[0.3em] text-amber\">Legal</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".tracking-wider"],
+            "html": "<p class=\"font-mono text-xs uppercase tracking-wider text-amber\">Draft · stakeholder approval required</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #8d6b2f, background color: #f1efe7, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .gap-3.font-bold.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".eyebrow"],
+            "html": "<p class=\"eyebrow\">Privacy choice</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  },
+  {
+    "route": "/search/",
+    "theme": "light",
+    "status": 200,
+    "title": "Search · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".mb-10:nth-child(2) > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Published research only</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .gap-3.font-bold.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 47,
+    "incomplete": 1
+  },
+  {
+    "route": "/404-audit-probe/",
+    "theme": "light",
+    "status": 404,
+    "title": "Signal Not Found · Silent Ledger OSINT",
+    "violations": [
+      {
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": [
+          {
+            "target": [".max-w-\\[680px\\] > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Error 404</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".mt-8"],
+            "html": "<a href=\"/\" class=\"mt-8 inline-block font-mono text-sm text-amber hover:text-ink\">← Return to the briefing</a>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".gap-10 > div > .gap-3.font-bold.tracking-\\[0\\.2em\\] > span"],
+            "html": "<span>SILENT LEDGER</span>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 9.0pt (12px), font weight: bold). Expected contrast ratio of 4.5:1"
+          },
+          {
+            "target": [".analytics-consent-banner__copy > .eyebrow"],
+            "html": "<p class=\"eyebrow\">Privacy choice</p>",
+            "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.89 (foreground color: #8d6b2f, background color: #e7e5dc, font size: 8.2pt (10.88px), font weight: normal). Expected contrast ratio of 4.5:1"
+          }
+        ]
+      }
+    ],
+    "passes": 42,
+    "incomplete": 1
+  }
+]
