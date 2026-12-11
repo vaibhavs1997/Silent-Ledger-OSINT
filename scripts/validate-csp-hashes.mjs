@@ -2,6 +2,12 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
+if (process.env.PUBLIC_GA4_ENABLED === 'true') {
+  throw new Error(
+    'GA4 is on hold and its runtime is excluded from the CSP. Keep PUBLIC_GA4_ENABLED=false until a separately approved integration and CSP change.',
+  );
+}
+
 const config = JSON.parse(await readFile('vercel.json', 'utf8'));
 const policy = config.headers
   ?.flatMap((entry) => entry.headers ?? [])
