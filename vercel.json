@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; font-src 'self'; script-src 'self' 'sha256-Y442dWdt9O0BhKUHgeb9DVtVy3P0NRHGc8VL8yVTXxM=' 'sha256-NX8PVHS9aSweCHBDsjsY2JBbQeMjGBHQ/cUQeZdHeRo=' 'sha256-hAcS8VhWJ4VNmObivQAMK+Pa7uWPszvheUmCyOB/GYo=' 'sha256-v7BEXLDLCBD8qoQzPPVBVId3TZ4Q+H0Uf/bZ4nyq7RU=' 'sha256-/BWy/tNuRFMcoQYjG6eo4mdYWtAmsoP3aSmC+6QkhWU=' 'sha256-zR5uZmcGKy2vO4/KOdHJi3t33rDr4SGDJq0GIemSBpE=' 'sha256-G7E527UsctwYoBnuJbpBlId5OlQtRcuw8HWXeQ4glDM='; style-src 'self' 'unsafe-inline'; connect-src 'self'; upgrade-insecure-requests"
+        },
+        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}
