@@ -2,7 +2,7 @@
 
 **Status: READY FOR EDITORIAL REVIEW; NOT AUTHORIZED FOR PUBLICATION.**
 
-Prepared 11 December 2026 on `codex/phase-b-editorial-launch`, based on main commit `d9572029aa03ff94bf24677964b1893808ca3adc` (PR #25). The four manuscripts remain `draft` at workflow stage `approval`. No public route, Intelligence/Category/Search/Archive listing, RSS item, or published article is added by this package. Each manuscript requires its own explicit release authorization. The CBAM legal hold is unchanged and the held CBAM item was not modified.
+Prepared 11 December 2026 on `codex/phase-b-editorial-launch`, based on main commit `d9572029aa03ff94bf24677964b1893808ca3adc` (PR #25). [Draft PR #26](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/26) is open for review. The first full Ubuntu CI run [#48784455100](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48784455100) passed on candidate commit `03abc6c7066e484c4f443c7df4711751c4d6364f`. The four manuscripts remain `draft` at workflow stage `approval`. No public route, Intelligence/Category/Search/Archive listing, RSS item, or published article is added by this package. Each manuscript requires its own explicit release authorization. The CBAM legal hold is unchanged and the held CBAM item was not modified.
 
 ## Readiness summary
 
@@ -14,7 +14,7 @@ Prepared 11 December 2026 on `codex/phase-b-editorial-launch`, based on main com
 | Graphs | Four original SVG drafts prepared from source observations | Kept under `graphs/`; captions and provenance specified in inventory. They are not public assets. |
 | Editorial workflow | Defined below and in the calendar | No auto-publication or integration was enabled. |
 | Phase A report | Corrected to latest verified evidence | See `docs/website-completion/PHASE_A_COMPLETION_REPORT.md`; overall status remains NO-GO for full Phase A closure due repository/manual review gaps. |
-| Ubuntu CI | Pending on this PR candidate at report preparation | CI status and evidence link to be filled from the resulting GitHub run before this report is finalized. |
+| Ubuntu CI | PASS on candidate commit `03abc6c7066e484c4f443c7df4711751c4d6364f` | Full workflow passed npm/Python security audits, checks, tests, build, browser suites, crawl and Lighthouse capture in [run #48784455100](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48784455100). Any later report-only commit receives its own PR checks. |
 
 ## Manuscripts
 
