@@ -8,6 +8,7 @@ tags: ["India", "inflation", "consumer-prices", "households"]
 author: "Editorial Desk"
 authorType: Organization
 publicationDate: 2026-12-09
+modifiedDate: 2026-12-11
 readingTimeMinutes: 6
 confidenceLevel: moderate
 keyFindings:
@@ -24,7 +25,7 @@ sources:
     title: "Inflation, consumer prices (annual %) — India"
     publisher: "World Bank, World Development Indicators"
     url: "https://api.worldbank.org/v2/country/IND/indicator/FP.CPI.TOTL.ZG?format=json&per_page=10"
-    accessedAt: 2026-12-09
+    accessedAt: 2026-12-11
     sourceType: dataset
     license: "The World Development Indicators dataset is identified as CC BY 4.0 in the World Bank Data Catalog. Attribute the World Bank, identify the indicator and retrieval date, and disclose the cumulative figure as an independent calculation."
   - id: world-bank-wdi-catalog
@@ -47,7 +48,18 @@ sources:
     url: "https://www.mospi.gov.in/themes/product/9-consumer-price-index-cpi"
     accessedAt: 2026-12-09
     sourceType: primary
-    license: "Live official dashboard accessed 2026-12-09. It reports October 2026 all-India CPI inflation of 6.09% (provisional) on a 2024 base. The article cites the figure but reproduces no dashboard image or data table; reuse terms for visual material were not verified."
+    license: "Live official dashboard last checked 2026-12-09. The article relies on the dated October release below; the dashboard itself is not treated as a separately verified citation. Reuse terms for visual material were not verified."
+  - id: mospi-cpi-october-2026-release
+    title: "Press release of Consumer Price Index on base 2024=100 for October 2026"
+    publisher: "Ministry of Statistics and Programme Implementation, Government of India"
+    url: "https://www.mospi.gov.in/uploads/release_calendar/1794480152014_Press_Release_of_CPI_for_October_2026_.pdf"
+    accessedAt: 2026-12-11
+    sourceType: primary
+    license: "Official release dated 2026-11-12. October all-India CPI inflation is 6.09% provisional and food inflation is 8.94% provisional. The article paraphrases these facts and reproduces no chart or table."
+revisionHistory:
+  - date: 2026-12-11
+    type: editorial-update
+    summary: "Rechecked World Bank annual observations and replaced the dashboard citation with MoSPI's dated October 2026 release."
 status: draft
 workflowStage: approval
 access: free
@@ -67,7 +79,7 @@ The World Bank's World Development Indicators API lists India's annual consumer-
 
 The pattern supports a limited factual statement: in this series, the annual rate was lower in 2025 than in 2022, 2023, or 2024. It does not show that every component fell, that every month in 2025 was lower than the same month a year earlier, or that individual households faced the same experience. Those questions require disaggregated CPI tables, monthly releases, and household-level evidence.
 
-MoSPI's official dashboard reports October 2026 all-India CPI inflation at 6.09% (provisional) and labels the current series as using a 2024 base [4](#source-mospi-cpi-dashboard). That monthly year-on-year reading is not combined with the World Bank's annual observations: the reference period, series and base differ, and this article makes no direct comparison between them. The World Bank series alone is used for the historical calculation below.
+MoSPI's dated release reports October 2026 all-India CPI inflation at 6.09% and food inflation at 8.94%, both provisional, on a 2024-base series [5](#source-mospi-cpi-october-2026-release). That monthly year-on-year reading is not combined with the World Bank's annual observations: the reference period and series differ, and this article makes no direct comparison between them. The World Bank series alone is used for the historical calculation below.
 
 ## A transparent cumulative calculation
 
@@ -91,10 +103,10 @@ The distinction also matters for public communication. “Inflation fell” is a
 
 ## Assessment and what would change it
 
-**Verified fact:** the World Bank series currently reports a lower annual CPI inflation rate for 2025 than for 2022–2024 [1](#source-world-bank-india-cpi). **Calculation:** compounding the rates supplied in that same series from 2020 through 2025 yields an approximate 35.8% cumulative increase. **Analytical assessment:** this divergence between a slowing rate and an elevated accumulated price level helps explain why lower headline inflation need not feel like a return to previous prices. The assessment is explanatory, not a survey finding.
+**Verified facts:** the World Bank series currently reports a lower annual CPI inflation rate for 2025 than for 2022–2024 [1](#source-world-bank-india-cpi). MoSPI's October 2026 release separately reports provisional year-on-year all-India CPI inflation of 6.09% and food inflation of 8.94% [5](#source-mospi-cpi-october-2026-release). **Calculation:** compounding the rates supplied in the World Bank series from 2020 through 2025 yields an approximate 35.8% cumulative increase. **Analytical assessment:** this divergence between a slowing rate and an elevated accumulated price level helps explain why lower headline inflation need not feel like a return to previous prices. The assessment is explanatory, not a survey finding.
 
 Confidence is moderate. Confidence in the extracted annual values is high for the accessed data vintage; confidence in the cumulative illustration is moderate because its method differs from an official endpoint index comparison; confidence in the household interpretation is limited without household-budget and income data. The assessment should be updated if the World Bank revises the series, if official CPI basket weights or base-year methods change, or if monthly disaggregated data establish a materially different pattern. No household-specific welfare conclusion can be drawn from the data presented here.
 
 ## Source and reuse note
 
-The source is a machine-readable World Bank indicator response, retrieved 9 December 2026; the response identifies the indicator and reports its latest update date [1](#source-world-bank-india-cpi). The World Bank Data Catalog identifies the WDI dataset as CC BY 4.0 [2](#source-world-bank-wdi-catalog), and its licensing page confirms the attribution requirement [3](#source-world-bank-data-licensing). Attribute the World Bank and indicator, identify the retrieval date, and label the cumulative figure as an independent calculation. This draft reproduces no third-party chart or prose and does not imply World Bank endorsement.
+The machine-readable World Bank indicator response was retrieved 11 December 2026; it identifies the indicator and reports its latest update date [1](#source-world-bank-india-cpi). The World Bank Data Catalog identifies the WDI dataset as CC BY 4.0 [2](#source-world-bank-wdi-catalog), and its licensing page confirms the attribution requirement [3](#source-world-bank-data-licensing). Attribute the World Bank and indicator, identify the retrieval date, and label the cumulative figure as an independent calculation. This draft reproduces no third-party chart or prose and does not imply World Bank endorsement. MoSPI's dated release is cited for its specific October 2026 values [5](#source-mospi-cpi-october-2026-release).

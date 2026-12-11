@@ -1,8 +1,8 @@
 ---
 title: "India's Semiconductor Pipeline: Announcements, Facilities, and Operating Output"
 contentType: intelligence-brief
-summary: "India Semiconductor Mission reports commercial-production starts for five named projects, but its public status statements do not quantify output, yield, utilization, or shipments."
-executiveSummary: "India Semiconductor Mission's public site records project approvals, facility milestones, and a 3 November 2026 Mission post naming five Semicon 1.0 projects as having commenced commercial production. This is an attributed official status claim, not an independent audit of facility operations. The source does not establish the scale, yield, product mix, customer qualification, or shipments of each facility."
+summary: "A Government of India release says five of 12 Semicon 1.0 projects had commenced commercial production by October 2026, but publishes no comparable output, yield, utilization, or shipment data."
+executiveSummary: "A Ministry of Electronics and IT release dated 6 November 2026 says that five of 12 approved Semicon 1.0 projects had commenced commercial production as of October 2026. This is an attributed government status statement, not an independent audit of facility operations. It does not establish the scale, yield, product mix, customer qualification, or shipments of the five projects, nor the status of the other seven."
 category: "India & South Asia"
 tags: ["India", "semiconductors", "industrial policy", "manufacturing"]
 author: "Editorial Desk"
@@ -12,8 +12,8 @@ readingTimeMinutes: 6
 confidenceLevel: moderate
 keyFindings:
   - "The India Semiconductor Mission homepage distinguishes project approvals and agreements from later milestones such as groundbreaking and commercial production."
-  - "A Mission post dated 3 November 2026 reports that five named Semicon 1.0 projects had started commercial output: Micron, Kaynes Semicon, CG Semi, CDIL Semiconductors, and Suchi Semicon. This status was not independently audited."
-  - "The public source does not provide comparable facility-level output, yield, utilization, product qualification, or shipment data for those five names."
+  - "A Ministry of Electronics and IT release dated 6 November 2026 says five of 12 approved Semicon 1.0 projects had commenced commercial production as of October 2026. The statement was not independently audited."
+  - "The release does not provide comparable facility-level output, yield, utilization, product qualification, or shipment data, and this article makes no inference about the status of the other seven projects."
 researchLimitations:
   - "The ISM homepage is a live government source and may change; the retrieved snapshot was accessed 2026-12-09."
   - "The production status is an official government statement and was not independently audited against company filings or shipment records."
@@ -26,13 +26,17 @@ sources:
     accessedAt: 2026-12-09
     sourceType: primary
     license: "Live government information page; accessed 2026-12-09. It separately lists approvals, facility milestones, and production status. Specific reuse terms for dynamic content were not shown; this draft uses factual status statements only and reproduces no graphics."
-  - id: ism-semicon-2026-production-post
-    title: "India Semiconductor Mission post on five Semicon 1.0 projects commencing commercial production"
-    publisher: "India Semiconductor Mission, official X account"
-    url: "https://x.com/SemiconIndia/status/2117528829233451088"
-    accessedAt: 2026-12-09
+  - id: meity-semicon-status-2026-11
+    title: "Semicon India Programme: Government update on approved projects and production milestones"
+    publisher: "Press Information Bureau, Ministry of Electronics and Information Technology, Government of India"
+    url: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2333716&lang=2&reg=48"
+    accessedAt: 2026-12-11
     sourceType: primary
-    license: "Post dated 2026-11-03 and embedded on the official ISM homepage. This draft paraphrases its status statement and reproduces neither the post nor its image."
+    license: "Government release dated 2026-11-06. This draft paraphrases the government's status statement and reproduces no release image, table, or graphic."
+revisionHistory:
+  - date: 2026-12-11
+    type: editorial-update
+    summary: "Replaced the social-post source with the later PIB project-count update and removed facility names not needed to support the claim."
 status: draft
 workflowStage: approval
 access: free
@@ -50,7 +54,7 @@ India Semiconductor Mission's public homepage reflects this distinction in its t
 
 ## What the official timeline says
 
-An India Semiconductor Mission post dated 3 November 2026 reports that five Semicon 1.0 projects had started commercial output: Micron, Kaynes Semicon, CG Semi, CDIL Semiconductors, and Suchi Semicon [2](#source-ism-semicon-2026-production-post). The Mission homepage embeds that post and separately lists approvals, agreements, facility milestones, and production status [1](#source-india-semiconductor-mission-home). Its timeline distinguishes operating-status announcements from projects still at agreement or construction stages [1](#source-india-semiconductor-mission-home).
+The Ministry of Electronics and Information Technology reported on 6 November 2026 that, as of October, five of 12 Semicon 1.0 projects had commenced commercial production [2](#source-meity-semicon-status-2026-11). This government-reported count is not an independent audit. The Mission homepage separately lists approvals, agreements, facility milestones, and production status [1](#source-india-semiconductor-mission-home). The count does not identify the project status of each of the other seven and this article does not infer that they are inactive.
 
 This is a meaningful change from a pipeline consisting only of proposed or approved projects. A government-reported start of commercial output is a more advanced status than approval or construction, but the Mission's public summary does not provide comparable output, yields, uptime, product categories, customer qualification, or delivery volumes for all five projects. A status announcement does not establish that a facility supplies a material share of a market.
 
@@ -76,10 +80,10 @@ For policymakers, this distinction is useful when reporting progress. A status d
 
 ## Assessment and confidence
 
-**Verified official status:** a 3 November 2026 Mission post reports that five Semicon 1.0 projects had started commercial output; the homepage separately records approvals and facility milestones [1](#source-india-semiconductor-mission-home) [2](#source-ism-semicon-2026-production-post). **Analytical assessment:** the pipeline is moving beyond announced projects, but the reviewed sources do not establish comparable scale or operational performance.
+**Verified official status:** a 6 November 2026 PIB release says that five of 12 Semicon 1.0 projects had commenced commercial production as of October; the Mission homepage separately records approvals and facility milestones [1](#source-india-semiconductor-mission-home) [2](#source-meity-semicon-status-2026-11). **Analytical assessment:** the pipeline is moving beyond announced projects, but the reviewed sources do not establish comparable scale or operational performance.
 
-Confidence is moderate for the fact that the Mission made these statements on its current public site; confidence is low for any conclusion about aggregate output, self-sufficiency, cost competitiveness, or global market share. The source is dynamic, and the project-status claim was not independently checked against company production data. The assessment should change if the Mission or companies publish dated output, yield, utilization, customer qualification, and shipment data. No total capacity or market-share calculation is made here.
+Confidence is moderate for the official project's reported count; confidence is low for any conclusion about aggregate output, self-sufficiency, cost competitiveness, or global market share. The source is dynamic, and the project-status claim was not independently checked against company production data. The assessment should change if the Mission or companies publish dated output, yield, utilization, customer qualification, and shipment data. No total capacity or market-share calculation is made here.
 
 ## Source and reuse note
 
-The ISM homepage is a live source accessed on 9 December 2026 [1](#source-india-semiconductor-mission-home); it embeds the Mission's 3 November 2026 post listing five projects [2](#source-ism-semicon-2026-production-post). This article attributes the official status claim and reproduces no post text, image, government graphic, or PDF. The reported status was not independently audited against company production or shipment records.
+The ISM homepage is a live source accessed on 9 December 2026 [1](#source-india-semiconductor-mission-home). The 6 November 2026 PIB release provides the dated project count [2](#source-meity-semicon-status-2026-11). This article attributes the official status claim and reproduces no post text, image, government graphic, or PDF. The reported status was not independently audited against company production or shipment records.
