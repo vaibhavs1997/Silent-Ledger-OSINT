@@ -16,8 +16,9 @@
 
 | Requirement | Status | Blocker |
 |---|---|---|
-| Push dedicated branch and open draft PR | BLOCKED | `gh auth status` reports invalid token; DNS/network unavailable. |
-| Full Ubuntu CI | NOT RUN ON CANDIDATE | Needs the candidate branch pushed. Existing main and PR run history includes failed CI runs (see technical audit). |
+| Push dedicated branch | PASS | `feat/phase-a-technical-stabilization` is published on origin. |
+| Open draft PR | BLOCKED | GitHub connector returned 403 for PR creation; CLI credential is invalid; browser is signed out. |
+| Full Ubuntu CI | NOT RUN ON CANDIDATE | Needs a PR event; branch push alone does not trigger this workflow for feature branches. Existing main and PR run history includes failed CI runs (see technical audit). |
 | Three consecutive passes on final SHA | NOT STARTED | No final Ubuntu CI run exists for this candidate. |
 | Eight homepage visual cases | Prepared, not CI-confirmed | Baselines refreshed from inspected Ubuntu artifacts; final suite must confirm. |
 | Complete crawl including external-link status, console, security headers | PARTIAL | Public hostname resolution unavailable in current session; previous GET crawl did not probe external hrefs or browser console. |

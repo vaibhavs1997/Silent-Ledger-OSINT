@@ -16,7 +16,7 @@
 | Static checks | PARTIAL | Lint and Python unit tests pass. Windows Application Control blocks Astro native compiler; local typecheck depends on Astro sync. Existing broad formatting check flags pre-existing files. |
 | Full Ubuntu CI | BLOCKED | Requires pushing the branch and a GitHub Actions run. Current `gh` token is invalid and outbound DNS is unavailable in this environment. |
 | Three consecutive successful final-commit CI runs | NOT STARTED | Requires GitHub access and a green first full CI run. |
-| Draft PR | BLOCKED | Requires publishing the feature branch to GitHub; no remote push or PR was made. |
+| Draft PR | BLOCKED | Feature branch is pushed. GitHub connector denied PR creation (403), GitHub CLI reports invalid token, and the browser session is signed out. Authenticate GitHub to create the draft PR and start candidate CI. |
 
 ## Scope safeguards
 
