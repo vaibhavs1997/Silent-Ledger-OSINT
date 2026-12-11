@@ -1,10 +1,10 @@
 # Phase A Completion Report
 
-**Decision: NO-GO / Phase A incomplete.** The work branch and inspected screenshot updates are prepared locally, but the user’s acceptance criteria require full Ubuntu CI, three consecutive successful runs on the final candidate commit, final live crawl/security/performance checks, and a dedicated draft PR. Those steps are blocked because the current environment has no working GitHub CLI credential, DNS to GitHub/production is unavailable, and the repository connector has not yet been used to publish the candidate. No push or PR has been made. No merge or deployment promotion was attempted.
+**Decision: NO-GO / Phase A incomplete.** The feature branch is published and PR #19 is open. Its current candidate commit (`08f038459dfc18ebcbc84282876026c337b93686`) passed one complete Ubuntu CI run (run 87). The acceptance gate still requires three consecutive successful runs on the final candidate commit, and final live crawl/security/performance checks remain incomplete. No merge or deployment promotion was attempted.
 
 ## Completed
 
-- Created `feat/phase-a-technical-stabilization` from refreshed latest main (`e7e01ac4d242962945dd7dce686c73eb066cfca9`).
+- Created `feat/phase-a-technical-stabilization` from refreshed latest main (`e7e01ac4d242962945dd7dce686c73eb066cfca9`); branch head: `08f038459dfc18ebcbc84282876026c337b93686`.
 - Confirmed initial working tree was clean; preserved prior merged implementation.
 - Investigated merge safeguards/history; found auto-merge disabled but no main protection/ruleset or required review/check enforcement.
 - Inspected actual vs expected Ubuntu screenshots for both themes and all four widths; refreshed only the eight stale homepage snapshots; retained the 1% visual threshold.
@@ -17,14 +17,18 @@
 | Requirement | Status | Blocker |
 |---|---|---|
 | Push dedicated branch | PASS | `feat/phase-a-technical-stabilization` is published on origin. |
-| Open draft PR | BLOCKED | GitHub connector returned 403 for PR creation; CLI credential is invalid; browser is signed out. |
-| Full Ubuntu CI | NOT RUN ON CANDIDATE | Needs a PR event; branch push alone does not trigger this workflow for feature branches. Existing main and PR run history includes failed CI runs (see technical audit). |
-| Three consecutive passes on final SHA | NOT STARTED | No final Ubuntu CI run exists for this candidate. |
-| Eight homepage visual cases | Prepared, not CI-confirmed | Baselines refreshed from inspected Ubuntu artifacts; final suite must confirm. |
+| Open PR | PASS | [PR #19](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/19) is open against `main` (not a draft). |
+| Full Ubuntu CI | PASS, 1 run | [Run 87](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48740989270) succeeded on the candidate SHA. All configured steps passed, including visual regression. |
+| Three consecutive passes on final SHA | INCOMPLETE | One successful run is verified; two more consecutive passes on the final candidate SHA are required. |
+| Eight homepage visual cases | PASS in CI | Run 87 passed the configured visual suite on Ubuntu. The eight updated homepage cases were inspected before their baselines were refreshed; threshold remains unchanged. |
 | Complete crawl including external-link status, console, security headers | PARTIAL | Public hostname resolution unavailable in current session; previous GET crawl did not probe external hrefs or browser console. |
 | Lighthouse and manual accessibility | NOT RUN | No local build due blocked native binary; no candidate deployment. |
 | Production vulnerability refresh | PARTIAL | Cached offline audit zero; registry network unavailable. |
 | Repository settings | ACTION REQUIRED | An administrator must enable PR/review/required-check protections. Auto-merge stays disabled. |
+
+## Ubuntu CI evidence
+
+Run 87 (`48740989270`) completed successfully on `08f038459dfc18ebcbc84282876026c337b93686`. The `validate` job passed dependency installation, Astro sync, typecheck, Astro check, lint, formatting, unit tests, Python tests, Chromium setup, production build, end-to-end tests, GA4-readiness tests, and visual regression tests. This is one of the three consecutive successes required by the roadmap; do not declare Phase A stable until two further runs pass on the same final candidate commit.
 
 ## Local check results
 
