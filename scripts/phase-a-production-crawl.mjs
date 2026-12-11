@@ -113,13 +113,10 @@ for (let routeIndex = 0; routeIndex < routeUrls.length; routeIndex += 1) {
         if (url.origin === origin.origin) {
           const targetUrl = url.href.split('#')[0];
           localTargets.add(targetUrl);
-          if (
-            !/\.[a-z\d]{2,8}$/i.test(url.pathname) &&
-            !routeUrls.includes(targetUrl)
-          )
+          if (!/\.[a-z\d]{2,8}$/i.test(url.pathname) && !routeUrls.includes(targetUrl))
             routeUrls.push(targetUrl);
-        }
-        else if (url.protocol === 'http:' || url.protocol === 'https:') externalLinks.add(url.href);
+        } else if (url.protocol === 'http:' || url.protocol === 'https:')
+          externalLinks.add(url.href);
         record.links.push(url.href);
       }
       for (const attribute of ['src', 'srcset']) {
