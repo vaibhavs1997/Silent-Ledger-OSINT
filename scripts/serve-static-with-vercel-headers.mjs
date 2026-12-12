@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve('dist');
 const configPath = fileURLToPath(new URL('../vercel.json', import.meta.url));
 const config = JSON.parse(await readFile(configPath, 'utf8'));
-const securityHeaders = (config.headers ?? []).flatMap((rule) => rule.headers ?? []);
 const contentTypes = new Map([
   ['.css', 'text/css; charset=utf-8'],
   ['.html', 'text/html; charset=utf-8'],
@@ -26,7 +25,6 @@ const contentTypes = new Map([
 ]);
 
 const server = createServer(async (request, response) => {
-  for (const header of securityHeaders) response.setHeader(header.key, header.value);
   // HSTS is configured at the Vercel project layer and confirmed on production.
   response.setHeader('Strict-Transport-Security', 'max-age=63072000');
   response.setHeader('Cache-Control', 'no-store');
@@ -42,6 +40,11 @@ const server = createServer(async (request, response) => {
   } catch {
     response.writeHead(400).end();
     return;
+  }
+  for (const rule of config.headers) {
+    if (rule.source === '/(.*)' || rule.source === requestedPath) {
+      for (const header of rule.headers) response.setHeader(header.key, header.value);
+    }
   }
 
   if (!requestedPath.endsWith('/') && !path.extname(requestedPath)) {
@@ -64,9 +67,13 @@ const server = createServer(async (request, response) => {
     if (info.isDirectory()) filePath = path.join(filePath, 'index.html');
     else if (!info.isFile()) throw new Error('Requested path is not a file.');
     await stat(filePath);
-    response.writeHead(200, {
-      'Content-Type': contentTypes.get(path.extname(filePath)) ?? 'application/octet-stream',
-    });
+    if (!response.hasHeader('Content-Type')) {
+      response.setHeader(
+        'Content-Type',
+        contentTypes.get(path.extname(filePath)) ?? 'application/octet-stream',
+      );
+    }
+    response.writeHead(200);
   } catch {
     filePath = path.join(root, '404.html');
     try {

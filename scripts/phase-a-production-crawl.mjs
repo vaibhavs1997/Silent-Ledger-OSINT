@@ -224,6 +224,9 @@ const robotsStatus = robotsResponse.status;
 const rssResponse = await request(new URL('/rss.xml', origin));
 if (robotsStatus !== 200) errors.push({ type: 'robots-status', status: robotsStatus });
 if (rssResponse.status !== 200) errors.push({ type: 'rss-status', status: rssResponse.status });
+if (rssResponse.headers.get('content-type')?.split(';')[0].trim() !== 'application/rss+xml') {
+  errors.push({ type: 'rss-content-type', contentType: rssResponse.headers.get('content-type') });
+}
 if (notFoundResponse.status !== 404)
   errors.push({
     type: 'not-found-status',

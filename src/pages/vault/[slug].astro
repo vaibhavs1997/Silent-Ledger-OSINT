@@ -160,7 +160,15 @@ const csvHref = `data:text/csv;charset=utf-8,period,value,retrievedAt%0A${encode
         <dt class="font-mono text-xs uppercase tracking-wider text-muted">License</dt><dd
           class="mt-1 text-ink"
         >
-          {source.license}
+          {
+            source.licenseUrl ? (
+              <a class="text-amber underline" href={source.licenseUrl}>
+                {source.license}
+              </a>
+            ) : (
+              source.license
+            )
+          }
         </dd>
       </div>
       <div>

@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import json
+import math
+import re
 import sys
 import tempfile
 import time
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any, Callable
 
@@ -28,6 +30,7 @@ class Adapter:
     unit: str
     frequency: str
     stale_after_days: int
+    minimum_value: float = -100
 
 
 def request_json(url: str, params: dict[str, str]) -> dict[str, Any]:
@@ -80,7 +83,7 @@ def world_bank_adapter() -> list[dict[str, Any]]:
 
 
 ADAPTERS = (
-    Adapter('us-treasury-marketable-average-rate', 'us-treasury-fiscal-data', treasury_adapter, '%', 'monthly', 120),
+    Adapter('us-treasury-marketable-average-rate', 'us-treasury-fiscal-data', treasury_adapter, '%', 'monthly', 120, minimum_value=0),
     Adapter('india-consumer-price-inflation', 'world-bank-wdi', world_bank_adapter, '%', 'annual', 800),
 )
 
@@ -89,13 +92,19 @@ def validate_observations(adapter: Adapter, observations: list[dict[str, Any]]) 
     if not observations:
         raise ValueError(f'{adapter.indicator_id}: no observations returned')
     periods = [row['period'] for row in observations]
-    if len(periods) != len(set(periods)):
+    pattern = r'[0-9]{4}' if adapter.frequency == 'annual' else r'[0-9]{4}-[0-9]{2}(?:-[0-9]{2})?'
+    for period in periods:
+        if not isinstance(period, str) or not re.fullmatch(pattern, period):
+            raise ValueError(f'{adapter.indicator_id}: invalid {adapter.frequency} period')
+        year, month, day = (period.split('-') + ['01', '01'])[:3]
+        date(int(year), int(month), int(day))
+    if len(periods) != len({period[:7] for period in periods}):
         raise ValueError(f'{adapter.indicator_id}: duplicate observation periods')
     if periods != sorted(periods):
         raise ValueError(f'{adapter.indicator_id}: observations are not chronological')
-    if any(not isinstance(row['value'], (int, float)) for row in observations):
-        raise ValueError(f'{adapter.indicator_id}: non-numeric observation')
-    if any(row['value'] < -100 or row['value'] > 100 for row in observations):
+    if any(type(row['value']) not in (int, float) or not math.isfinite(row['value']) for row in observations):
+        raise ValueError(f'{adapter.indicator_id}: expected a finite numeric observation')
+    if any(not adapter.minimum_value <= row['value'] <= 100 for row in observations):
         raise ValueError(f'{adapter.indicator_id}: value outside percentage range')
 
 
@@ -196,7 +205,7 @@ def main() -> int:
     try:
         snapshot = build_snapshot(retrieved_at)
         with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=OUTPUT.parent, delete=False) as handle:
-            json.dump(snapshot, handle, indent=2)
+            json.dump(snapshot, handle, indent=2, allow_nan=False)
             handle.write('\n')
             temporary_path = Path(handle.name)
         temporary_path.replace(OUTPUT)
