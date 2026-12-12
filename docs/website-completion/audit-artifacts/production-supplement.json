@@ -1,0 +1,830 @@
+{
+  "checkedAt": "2026-12-12T06:58:13.427Z",
+  "origin": "https://www.silentledger.co.in",
+  "redirects": [
+    {
+      "url": "http://silentledger.co.in/",
+      "status": 308,
+      "location": "https://silentledger.co.in/"
+    },
+    {
+      "url": "https://silentledger.co.in/",
+      "status": 308,
+      "location": "https://www.silentledger.co.in/"
+    },
+    {
+      "url": "https://www.silentledger.co.in/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "http://www.silentledger.co.in/",
+      "status": 308,
+      "location": "https://www.silentledger.co.in/"
+    },
+    {
+      "url": "https://www.silentledger.co.in/",
+      "status": 200,
+      "location": null
+    },
+    {
+      "url": "https://silentledger.co.in/",
+      "status": 308,
+      "location": "https://www.silentledger.co.in/"
+    },
+    {
+      "url": "https://www.silentledger.co.in/",
+      "status": 200,
+      "location": null
+    }
+  ],
+  "certificates": [
+    {
+      "host": "www.silentledger.co.in",
+      "authorized": true,
+      "protocol": "TLSv1.3",
+      "issuer": "Let's Encrypt",
+      "validFrom": "Dec  8 13:02:51 2026 GMT",
+      "validTo": "Mar  8 13:02:50 2027 GMT"
+    },
+    {
+      "host": "silentledger.co.in",
+      "authorized": true,
+      "protocol": "TLSv1.3",
+      "issuer": "Let's Encrypt",
+      "validFrom": "Dec  8 13:02:50 2026 GMT",
+      "validTo": "Mar  8 13:02:49 2027 GMT"
+    }
+  ],
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "title": "The Briefing · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": [],
+      "h1": ["The Briefing"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/about",
+      "status": 200,
+      "title": "About Silent Ledger | Independent Public Research",
+      "canonical": "https://www.silentledger.co.in/about/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["About the Ledger"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/archive",
+      "status": 200,
+      "title": "Intelligence Archive · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/archive/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Intelligence Archive"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/categories",
+      "status": 200,
+      "title": "Categories · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/categories/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Categories"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/categories/geopolitics-strategy",
+      "status": 200,
+      "title": "Geopolitics & Strategy · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/categories/geopolitics-strategy/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Geopolitics & Strategy"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/categories/global-economy-trade",
+      "status": 200,
+      "title": "Global Economy & Trade · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/categories/global-economy-trade/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Global Economy & Trade"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/categories/india-south-asia",
+      "status": 200,
+      "title": "India & South Asia · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/categories/india-south-asia/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["India & South Asia"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/categories/technology-strategic-resources",
+      "status": 200,
+      "title": "Technology & Strategic Resources · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/categories/technology-strategic-resources/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Technology & Strategic Resources"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/contact",
+      "status": 200,
+      "title": "Contact · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/contact/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Contact"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/intelligence",
+      "status": 200,
+      "title": "Intelligence · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/intelligence/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Intelligence"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/newsletter",
+      "status": 200,
+      "title": "Newsletter · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/newsletter/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Newsletter"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/research",
+      "status": 200,
+      "title": "Research Dossiers · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/research/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Research Dossiers"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/signals",
+      "status": 200,
+      "title": "Emerging Signals · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/signals/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Emerging Signals"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/vault",
+      "status": 200,
+      "title": "Data Vault · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/vault/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Data Vault"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/vault/baltic-dry-index",
+      "status": 200,
+      "title": "Baltic Dry Index · Data Vault",
+      "canonical": "https://www.silentledger.co.in/vault/baltic-dry-index/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Baltic Dry Index"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/vault/global-food-price-index",
+      "status": 200,
+      "title": "Global Food Price Index · Data Vault",
+      "canonical": "https://www.silentledger.co.in/vault/global-food-price-index/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Global Food Price Index"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/vault/india-consumer-price-inflation",
+      "status": 200,
+      "title": "India consumer price inflation · Data Vault",
+      "canonical": "https://www.silentledger.co.in/vault/india-consumer-price-inflation/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["India consumer price inflation"],
+      "downloadLinks": [
+        {
+          "filename": "india-consumer-price-inflation.csv",
+          "header": "period,value,retrievedAt",
+          "rows": 66,
+          "everyRowMatchesPublicJson": true
+        }
+      ],
+      "reducedMotion": true
+    },
+    {
+      "path": "/vault/us-treasury-marketable-average-rate",
+      "status": 200,
+      "title": "U.S. Treasury marketable debt average rate · Data Vault",
+      "canonical": "https://www.silentledger.co.in/vault/us-treasury-marketable-average-rate/",
+      "description": true,
+      "robots": null,
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["U.S. Treasury marketable debt average rate"],
+      "downloadLinks": [
+        {
+          "filename": "us-treasury-marketable-average-rate.csv",
+          "header": "period,value,retrievedAt",
+          "rows": 100,
+          "everyRowMatchesPublicJson": true
+        }
+      ],
+      "reducedMotion": true
+    },
+    {
+      "path": "/search",
+      "status": 200,
+      "title": "Search · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/search/",
+      "description": true,
+      "robots": "noindex,follow",
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Search the Ledger"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/methodology",
+      "status": 200,
+      "title": "Research Methodology · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/methodology/",
+      "description": true,
+      "robots": "noindex,follow",
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Research Methodology"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/editorial-policy",
+      "status": 200,
+      "title": "Editorial Policy · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/editorial-policy/",
+      "description": true,
+      "robots": "noindex,follow",
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Editorial Policy"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/corrections",
+      "status": 200,
+      "title": "Corrections Policy · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/corrections/",
+      "description": true,
+      "robots": "noindex,follow",
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Corrections Policy"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/privacy",
+      "status": 200,
+      "title": "Privacy Policy · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/privacy/",
+      "description": true,
+      "robots": "noindex,follow",
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Privacy Policy"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/terms",
+      "status": 200,
+      "title": "Terms of Use · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/terms/",
+      "description": true,
+      "robots": "noindex,follow",
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Terms of Use"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/disclaimer",
+      "status": 200,
+      "title": "Disclaimer · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/disclaimer/",
+      "description": true,
+      "robots": "noindex,follow",
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["Disclaimer"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/briefs/supply-chain-fragmentation.md",
+      "status": 200,
+      "title": "Withdrawn entry · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/briefs/supply-chain-fragmentation.md/",
+      "description": true,
+      "robots": "noindex,follow",
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": ["BreadcrumbList"],
+      "h1": ["This sample entry is not published"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    },
+    {
+      "path": "/design-system",
+      "status": 200,
+      "title": "Design System · Silent Ledger OSINT",
+      "canonical": "https://www.silentledger.co.in/design-system/",
+      "description": true,
+      "robots": "noindex,follow",
+      "ogTitle": true,
+      "twitterCard": true,
+      "structuredData": [],
+      "h1": ["Design system"],
+      "downloadLinks": [],
+      "reducedMotion": true
+    }
+  ],
+  "exclusions": [
+    {
+      "entry": 1,
+      "family": "intelligence",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "entry": 2,
+      "family": "intelligence",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "entry": 3,
+      "family": "intelligence",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "entry": 4,
+      "family": "intelligence",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "entry": 5,
+      "family": "intelligence",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "entry": 6,
+      "family": "intelligence",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "entry": 7,
+      "family": "vault",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "path": "/intelligence/__citation-render-test",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "path": "/archive/2",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "path": "/tags/semiconductors",
+      "status": 404,
+      "branded": true
+    },
+    {
+      "path": "/__phase_a_not_found_check__",
+      "status": 404,
+      "branded": true
+    }
+  ],
+  "failedRequests": [],
+  "cspViolations": [],
+  "pageErrors": [],
+  "assets": [
+    {
+      "path": "/_astro/BaseLayout.BHLMK4ff.css",
+      "status": 200,
+      "cache": "public, max-age=31536000, immutable",
+      "bytes": null
+    },
+    {
+      "path": "/scripts/theme-init.js",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "bytes": "285"
+    },
+    {
+      "path": "/fonts/jetbrains-mono-latin-400.woff2",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "bytes": "21168"
+    },
+    {
+      "path": "/fonts/jetbrains-mono-latin-700.woff2",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "bytes": "21908"
+    },
+    {
+      "path": "/_astro/silent-ledger-emblem.BMZYExYj_Ldt2W.webp",
+      "status": 200,
+      "cache": "public, max-age=31536000, immutable",
+      "bytes": "6334"
+    },
+    {
+      "path": "/fonts/merriweather-latin-400.woff2",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "bytes": "49168"
+    },
+    {
+      "path": "/images/categories/india-south-asia.webp",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "bytes": "46704"
+    },
+    {
+      "path": "/images/categories/geopolitics-skyline.webp",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "bytes": "110274"
+    },
+    {
+      "path": "/images/categories/global-trade-port.webp",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "bytes": "86834"
+    },
+    {
+      "path": "/images/categories/strategic-technology-wafer.webp",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "bytes": "43504"
+    },
+    {
+      "path": "/fonts/merriweather-latin-700.woff2",
+      "status": 200,
+      "cache": "public, max-age=0, must-revalidate",
+      "bytes": "48660"
+    }
+  ],
+  "keyboard": [
+    {
+      "name": "Skip to content",
+      "element": "A",
+      "outline": "solid 2px",
+      "visibleFocus": true
+    },
+    {
+      "name": "Silent Ledger home",
+      "element": "A",
+      "outline": "solid 2px",
+      "visibleFocus": true
+    },
+    {
+      "name": "MENU",
+      "element": "SUMMARY",
+      "outline": "solid 2px",
+      "visibleFocus": true
+    }
+  ],
+  "externalGet": [
+    {
+      "url": "https://unsplash.com/photos/aerial-view-of-a-city-skyline-at-dusk-3mdHgIGJdrM",
+      "status": 401,
+      "finalOrigin": "https://unsplash.com",
+      "title": "Checking your browser before accessing unsplash.com"
+    },
+    {
+      "url": "https://unsplash.com/photos/nighttime-view-of-a-brightly-lit-cargo-port-WntMSebuWBo",
+      "status": 401,
+      "finalOrigin": "https://unsplash.com",
+      "title": "Checking your browser before accessing unsplash.com"
+    },
+    {
+      "url": "https://unsplash.com/photos/silicon-wafer-with-iridescent-microchip-grid-qOx9KsvpqcM",
+      "status": 401,
+      "finalOrigin": "https://unsplash.com",
+      "title": "Checking your browser before accessing unsplash.com"
+    },
+    {
+      "url": "https://unsplash.com/photos/a-city-with-tall-buildings-nq5fsoTxwnw",
+      "status": 401,
+      "finalOrigin": "https://unsplash.com",
+      "title": "Checking your browser before accessing unsplash.com"
+    },
+    {
+      "url": "https://www.balticexchange.com/en/data-services/methodology/market-data.html",
+      "status": 200,
+      "finalOrigin": "https://www.balticexchange.com",
+      "title": "Market Data"
+    },
+    {
+      "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG",
+      "status": 403,
+      "finalOrigin": "https://data.worldbank.org",
+      "title": "Just a moment..."
+    },
+    {
+      "url": "https://support.google.com/analytics/answer/11593727",
+      "status": 200,
+      "finalOrigin": "https://support.google.com",
+      "title": "Data collection - Analytics Help"
+    },
+    {
+      "url": "https://support.google.com/analytics/answer/11397207",
+      "status": 200,
+      "finalOrigin": "https://support.google.com",
+      "title": "[GA4] Cookie usage on websites - Analytics Help"
+    }
+  ],
+  "productionTests": {
+    "startedAt": "2026-12-12T06:56:54.338Z",
+    "initial": [
+      {
+        "name": "axe WCAG accessibility audit: all public routes (dark)",
+        "outcome": "expected"
+      },
+      {
+        "name": "axe WCAG accessibility audit: all public routes (light)",
+        "outcome": "expected"
+      },
+      {
+        "name": "homepage audit screenshots at supported viewport widths and both themes",
+        "outcome": "expected"
+      },
+      {
+        "name": "keyboard-only navigation reaches map, charts, theme and consent controls",
+        "outcome": "expected"
+      },
+      {
+        "name": "production analytics remains inactive while GA4 is on hold",
+        "outcome": "expected"
+      },
+      {
+        "name": "briefing homepage preserves the public experience",
+        "outcome": "expected"
+      },
+      {
+        "name": "homepage intelligence dashboard stacks without overflow in both themes at target widths",
+        "outcome": "expected"
+      },
+      {
+        "name": "illustrative category photography is local, lazy loaded and attributed",
+        "outcome": "expected"
+      },
+      {
+        "name": "map selection is keyboard accessible and shows only approved country provenance",
+        "outcome": "expected"
+      },
+      {
+        "name": "economic charts expose actual observations and period filters without substitute data",
+        "outcome": "expected"
+      },
+      {
+        "name": "existing public routes remain available",
+        "outcome": "expected"
+      },
+      {
+        "name": "research page follows the shared shell and responsive layout in both themes",
+        "outcome": "expected"
+      },
+      {
+        "name": "About page covers the editorial mission and stays within the homepage shell",
+        "outcome": "expected"
+      },
+      {
+        "name": "Data Vault exposes verified details, history, filtering, and unavailable states",
+        "outcome": "expected"
+      },
+      {
+        "name": "draft entries are not publicly routable or listed",
+        "outcome": "expected"
+      },
+      {
+        "name": "all Phase 3 public routes render",
+        "outcome": "expected"
+      },
+      {
+        "name": "responsive navigation fits representative viewport widths",
+        "outcome": "expected"
+      },
+      {
+        "name": "mobile navigation opens and moves focus using the keyboard",
+        "outcome": "expected"
+      },
+      {
+        "name": "all rendered internal links resolve",
+        "outcome": "unexpected"
+      },
+      {
+        "name": "unknown routes render the custom 404 page",
+        "outcome": "expected"
+      },
+      {
+        "name": "search is static, filterable, and excludes unpublished content",
+        "outcome": "expected"
+      },
+      {
+        "name": "newsletter and analytics remain disabled until approval",
+        "outcome": "expected"
+      },
+      {
+        "name": "RSS and robots preserve distribution safeguards",
+        "outcome": "unexpected"
+      }
+    ],
+    "repeat": {
+      "name": "all rendered internal links resolve",
+      "outcome": "passed",
+      "durationSeconds": 59.6
+    },
+    "rssExpected": "application/rss+xml",
+    "rssActual": "application/xml"
+  },
+  "lighthouse": {
+    "desktop": {
+      "testedAt": "2026-12-12T06:58:59.342Z",
+      "version": "13.7.0",
+      "origin": "https://www.silentledger.co.in/",
+      "scores": {
+        "performance": 0.98,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1,
+        "agentic-browsing": 1
+      },
+      "metrics": {
+        "first-contentful-paint": "0.4 s",
+        "largest-contentful-paint": "0.4 s",
+        "speed-index": "1.7 s",
+        "total-blocking-time": "0 ms",
+        "cumulative-layout-shift": "0.028"
+      },
+      "console": [
+        {
+          "source": "network",
+          "description": "Failed to load resource: the server responded with a status of 404 ()",
+          "sourceLocation": {
+            "type": "source-location",
+            "url": "https://www.silentledger.co.in/favicon.ico",
+            "urlProvider": "network",
+            "line": 0,
+            "column": 0
+          }
+        }
+      ],
+      "contrastScore": 1
+    },
+    "mobile": {
+      "testedAt": "2026-12-12T07:00:02.580Z",
+      "version": "13.7.0",
+      "origin": "https://www.silentledger.co.in/",
+      "scores": {
+        "performance": 1,
+        "accessibility": 1,
+        "best-practices": 0.96,
+        "seo": 1,
+        "agentic-browsing": 1
+      },
+      "metrics": {
+        "first-contentful-paint": "1.4 s",
+        "largest-contentful-paint": "1.4 s",
+        "speed-index": "1.4 s",
+        "total-blocking-time": "0 ms",
+        "cumulative-layout-shift": "0"
+      },
+      "console": [
+        {
+          "source": "network",
+          "description": "Failed to load resource: the server responded with a status of 404 ()",
+          "sourceLocation": {
+            "type": "source-location",
+            "url": "https://www.silentledger.co.in/favicon.ico",
+            "urlProvider": "network",
+            "line": 0,
+            "column": 0
+          }
+        }
+      ],
+      "contrastScore": 1
+    }
+  }
+}

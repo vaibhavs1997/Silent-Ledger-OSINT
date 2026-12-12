@@ -42,6 +42,15 @@ class FetchDataTests(unittest.TestCase):
             with self.subTest(period=period, value=value), self.assertRaises(ValueError):
                 validate_observations(adapter, [{'period': period, 'value': value}])
 
+    def test_adapters_reject_boolean_percentages_before_conversion(self):
+        for adapter, payload in [
+            (fetch_data.treasury_adapter, {'data': [{'record_date': '2026-11-30', 'avg_interest_rate_amt': False}]}),
+            (fetch_data.world_bank_adapter, [{}, [{'date': '2025', 'value': True}]]),
+        ]:
+            with self.subTest(adapter=adapter.__name__), patch.object(fetch_data, 'request_json', return_value=payload):
+                with self.assertRaisesRegex(ValueError, 'numeric source percentage'):
+                    adapter()
+
     def test_failed_refresh_preserves_snapshot_and_healthy_retry_replaces_it(self):
         treasury, world_bank = fetch_data.ADAPTERS
         monthly = replace(treasury, fetch=lambda: [{'period': '2024-02-29', 'value': 3}])

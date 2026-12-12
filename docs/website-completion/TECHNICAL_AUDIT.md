@@ -1,43 +1,33 @@
-# Technical Audit
+# Technical audit
 
-**Reviewed main commit:** `0e9014c7aa6cf3e69ba3da5c24370250de52bd26` (PR #19 merge)
-**PR #19 feature head:** `342ec9fc0a70c27b1ab5a4a12119783151be0ee8`
+Reviewed on 12 December 2026. The GitHub main branch and Vercel production alias both reported `d9572029aa03ff94bf24677964b1893808ca3adc`. Findings below distinguish repository settings, deployed behavior and changes proposed by the verification branch.
 
-## Safeguards and merge history
+## Repository controls
 
-| Finding | Severity | Evidence |
-|---|---|---|
-| `main` has no protection/ruleset | High | Authenticated GitHub Settings > Branches page showed only the Add ruleset / Add classic protection actions and no configured rules. No repository setting changed. |
-| Auto-merge disabled | Low | Earlier repository metadata showed `allow_auto_merge=false`; it was not enabled by this closure. |
-| Required review and CI enforcement absent | High | No branch rule/ruleset is configured, so required review and CI enforcement are not enforced at repository level. |
-| Prior merges proceeded while validation failed | High | PR #10 Astro check failed; PR #17 and #18 visual tests failed. Observed main merge CI runs for #11–#18 also failed. GitHub identifies the repository owner as merger; intent/authorization cannot be inferred. |
-| Intervention needed | High | Administrator should require PRs, at least one independent approval and full `Quality validation`, require up-to-date branches, prevent force-push/deletion, and keep auto-merge off. |
-| Dependabot alerts disabled | High | Authenticated GitHub Security > Dependabot alerts reports “Dependabot alerts are disabled.” No setting was changed. |
+| Control | Live evidence | Assessment |
+| --- | --- | --- |
+| Main branch | Effective branch rules include deletion and non-fast-forward restrictions, a pull request requirement and strict `validate` from GitHub Actions (integration 15368). Ruleset 29272253 is active, targets main and lists zero bypass actors. Auto-merge is disabled. | PR and current CI enforced. The classic protection endpoint returns 404 because enforcement comes from a ruleset. |
+| Review gate | The ruleset dismisses stale reviews and requires resolved conversations. Its approving-review count is **0**. | High governance gap against the previously documented independent-approval control. An administrator must configure one required approval and ensure an eligible second reviewer is available. |
+| Dependabot | Paginated open-alert endpoint returned zero. Security updates are enabled. The checkout has no periodic version-update configuration. | Prior disabled-alert finding superseded. Security updates and periodic version-update PRs are separate settings. |
+| Secret scanning | Repository metadata reports secret scanning and push protection enabled. The open-alert endpoint returned zero. Non-provider pattern detection and validity checks are disabled. | Verified for configured detectors. Tracked path inventory found no environment file, private-key extension, PDF, Word or Excel document. Contents and historical clones have no blanket clearance. |
+| Workflow access | Repository default token permissions are read-only, and workflow PR approval is disabled. All three tracked workflows use `contents: read`. The scheduled fetch uploads artifacts and has no push step. | Read-only scope verified. Third-party supply-chain exposure remains through action major-version tags and floating tool/runtime versions. |
+| Source exposure | GitHub marks the repository public. Main tracks five editorial drafts, one draft test fixture, one withdrawn item, and four approval packages. The stakeholder review includes legal and editorial holds. | High. Public-source access persists even when a page is absent from the site. The owner must classify the material, restrict access as appropriate and assess branches, history, forks and existing copies. Moving current files alone cannot revoke previous access. |
 
-## Local check results
+Evidence comes from authenticated reads of repository metadata, effective branch rules, ruleset detail, repository alert counts and Actions permissions. [Active ruleset](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/rules/29272253) · [GitHub rule definitions](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
 
-| Check | Result | Detail |
-|---|---|---|
-| ESLint | PASS | `npm run lint`. |
-| Python unit tests | PASS | 3 tests with `python -m unittest discover -s scripts/tests`; optional charset-detector warning. |
-| Offline npm audit | PASS, limited | `npm audit --offline`: 0 known vulnerabilities in cached advisory data; registry freshness unverified. |
-| TypeScript | BLOCKED | `npm run typecheck` reports Astro collection types as `never`; generated types require `astro sync`. |
-| Astro sync/check/build | BLOCKED by Windows Application Control | Policy blocks `@bruits/satteri-win32-arm64-msvc/satteri_napi.win32-arm64-msvc.node`. No bypass was attempted. |
-| Vitest | BLOCKED locally | Vite `UNRESOLVED_ENTRY` for existing `vitest.config.ts` in this Windows installation. |
-| Formatting | FAIL (pre-existing files) | `npm run format:check` flags 19 existing files across unrelated config/pages/style/test code. No broad formatting changes applied. |
-| Online dependency audit | BLOCKED | DNS request to `registry.npmjs.org` failed. Cached offline audit is not a fresh vulnerability check. GitHub Dependabot alert inventory is unavailable while alerts are disabled. |
+## Dependencies and build
 
-## Source and behavior review
+- The committed npm v3 lockfile supported a clean Ubuntu `npm ci`. A fresh registry-backed `npm audit --audit-level=low` reported zero vulnerabilities on 12 December.
+- Baseline Python requirements specified only `requests`. The verification branch pins the five packages resolved in the baseline Ubuntu job. Its Ubuntu `pip-audit` reported no known vulnerabilities. A fresh isolated Windows installation of these exact pins passed `pip check`; each version's PyPI release metadata listed zero advisories on 12 December. Windows Application Control blocked the local pip-audit import of tomli. The Windows ingestion tests passed with a character-detector warning.
+- The Python pins fix package-version drift. CI still resolves operating-system images, Node and Python versions, action tags and audit tooling over time. Byte-identical build output across dates has not been demonstrated.
+- Baseline Ubuntu CI passed Astro sync, TypeScript, Astro checks, ESLint, formatting, build including metadata and CSP hashes, 18 unit tests, 3 Python tests, 27 end-to-end tests, 1 GA4 readiness test, 54 visual tests, production crawl and both Lighthouse captures. Earlier failing merge runs and local Windows issues describe earlier executions. Use the final completion report for candidate-specific results. [Baseline Ubuntu run](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48779005499)
 
-- Map geometry is bundled Natural Earth GeoJSON plus a bundled Kashmir disputed-area overlay. Existing E2E asserts no common hosted-map requests, unselected India fill matches other countries, keyboard selection works, map zoom/pan/reset work, and detail content reflects approved research/data. The map intentionally maps the Kashmir overlay to India per the requested product representation; that is a representation choice, not a consensus depiction.
-- Economic charts read the Data Vault observations; they display periodic snapshots with publisher/freshness/period. E2E source asserts chart marks match observations, filters update period labels and axis domains, bars include zero baseline and unavailable indicators stay unavailable.
-- Analytics consent is local preference state; GA4 is gated by a disabled-by-default flag in source and choice dispatch occurs only after an explicit action. Existing readiness tests cover no collection before consent; final Ubuntu execution is pending.
-- Fonts and map geometry are local. Category photos are local WebP, lazy loaded, labeled illustrative and have credits/source URLs in `src/pages/index.astro`; actual license terms were not independently re-verified during this pass.
+## Production and recovery
 
-## Production security and vulnerability posture
+- Looking up the canonical hostname in Vercel returned READY production deployment `dpl_5hafiAxGHbg4wuUippLJ5BUS9QhS`, source branch main and the full baseline SHA above. Both www and apex appear on the deployment alias list. Project framework is Astro.
+- The production environment inventory returned two production-targeted GA4 keys and zero hidden production entries. The read used decryption disabled. The deployed homepage returned HTTP 200, with the public analytics control set to false, no enabled control and no Google tag loader URL. The canonical origin is supplied by the source default. See the route and crawl reports for rendered URLs, production headers and other public integration checks.
+- The production list included two earlier READY deployments. The immediately preceding deployment's SHA `94ab8e7` has failed main CI and requires diagnosis before it could be considered a recovery target. The Vercel rollback-candidate permission returned HTTP 403. The owner must verify an eligible, tested target and release-authority access. The corrected [recovery procedure](../DEPLOYMENT_AND_ROLLBACK.md) documents the checks. No live rollback drill occurred.
+- A production runtime query grouped error/fatal logs over 30 minutes and returned no groups. The team endpoint reported Observability Plus disabled. Runtime logs have limited coverage for a static site. No external availability alert, monitored contact or end-to-end incident notification was evidenced. The operator must supply a monitor and delivery test or identify the existing evidence.
+- Search Console's DNS verification and sitemap submission were stakeholder-reported on 10 December. Current coverage, accepted sitemap, indexing and field Web Vitals require account evidence.
 
-Production Lighthouse Best Practices scored 100 and did not report a security-audit failure, but raw response header values could not be retrieved because the current shell cannot resolve the production hostname. Do not infer the exact CSP/HSTS/referrer/clickjacking header values from the Lighthouse score. Registry-backed dependency checks remain unverified; the offline audit returned zero findings in cached metadata, and GitHub Dependabot alerts are disabled.
-
-## Exact Windows native compiler restriction
-
-Astro CLI cannot load its platform binding because Windows Application Control blocks `satteri_napi.win32-arm64-msvc.node`. Astro-generated collection types therefore remain unavailable and downstream `tsc` errors are expected before `astro sync`. Run `npx astro sync`, `npm run astro:check`, and production build on Ubuntu CI. Do not disable, evade or weaken the Windows policy.
+Historical claims that branch rules, Dependabot and production headers were absent must be evaluated against these dated API reads and the current [crawl report](WEBSITE_CRAWL_REPORT.md). Technical review does not authorize editorial releases, removal of holds, or commercial activation.

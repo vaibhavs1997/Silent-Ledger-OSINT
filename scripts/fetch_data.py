@@ -50,6 +50,12 @@ def request_json(url: str, params: dict[str, str]) -> dict[str, Any]:
     raise RuntimeError(f'Request failed after {MAX_RETRIES} attempts: {url}') from last_error
 
 
+def parse_percentage(value: Any) -> float:
+    if type(value) not in (str, int, float):
+        raise ValueError('Expected a numeric source percentage')
+    return float(value)
+
+
 def treasury_adapter() -> list[dict[str, Any]]:
     payload = request_json(
         'https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v2/accounting/od/avg_interest_rates',
@@ -61,7 +67,7 @@ def treasury_adapter() -> list[dict[str, Any]]:
         },
     )
     observations = [
-        {'period': row['record_date'], 'value': float(row['avg_interest_rate_amt'])}
+        {'period': row['record_date'], 'value': parse_percentage(row['avg_interest_rate_amt'])}
         for row in payload.get('data', [])
         if row.get('record_date') and row.get('avg_interest_rate_amt') not in (None, '')
     ]
@@ -75,7 +81,7 @@ def world_bank_adapter() -> list[dict[str, Any]]:
     )
     rows = payload[1] if isinstance(payload, list) and len(payload) > 1 else []
     observations = [
-        {'period': row['date'], 'value': float(row['value'])}
+        {'period': row['date'], 'value': parse_percentage(row['value'])}
         for row in rows
         if row.get('date') and row.get('value') is not None
     ]
