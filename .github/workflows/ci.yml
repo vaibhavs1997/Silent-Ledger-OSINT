@@ -59,8 +59,18 @@ jobs:
       - name: Capture Lighthouse reports for production
         run: |
           mkdir -p test-results/phase-a-audit/lighthouse
-          npx --yes lighthouse@13.7.0 https://www.silentledger.co.in/ --chrome-path="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" --chrome-flags="--headless --no-sandbox" --preset=desktop --output=json,html --output-path=test-results/phase-a-audit/lighthouse/desktop
-          npx --yes lighthouse@13.7.0 https://www.silentledger.co.in/ --chrome-path="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")" --chrome-flags="--headless --no-sandbox" --output=json,html --output-path=test-results/phase-a-audit/lighthouse/mobile
+          chrome_path="$(node -e "process.stdout.write(require('playwright').chromium.executablePath())")"
+          for form_factor in desktop mobile; do
+            preset=()
+            if [ "$form_factor" = desktop ]; then preset=(--preset=desktop); fi
+            for attempt in 1 2 3; do
+              if npx --yes lighthouse@13.7.0 https://www.silentledger.co.in/ --chrome-path="$chrome_path" --chrome-flags="--headless --no-sandbox" "${preset[@]}" --output=json,html --output-path="test-results/phase-a-audit/lighthouse/$form_factor"; then
+                break
+              fi
+              if [ "$attempt" = 3 ]; then exit 1; fi
+              sleep 3
+            done
+          done
       - name: Save audit and visual artifacts
         if: always()
         uses: actions/upload-artifact@v4
