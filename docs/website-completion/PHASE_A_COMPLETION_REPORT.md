@@ -1,4 +1,4 @@
-# Phase A Completion Report
+# Phase A stakeholder decision
 
 **Decision: NO-GO for formal Phase A closure.** Corrected 11 December 2026 using repository, CI and production evidence after PR #25. The Phase B branch does not change production state.
 

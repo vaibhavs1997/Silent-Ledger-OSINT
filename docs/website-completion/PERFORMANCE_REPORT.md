@@ -1,16 +1,14 @@
-# Performance Report
+# Performance, indexing and asset delivery
 
-**Status: Lighthouse run completed on production.** Single-page initial-load lab reports were generated with Google PageSpeed Insights on 2026-12-11. Real-user field data is unavailable, so these are lab measurements and not typical-user guarantees.
+Two successful Lighthouse 13.7.0 homepage runs on 12 December 2026 measured the canonical production origin. Initial Windows trace recordings reported NO_NAVSTART. The table uses only completed runs. [Scores, metrics and console detail](audit-artifacts/production-supplement.json)
 
-| Form factor | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS | Speed Index |
+| Form factor | Performance | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS | Speed Index |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Mobile | 100 | 97 | 100 | 100 | 1.4 s | 1.4 s | 0 ms | 0.019 | 1.8 s |
-| Desktop | 100 | 97 | 100 | 100 | 0.3 s | 0.3 s | 0 ms | 0.023 | 0.7 s |
+| Desktop | 98 | 100 | 96 | 100 | 0.4 s | 0.4 s | 0 ms | 0.028 | 1.7 s |
+| Mobile | 100 | 100 | 96 | 100 | 1.4 s | 1.4 s | 0 ms | 0 | 1.4 s |
 
-- [Mobile report](https://pagespeed.web.dev/analysis/https-www-silentledger-co-in/o7zenu98zhtrtszoc32bgn?form_factor=mobile) — Lighthouse 13.7.0, emulated Moto G Power, slow 4G, single-page initial load, no field data.
-- [Desktop report](https://pagespeed.web.dev/analysis/https-www-silentledger-co-in/o7zenu98zhtrtszoc32bgn?form_factor=desktop) — Lighthouse 13.7.0, emulated desktop, single-page initial load, no field data.
-- Lighthouse notes image-delivery savings of 144 KiB on mobile and 264 KiB on desktop, plus render-blocking/layout-shift opportunities. These are optimization suggestions, not release blockers by themselves.
-- Both form factors flag insufficient foreground/background contrast; this is tracked in `ACCESSIBILITY_REPORT.md` and keeps the overall Phase A decision at NO-GO.
-- The desktop report’s security Best Practices score is 100; raw production HTTP headers were not available for direct inspection, so do not treat the score as a complete header inventory.
+Both reports identify a 404 for /favicon.ico. The earlier contrast issue passed on both form factors. The exact-main Ubuntu production run on 11 December measured 100 performance, 100 accessibility, 96 best practices and 100 SEO on both form factors. [Ubuntu workflow](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48779005499)
 
-Lighthouse report pages include their rendered final screenshots. Workflow run #89 did not publish screenshot artifacts. The committed dark/light screenshot baselines for the homepage and other covered pages are referenced in `VISUAL_VALIDATION_REPORT.md`.
+Lab LCP and CLS were low in these two observations. Field LCP, INP and CLS at the 75th percentile require real-user coverage. Stakeholders previously reported Search Console DNS verification and sitemap submission. The account owner must confirm sitemap processing, current indexing and field Web Vitals in the property. [Stakeholder record](../phase-6-2/STAKEHOLDER_REVIEW_RECORD.md)
+
+The recorded page loads requested same-origin assets. Fingerprinted CSS and the emblem carried a one-year immutable cache policy. Four local WOFF2 fonts (21–49 KB), four category WebP images (44–110 KB) and the 285-byte theme initializer revalidate on reuse. No separate analytics bundle loaded during the consent checks. The existing headless checks do not measure the CPU cost of every interactive state. [Asset inventory](audit-artifacts/production-supplement.json)

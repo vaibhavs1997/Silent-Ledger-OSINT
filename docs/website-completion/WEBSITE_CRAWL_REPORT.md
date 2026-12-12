@@ -1,76 +1,19 @@
-# Website Crawl Report
+# Production crawl
 
-**Target:** `https://www.silentledger.co.in/`
-**Method:** Prior read-only HTTP GET crawl combining sitemap index/child sitemap, static repository route inventory, internal anchors, and category/query variants. A prior crawl observed 60 request URLs including canonical/trailing-slash and query variants. On 2026-12-11, production was rechecked in Chrome; system DNS still prevented a fresh shell-based status/metadata crawl. Thus this is a mixed-date report, not a complete fresh live crawl.
+On 12 December 2026 the canonical production origin served all 27 distinct public HTML pages in the repository route inventory. The sitemap listed 18 URLs. Following internal links yielded 45 URL variants covering 25 distinct paths after normalizing trailing slashes and query strings. Two further pages identified from the repository completed the inventory: the design system and the withdrawn-entry notice. Each requested URL and its HTTP result is recorded in the [crawl](audit-artifacts/production-crawl.json) and [supplement](audit-artifacts/production-supplement.json). See the [page matrix](PAGE_COMPLETION_MATRIX.md) for individual HTML results.
 
-## Summary
+| Check | Production observation |
+|---|---|
+| Sitemap, robots and feed | Index and child sitemap available. Robots disallows search and design-system crawling. RSS returned 200 with generic application/xml; the repository test requires application/rss+xml. |
+| Metadata | Each of the 27 pages rendered one H1, a title, description, canonical, Open Graph title and Twitter card. Breadcrumb JSON-LD parsed on 25 pages. Home and design system omit it. |
+| Internal links and assets | All 36 unique link/asset HEAD targets succeeded. The broader browser link test passed on retry after an initial connection reset on /terms. |
+| Network and CSP | No failed resource requests, page exceptions or CSP events during a Chromium load of each of the 27 pages with reduced motion enabled. The existing two-theme crawl found no console errors or pre-consent GA requests on the 18 slash-terminated sitemap URLs. Lighthouse separately requested /favicon.ico and received 404. |
+| External links | Ten references. Treasury and FAO answered HEAD. Both Google Analytics Help pages and Baltic Exchange answered GET after unsuccessful HEAD. Four Unsplash credits and the World Bank indicator page presented automated-client challenges. Their destination content remains unconfirmed by this crawl. |
+| Publication boundaries | All six draft paths and the withdrawn entry's former intelligence path returned branded 404s. Its deliberate legacy notice returned 200 with noindex. Development-only citation fixture, sample tag, archive page 2 and arbitrary unknown route all returned branded 404s. |
+| Search and contact | Production browser search and filters returned zero published results for the draft query. Contact page describes its unconfigured submission channel. Newsletter form was disabled. |
+| Maps, charts and downloads | Map selection, chart period changes and Vault filtering passed. Downloaded CSVs matched the public JSON for every period, value and retrieval instant (66 India CPI and 100 Treasury rows). The two unavailable indicators offered no download. |
+| Consent | The production-only GA4 test exercised local consent and withdrawal, with zero analytics requests or GA cookies. It blocked provider requests while observing attempts. |
+| Transport | HTTP upgraded with 308 on both hostnames. HTTPS apex redirected with 308 to the canonical www HTTPS homepage (200). Node validated both Let's Encrypt chains and hostnames with TLS 1.3. Certificates expire on 8 March 2027 UTC. |
+| Headers | The homepage returned HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy and Cross-Origin-Opener-Policy. Full values appear in the crawl evidence. |
 
-| Finding | Severity | Result |
-|---|---|---|
-| Known public HTML pages and listed assets resolve | Low | Verified in the recorded crawl: HTTP 200 for known routes, sitemap/RSS/robots, and sampled local assets. |
-| Unknown route behavior | Low | Verified: `__phase_a_not_found_check__` returned a real HTTP 404. |
-| Page metadata coverage | Low | Verified for crawled HTML: title, description, canonical URL present; one H1, navigation and footer present. Breadcrumb present on non-home pages. |
-| External link reachability | Medium | Untested; 64 external links were found but not probed. |
-| Production browser console and dynamic interactions | Medium | Untested by the HTTP crawler. See E2E suite and CI gate. |
-| Search/design-system crawler policy | Low | `robots.txt` disallows `/search` and `/design-system`; these are still routable for users. Their exclusion from crawling is not the same as access control. |
-| Fresh live crawl coverage | Medium | Live Chrome confirmed robots and sitemap documents plus homepage, map interactions and an unknown-route branded not-found view; all-route HTTP status, metadata and redirect checks were not available. |
-| Legal and restricted content | High | No public content leak observed in crawled pages. Full direct-route enumeration of unpublished records is pending final E2E/CI confirmation. |
-
-## Robots, feeds, and sitemap
-
-- `/robots.txt`: HTTP 200; allows `/`, disallows `/search` and `/design-system`, advertises `https://www.silentledger.co.in/sitemap-index.xml`.
-- `/sitemap-index.xml`: HTTP 200 XML; child `/sitemap-0.xml`: HTTP 200 XML; 18 sitemap URLs observed.
-- `/rss.xml`: HTTP 200.
-- `/search/` and `/design-system/` are intentionally excluded from crawler discovery; do not treat robots as a confidentiality boundary.
-- Sitemap omission of RSS and legal pages was observed. This is not itself a broken route; legal pages have publication/indexing holds that must remain intact.
-
-## Route inventory results
-
-`200` means GET returned HTTP 200 in the recorded crawl. `/` has no breadcrumb by design; non-home HTML pages had breadcrumbs.
-
-| Route | Status | Redirect / metadata / content notes |
-|---|---:|---|
-| `/` | 200 | Canonical metadata present; one H1; nav/footer. Homepage includes map, Data Vault-backed charts, and empty states for unpublished content. |
-| `/about/` | 200 | Title, description, canonical present. |
-| `/archive/` | 200 | Title, description, canonical present. |
-| `/categories/` | 200 | Title, description, canonical present. |
-| `/contact/` | 200 | Title, description, canonical present. |
-| `/corrections/` | 200 | Title, description, canonical present. |
-| `/design-system/` | 200 | Internal reference route; robots disallow. |
-| `/disclaimer/` | 200 | Legal route; keep current hold/indexing policy. |
-| `/editorial-policy/` | 200 | Title, description, canonical present. |
-| `/intelligence/` | 200 | Empty/published collection state; no unapproved content observed. |
-| `/methodology/` | 200 | Title, description, canonical present. |
-| `/newsletter/` | 200 | Page available; no evidence of an activated mailing integration. |
-| `/privacy/` | 200 | Legal route; noindex policy observed in source/site crawl. |
-| `/research/` | 200 | Empty dossier state; no paid report or membership offer observed. |
-| `/robots.txt` | 200 | Policy summarized above. |
-| `/rss.xml` | 200 | Feed endpoint. |
-| `/search/` | 200 | User route, robots disallowed. |
-| `/signals/` | 200 | Empty/published collection state. |
-| `/terms/` | 200 | Legal route; noindex policy observed in source/site crawl. |
-| `/vault/` | 200 | Data Vault page; unavailable indicators remain explicitly unavailable. |
-| `/sitemap-index.xml` | 200 | XML sitemap index. |
-| `/sitemap-0.xml` | 200 | XML sitemap; 18 URLs listed. |
-| `/__phase_a_not_found_check__` | 404 | Expected unknown-route response. |
-
-Repository-generated route families also include `/categories/{slug}`, `/tags/{tag}`, `/briefs/{slug}`, `/intelligence/{slug}`, `/research/{slug}`, `/signals/{slug}`, `/vault/{slug}`, and `/archive/{page}`. Sitemap inventory showed no published article URLs at crawl time; direct-route behavior for all unpublished content slugs is covered by the existing E2E test but needs final Ubuntu run evidence.
-
-## Links and assets
-
-- Sampled local emblem, four category photographs and bundled stylesheet returned HTTP 200.
-- Category photography had descriptive alt text and `loading=lazy`; photos are labeled illustrative in alt text. Source credit and source URL are recorded in `src/pages/index.astro`.
-- The visual crawl parser treated `alt=""` on the decorative emblem as missing alt; that is a parser false positive, not a missing-alt defect.
-- CSS-referenced font requests and all 64 external hyperlinks were not independently availability-checked in this crawl.
-
-## Fresh live recheck (2026-12-11)
-
-- `https://www.silentledger.co.in/robots.txt` displayed valid directives in Chrome: `Allow: /`, `Disallow: /search`, `Disallow: /design-system`, and sitemap URL `/sitemap-index.xml`.
-- `/sitemap-index.xml` displayed XML naming `/sitemap-0.xml`; the child sitemap displayed 18 URLs: home, About, archive, category index and four category slugs, contact, intelligence, newsletter, research, signals, vault index and four vault records.
-- `/sitemap.xml` displayed the branded not-found page. This URL is not the one advertised by robots.txt; the advertised sitemap index works.
-- Production homepage loaded in Chrome. Its dark theme, navigation/footer, map and validated indicator were visually inspected. The unknown route loaded the branded “Signal not found” view. Browser tooling here did not expose HTTP response codes, response headers or browser console logs, so no 404/status/header value is asserted from these views.
-- The map started with no selected country; zoom, drag-pan and reset worked. Selecting India highlighted the India region and displayed the available 2025 World Bank CPI observation. This is a spot check, not full route/asset crawling.
-
-## Explicitly unverified
-
-**Still unverified:** fresh HTTP status/redirect and title/description/canonical checks for all routes; external-link and asset reachability; browser console errors; raw production security headers; per-route mobile behavior; all unpublished-slug access; and comprehensive interaction checks outside the sampled homepage/map. The earlier GET crawl remains useful historical evidence, but it is not a substitute for these live checks. Do not interpret sitemap inclusion or robots rules as proof of access control.
+The public interaction run used the existing site, production-consent and accessibility specs against the canonical origin. Two development-only or localhost-bound cases were excluded. Of 23 tests, 21 passed on the first run, the internal-links case passed on retry, and the RSS media-type assertion failed on production. Exact-main Ubuntu workflow evidence covers local fixture behavior. [Quality validation](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48779005499)

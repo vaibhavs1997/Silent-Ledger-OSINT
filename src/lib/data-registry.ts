@@ -5,6 +5,7 @@ export interface DataSourceRecord {
   sourceUrl: string;
   apiUrl: string;
   license: string;
+  licenseUrl?: string;
   commercialUse: 'allowed' | 'restricted' | 'unknown';
   redistribution: 'allowed' | 'restricted' | 'unknown';
   approved: boolean;
@@ -40,11 +41,13 @@ export const dataSourceRegistry: DataSourceRecord[] = [
   {
     id: 'world-bank-wdi',
     publisher: 'World Bank',
-    dataset: 'World Development Indicators — India consumer price inflation',
-    sourceUrl: 'https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG',
+    dataset:
+      'World Development Indicators — India consumer price inflation (IMF International Financial Statistics)',
+    sourceUrl: 'https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=IN',
     apiUrl: 'https://api.worldbank.org/v2/country/IND/indicator/FP.CPI.TOTL.ZG',
     license:
       'Creative Commons Attribution 4.0 International; attribution and change notice required.',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
     commercialUse: 'allowed',
     redistribution: 'allowed',
     approved: true,

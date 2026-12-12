@@ -1,25 +1,48 @@
-# Accessibility Report
+# Accessibility verification
 
-**Status: PARTIAL — Medium finding.** The final merged commit passed three consecutive Ubuntu CI attempts. Lighthouse scores 97 on mobile and desktop because it reports insufficient foreground/background contrast. Manual screen-reader and full WCAG 2.2 AA review remain incomplete.
+**Manual WCAG 2.2 AA acceptance remains open.** On 12 December 2026 production passed both existing Chromium axe cases at 375 px across 26 configured public pages in dark and light themes. The suite selects WCAG 2.0/2.1 A/AA and best-practice tags. It omits the withdrawn notice and the custom 404. These results cover automated rules in the tested states. [Production test results](audit-artifacts/production-supplement.json)
 
-## Verified in source / defined in E2E tests
+| Area | Evidence and limits |
+|---|---|
+| Keyboard and focus | Real Tab navigation at 375 px reached Skip to content, Silent Ledger home and Menu in order. All three showed a computed 2 px solid focus outline. Mobile menu opened by keyboard, and focus moved to its first link. Desktop skip link moved focus to main content. |
+| Charts and map | Production browser tests exercised map country selection, Enter/Space, zoom, chart periods and the accessible history selector. The keyboard test explicitly focuses several controls, so it establishes operation there without proving full-page tab order. |
+| Themes and layout | Production screenshot/layout test passed at 375, 768, 1024 and 1440 px in both themes. Homepage, About and Research layout checks passed. Existing axe tests and both fresh homepage Lighthouse runs found no contrast violations. The older contrast finding is closed for these states. |
+| Forms and preferences | Production E2E verified labelled search filters, disabled subscription and operable local consent controls. Screen-reader announcement quality remains unassessed. |
+| Reduced motion | Browser sweep requested reduced motion on 27 pages. The stylesheet disables smooth scrolling and reduces animation/transition duration to 0.01 ms. Human assessment of the resulting experience is pending. |
 
-- Crawled pages had one H1, primary navigation and footer; non-home pages had breadcrumbs; layout includes a skip-to-content link.
-- Theme toggle keyboard persistence is tested.
-- Map country paths expose button roles and labels, are keyboard focusable, and have a country-list select alternative. Tests cover Enter/Space, zoom, drag pan and reset.
-- Chart marks expose values in SVG titles/labels; SVG labels include indicator, vertical units and selected observation interval. Chart display is visual per product decision; no table is rendered.
-- Consent actions are labeled buttons, feedback is announced through a status/live region and privacy policy link is present.
-- Category images use descriptive alt and explicitly identify illustrative imagery.
-- E2E asserts no horizontal overflow at 375/768/1024/1440 in both themes.
+An accessibility reviewer should record browser, assistive technology/version, operating system, theme, task and outcome for keyboard traversal and screen-reader use of the menu, skip link, map country selector, chart periods and values, search updates, consent and form feedback. Include focus visibility, focus obscuration and ordering at supported viewports. No human session was available in this verification. [Per-page and keyboard evidence](audit-artifacts/production-supplement.json)
 
-## Untested
+## Phase A.1 human test record
 
-- Lighthouse contrast failure is unresolved; inspect the flagged element in Lighthouse before changing styles.
-- WCAG 2.2 AA manual keyboard and screen-reader evaluation, including chart SVG announcements.
-- Automated axe or equivalent audit (no dedicated scanner found in inspected CI workflow).
-- Production contrast/focus evaluation across all routes and themes.
-- Lighthouse marks 10 additional items for manual review. Automated contrast finding must be triaged; the audit detail was not accessible in this session.
-- Full consent acceptance, rejection, dismissal, withdrawal and network-request behavior is covered by CI tests, but production request traces were not captured during this closure.
-- Lighthouse Accessibility: 97 mobile and desktop (contrast issue).
+**Pending human session, 12 December 2026.** The verification host reported Windows build 10.0.26300.0, Chrome 158.0.8127.108 and the installed Windows Narrator binary 10.0.26100.10075. No NVDA process, standard installation, PATH command or uninstall entry was found. No human tester supplied listening or visual observations. Each manual case below has actual result **pending**, with no remediation or human retest recorded.
 
-No accessibility threshold was lowered; no unrelated UI was modified.
+### Session setup
+
+1. Open the candidate tied to the PR head in a clean browser profile. Record the full commit, environment, date, tester, OS build, browser/version, screen reader/version and keyboard layout privately. Confirm the URL is the approved candidate. Record production separately if tested.
+2. Use a 1280 CSS-pixel-wide desktop content viewport at 100% zoom. With the screen reader off, navigate using only Tab, Shift+Tab, Enter, Space and arrows. Record the focus sequence and any clipped, hidden or obscured focus. Repeat the menu case at a narrow width.
+3. Enable Windows Narrator with Ctrl+Windows+Enter. With the standard layout, use Caps Lock or Insert as the Narrator key. Use Narrator+Tab to read the focused item and Narrator+Space to toggle scan mode. In scan mode use H for headings, D for landmarks and T for tables. An experienced NVDA user can run the same tasks in browse and focus modes with their normal keyboard layout. Record what the human actually hears. [Narrator commands](https://support.microsoft.com/en-us/accessibility/windows/narrator/appendix-b-narrator-keyboard-commands-and-touch-gestures)
+4. Run every applicable task in the site's dark and light themes. Keep consent decisions in this disposable browser profile. For authenticated previews, keep the access URL, recordings and identifying details in the private test record.
+5. Record one result per task, theme and layout. Mark unavailable states as blocked with the exact reason. For each failure, record the first failing action, relevant success criterion, user impact, evidence location and retest result on the corrected commit. Apply the WCAG criteria to each supported task and document other applicable criteria and exceptions before making a conformance claim. [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+
+### Test cases
+
+| Case and location | Human actions | Expected outcome |
+|---|---|---|
+| 1. Home and navigation, / | Tab from the address bar to the skip link. Activate it. Traverse headings and landmarks. Return to the header. At mobile width open the menu, follow a link, then traverse the menu in reverse. Toggle the theme and reload. | Skip moves focus to main. Heading levels and named landmarks orient the reader. Menu announces expanded/collapsed state. Focus follows the visible sequence and remains visible. The selected theme persists. |
+| 2. Search and archive, /search and /archive | Find the keyword field by its label, enter a synthetic unmatched term, change category and content type, then clear the filters. Navigate archive headings and available links. Exercise pagination if a synthetic fixture supplies a second page. | Each field announces its label, type and value. Result-count and empty-state updates are discoverable without unexpected focus movement. Archive links and current page are identifiable. Record pagination as unavailable if the archive is empty. |
+| 3. Intelligence and research, /intelligence and /research | Read each index and empty state. In a private local candidate with an approved synthetic detail fixture, navigate the article title, summary, body, citation and source. Follow the citation and return. Repeat for the dossier template when a synthetic dossier is available. | Page type and reading order are clear. Citation and source link names distinguish their targets. The citation target can be found with the keyboard and screen reader. Record template coverage separately. The production indices currently contain no published detail pages. |
+| 4. Data Vault, /vault | Filter categories, open the US Treasury indicator, find the history selector, change period and enter its table. Read two cells in different rows and columns. Open the India indicator and locate its CSV. Open the Baltic Dry Index page. | Indicator, units and period are available as text. Users can associate cells with the right headers. The selection and updated observations can be understood. Each permitted download is named. The unavailable source explains its state. |
+| 5. Interactive map and charts, / | Navigate to the country selector, select India and locate the updated detail. Use keyboard zoom and reset. Try the equivalent country selection without dragging. Change a chart history period and read the series and axis information. | All meaningful data can be discovered with the reader. The selected country and chart interval are understandable. Named controls operate from the keyboard, users can leave the map, and an equivalent selection method works without dragging. |
+| 6. Contact and newsletter, /contact and /newsletter | Read channel availability on Contact, then locate newsletter instructions and controls with the reader. Use normal Tab navigation past the form. | The visitor understands which contact or subscription actions are available. Disabled status is conveyed, field labels are meaningful, and traversal continues without a trap. No live submission is needed. |
+| 7. Cookie and consent controls, / and /privacy#privacy-preferences | Start in a new profile. Read the banner. Reject, revisit preferences and change the local choice. In another clean profile exercise dismissal and acceptance. Reload after each decision. | Names and choices are distinct. After an action the user can find the saved state, confirmation and subsequent focus. The banner does not obscure the focused control or force an unrelated action. |
+| 8. Error page, /__phase_a_not_found_check__ | Open the missing path directly. Read the title, H1 and recovery link. Activate a recovery link and identify the destination. | The reader announces a meaningful error and a clear route back. Keyboard navigation works on the error page. |
+| 9. Zoom and reflow, cases 1–8 | On a 1280 CSS-pixel-wide viewport use Chrome's zoom menu to select 200%, then 400% (approximately 320 CSS pixels wide). Repeat the actions and traverse in both directions. Reset with Ctrl+0. | Text, controls and focus remain readable and operable. Ordinary page content fits without two-dimensional scrolling. Record any essential two-dimensional table/map exception and verify its surrounding controls and text still reflow. |
+| 10. Reduced motion, / and /vault | Record the initial Windows animation preference. Turn off Animation effects in Accessibility > Visual effects, reload, switch theme and operate map zoom, chart filters and navigation. Compare against the normal setting and restore the original preference. | Controls, values and feedback remain available. Nonessential transitions or smooth scrolling respect the preference. Any remaining movement can be described and evaluated for its effect on the task. |
+
+### Result and retest template
+
+| Case, route and candidate SHA | Theme, zoom and motion | Observed focus and spoken output | Expected outcome met? | Finding, criterion and severity | Private evidence, fix SHA and human retest |
+|---|---|---|---|---|---|
+| Cases 1–10, PR #27 | Both themes and requested modes pending | No human session | Pending | Unassessed | No remediation or retest evidence yet |
+
+The accessibility owner can close this gate after identifying the human reviewer, recording actual results and inaccessible or unavailable states, resolving blocking findings, and obtaining a human retest on the intended candidate. Keep confidential evidence in the access-controlled review record.
