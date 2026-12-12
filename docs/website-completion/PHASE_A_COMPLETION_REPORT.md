@@ -1,59 +1,67 @@
 # Phase A stakeholder decision
 
-**Decision: NO-GO for formal Phase A closure.** Corrected 11 December 2026 using repository, CI and production evidence after PR #25. The Phase B branch does not change production state.
+## Post-merge verification on 12 December 2026
 
-## Main, merge and CI evidence
+**NO-GO for formal Phase A closure.** [PR #26](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/26) and [PR #27](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/27) are merged. Vercel reports READY production deployment `dpl_HvLAR13JKqoHfiU71v2KcemroVZR` on main merge commit `f980f6673cc859eacaaa37973bd96c6727d2d533`. The [Ubuntu workflow for that exact commit](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/49001457583) passed. The following sections preserve the pre-merge evidence and decision.
 
-- Current main at the latest verified check: `d9572029aa03ff94bf24677964b1893808ca3adc`, merge commit for [PR #25](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/25).
-- [Ubuntu CI run #114](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48779005499) passed on that merge commit. It completed npm/Python dependency audits, typecheck, Astro check, lint/format, Vitest, Python unit tests, production build, E2E, GA4 readiness, visual regression, production crawl and Lighthouse capture.
-- [Ubuntu CI run #113](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48778780335) passed on PR #25's preceding candidate commit `6aacf0eb1154f81a19718e4ca5795ba2e4980845`.
-- Three consecutive successful CI runs on the exact final candidate SHA are **not established by these post-merge runs**: #113 and #114 ran on different commits. A three-run sequence on `0e9014c7aa6cf3e69ba3da5c24370250de52bd26` is historical and does not satisfy a current-candidate gate.
-- [Run #114 audit artifacts](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48779005499) include the crawl, Lighthouse outputs and browser screenshots (`phase-a-validation-d9572029aa03ff94bf24677964b1893808ca3adc`, artifact ID 16520590023).
+The fresh production crawl checked 45 sitemap URL variants, 36 internal links and assets, and 11 external references. It reported zero findings and no missing expected security headers. Direct live responses returned HTTP 200 with `application/rss+xml; charset=utf-8` for `/rss.xml` and HTTP 200 with `image/vnd.microsoft.icon` for `/favicon.ico`. The India CPI Vault page returned HTTP 200 and displayed the IMF International Financial Statistics credit and CC BY 4.0 license link. All seven current draft or withdrawn primary content routes returned HTTP 404. The two restricted Data Vault indicator pages exposed zero CSV download links. The merged Phase B editorial records inspected in source remain marked draft. Recheck the publication inventory if any later content status changes.
 
-## Fresh production headers
+The repository remains public. The effective main rules still require a pull request and current `validate` check, dismiss stale reviews, resolve review threads, and block branch deletion and force pushes. They require **zero** approving reviews. Neither merged PR records an approving GitHub review. Human screen-reader findings, owner-classified repository confidentiality controls, rollback eligibility, monitoring alert delivery, account recovery and Search Console account evidence remain open as described below. The Phase B editorial package was merged, but that merge does not satisfy Phase A acceptance or authorize publication of held material. No further merge or production promotion was performed in this verification.
+**Pre-merge review on 12 December 2026 · NO-GO for Phase A closure and entry to Phase B.** Production then served `d9572029aa03ff94bf24677964b1893808ca3adc`. Ubuntu CI passed for that commit. Public routes, source observations, headers and inactive analytics were verified. Held editorial material is accessible in the public Git repository, and the required human accessibility review is incomplete. A passing build cannot close either gate.
 
-A read-only production HEAD request to `https://www.silentledger.co.in/` returned HTTP 200. The response included all seven reviewed headers:
+## Baseline and deployment
 
-- `Content-Security-Policy`
-- `Cross-Origin-Opener-Policy: same-origin`
-- `Permissions-Policy` (camera, microphone, geolocation, payment and USB disabled)
-- `Referrer-Policy: strict-origin-when-cross-origin`
-- `Strict-Transport-Security: max-age=63072000`
-- `X-Content-Type-Options: nosniff`
-- `X-Frame-Options: DENY`
+The starting checkout was clean on an existing Phase B branch. Verification used freshly fetched `origin/main` on the dedicated `codex/phase-a-stakeholder-verification` branch. Vercel identified `dpl_5hafiAxGHbg4wuUippLJ5BUS9QhS` as the READY production deployment for that SHA. The earlier Phase A report covered an older merge. Its missing-header, disabled-Dependabot and absent-branch-protection findings have been superseded by live checks. [Exact-main CI](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48779005499) · [Technical audit](TECHNICAL_AUDIT.md)
 
-This verifies the homepage response at check time; it does not prove every CDN error or edge response has identical headers. CI run #114 also completed its production crawl and Lighthouse capture successfully.
+## Work and evidence
 
-## Repository safeguards and dependency monitoring
-
-Fresh read-only GitHub REST checks found:
-
-- `main` has no classic branch protection (protection endpoint returns HTTP 404, “Branch not protected”). Automatic merge is disabled (`allow_auto_merge: false`).
-- Dependabot vulnerability alerts are enabled (REST response 204); automated security fixes are enabled and not paused.
-- Main branch ruleset configuration was not independently confirmed in this latest check; classic protection absence is verified. The owner should inspect rulesets and configure a review/required-check policy appropriate for a sole maintainer.
-
-**Owner action remains:** configure and verify main's branch rules or protection, required CI checks, force-push/deletion restrictions and a review policy consistent with the sole-maintainer setup. No setting was changed by this audit.
-
-## Accessibility and visual validation
-
-- The prior Phase A pipeline reported Lighthouse desktop/mobile accessibility 100 and zero contrast failures after the muted-gold token correction. CI includes automated axe and screenshot checks for configured routes/themes and viewport sizes.
-- **Human screen-reader validation and a full manual WCAG review remain incomplete.** Automated checks do not substitute for that review.
-- Current screenshots and Lighthouse/crawl evidence are retained in the run #114 artifact linked above. This report does not claim a new manual review of those images.
-
-## Analytics, content and security restrictions
-
-CI run #114 passed GA4 readiness and production crawl checks; prior production verification reported no analytics collection before consent. GA4 remains inactive. No new analytics, newsletter, advertising, payment or data provider integration was activated. Unpublished content remains excluded, and legal/publication holds remain in force.
-
-## Remaining findings
-
-| Severity | Finding | Evidence / closure |
+| Responsibility | Work completed | Evidence |
 | --- | --- | --- |
-| High | Main classic branch protection is absent; no protection configuration was changed. | Fresh GitHub settings API check; owner must configure and verify safeguards. |
-| Medium | Three successful runs on the exact final candidate commit are not evidenced by post-merge runs #113/#114. | Rerun full CI three times on one fixed candidate SHA if retaining this gate. |
-| Medium | Human screen-reader and complete manual WCAG review are outstanding. | Conduct and record a manual review across representative public pages and themes. |
-| Low | Windows native compiler binding remains blocked by Windows Application Control locally. | Do not bypass; use successful Ubuntu CI build evidence. Retain the exact local error from the Windows build log if a repeat attempt is made. |
-| Low | Header verification was a homepage response check, not every edge/error response. | Extend production checks to representative routes and error responses if full edge coverage is required. |
+| Verification lead | Established the baseline, reproduced local validation limits, corrected ingestion, attribution and static delivery, and prepared a draft for Ubuntu CI. | [Draft PR and candidate checks](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/27/checks) |
+| Repository and infrastructure auditor | Read effective GitHub controls, reviewed repository exposure and action permissions, verified the production deployment and public analytics state, audited dependencies, pinned Python requirements and corrected the rollback procedure. | [Technical audit](TECHNICAL_AUDIT.md) · [Rollback procedure](../DEPLOYMENT_AND_ROLLBACK.md) |
+| Production and accessibility auditor | Crawled the live site, exercised public interactions and downloads, checked redirects, HTTP headers and browser errors, tested routes and themes, and captured fresh mobile and desktop Lighthouse scores. | [Crawl report](WEBSITE_CRAWL_REPORT.md) · [Page matrix](PAGE_COMPLETION_MATRIX.md) · [Accessibility](ACCESSIBILITY_REPORT.md) · [Performance](PERFORMANCE_REPORT.md) |
+| Independent reviewer | Compared production data with both publishers, simulated each adapter failing and recovering, checked licensing and reviewed the implementation. A second review found that JSON booleans still reached numeric conversion. The corrected adapter entry points rejected both test cases, and six Python tests passed independently. | [Treasury dataset](https://fiscaldata.treasury.gov/datasets/average-interest-rates-treasury-securities/) · [World Bank indicator and IMF credit](https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=IN) |
 
-## Final assessment
+The production JSON matched the baseline snapshot (SHA-256 `e6d5892f135422c6c3257c9cc0b2369ece432101054bf946918755db1b386ef6`). All 100 Treasury observations and 66 India CPI observations matched upstream and the CSV downloads. Treasury ended on 30 November 2026 at 3.625%. The latest India value was 2.39884954182294% for 2025. All records carried retrieval time `2026-12-09T10:31:16Z`. Both series were within their configured freshness windows. The two restricted series contained zero observations and offered no download. Each simulated upstream failure preserved the prior snapshot byte-for-byte, and a healthy retry recovered. The scheduled refresh produces a reviewable artifact and requires separate approval for promotion.
 
-Production response headers are present on the checked homepage; vulnerability alerts and automated security fixes are enabled; PR #25's full Ubuntu CI passed on current main. Formal Phase A closure remains **NO-GO** until repository safeguards are configured/verified, a manual screen-reader review is recorded, and the same-candidate three-run requirement is satisfied or explicitly retired by the project owner. No publication or deployment hold was lifted.
+## Findings, remedies and release gates
+
+| Severity | Current finding | Owner and closure evidence |
+| --- | --- | --- |
+| High | Held editorial material is readable through the public repository even though direct site requests for unpublished content return 404. | Repository owner and editorial/legal owner must classify the materials, agree the access boundary, address existing copies and history as appropriate, and record the decision privately. |
+| High governance gap | Main requires a PR and current `validate` check but accepts zero approving reviews. | Administrator to enforce the documented independent approval control and verify an eligible reviewer can approve. |
+| Medium, mandatory gate | Human screen-reader and complete manual WCAG 2.2 AA validation remain outstanding. | Accessibility reviewer to supply browser/assistive-technology versions, tasks, both themes, findings and retest record. |
+| Medium | Invalid source numbers and impossible reporting periods could enter an ingestion candidate. | Branch rejects non-finite values, booleans, invalid dates and out-of-policy percentages before snapshot replacement. Owner to review candidate. Existing production observations matched. |
+| Medium operational gap | Rollback eligibility, an approved known-good target and delivery of uptime alerts lack evidence. | Platform owner to verify permission and target, provide a monitored recipient and record an alert delivery test. |
+| Low | Production returns generic XML for RSS, and the default favicon returns 404. | Candidate adds an RSS-specific MIME rule, a matching crawl assertion and an icon derived from the approved emblem. Verify both responses after a separately authorized release. |
+| Low | Production attribution omits the IMF source named on the World Bank indicator page. Python dependencies were unpinned. | Candidate credits IMF International Financial Statistics, links the license and pins all five Python packages. |
+| Account evidence | Search Console ownership and sitemap submission were stakeholder-reported. Current processing, actual indexing and field Core Web Vitals are unverified. | Search Console owner to provide property-level status and field coverage. |
+
+## Tests, scope and disposition
+
+Baseline Ubuntu passed locked npm installation, npm and Python audits, Astro sync/check, TypeScript, lint, formatting, 18 Vitest tests, three Python tests, production build with metadata and CSP validation, 27 E2E tests, one inactive-GA4 test, 54 visual tests, crawl and both Lighthouse captures. The production browser run and fresh route inventory have separate results in the crawl report. Automated visual and accessibility coverage does not establish human assistive-technology acceptance. [Ubuntu baseline](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48779005499) · [Visual validation](VISUAL_VALIDATION_REPORT.md)
+
+On Windows, lint and six updated Python tests passed. The default Python installation warned about its character detector. Local Astro build and Vitest stopped while loading Rolldown. Generated content types were unavailable for the standalone TypeScript check. Local Prettier flagged 13 existing files in the mixed-line-ending checkout. The established Ubuntu workflow is authoritative for candidate results. [Candidate CI and commit history](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/27)
+
+Implementation files are `.github/workflows/ci.yml`, `scripts/fetch_data.py`, `scripts/tests/test_fetch_data.py`, `scripts/requirements.txt`, `src/lib/data-registry.ts`, `src/pages/vault/[slug].astro`, `vercel.json`, `scripts/serve-static-with-vercel-headers.mjs`, `scripts/phase-a-production-crawl.mjs`, `src/layouts/BaseLayout.astro` and `public/favicon.ico`. Documentation changes cover the eight Phase A reports, the rollback procedure and the linked crawl evidence. [Full file diff](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/27/files)
+
+**Stakeholder disposition requested.** Keep Phase A open until each mandatory gate has evidence, review the candidate and decide whether to authorize a release. The independent technical review supports NO-GO. Editorial, legal and commercial approvals remain separate. The draft PR has no merge or production promotion authority.
+
+## Candidate workflow result
+
+Candidate commit `b7141094e4d1b2c313912a0367e39d53057c4fc0` passed [Ubuntu Quality validation run 48998669325](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48998669325), including dependency audits, type and Astro checks, lint, formatting, six Python tests, unit tests, production build, E2E, inactive analytics, visual regression, candidate crawl and desktop/mobile Lighthouse capture. Documentation commit `e7df2b8f2271513489da1b9d763672507531729a` passed [run 48999046477](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48999046477). The prior run on `e1c9b7c` passed checks through the candidate crawl but failed Lighthouse with Chrome trace error `NO_NAVSTART`. CI now retries transient Lighthouse capture failures up to three times and still fails if all attempts fail. The [PR checks](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/27/checks) record validation of later documentation commits.
+
+## Phase A.1 mandatory blocker review
+
+The 12 December follow-up retained **NO-GO**. The current draft PR head at the start of this review was `e7df2b8f2271513489da1b9d763672507531729a`, based on unchanged main `d9572029aa03ff94bf24677964b1893808ca3adc`. Its required Ubuntu run 48999046477 passed. Subsequent documentation changes require a fresh final check. [Release review record](PHASE_A_1_RELEASE_READINESS.md)
+
+| Gate | Verified state | Closure evidence required |
+| --- | --- | --- |
+| Repository confidentiality | Public current source, prior branch/history surfaces, review records and artifacts need owner-controlled classification. The plan covers privatization, backups, a private editorial store and preventive controls. | Owner and editorial/legal custodians classify and preserve records, approve the visibility/storage plan, verify plan and Vercel compatibility, and decide whether historical remediation is necessary. No visibility or history change was performed. [Confidentiality plan](REPOSITORY_CONFIDENTIALITY_PLAN.md) |
+| Independent approval | The effective main ruleset preserves PR, strict current `validate`, stale-review dismissal, conversation resolution, and deletion/force-push blocks. The required approving-review count is zero; the only listed collaborator is the PR author. No GitHub approval or review request exists. | Owner adds an eligible independent collaborator, sets one required approving review while preserving existing controls, verifies the effective rule and obtains a genuine approval on the final candidate. [Governance record](PHASE_A_1_OPERATIONAL_READINESS.md) |
+| Human accessibility | Automated checks passed previously. A Windows Narrator manual protocol now covers the requested routes, themes, navigation, announcements, zoom/reflow and reduced motion. No human observations or retests are available. | Human reviewer executes the protocol, records actual outcomes and retests any blocking fixes. [Accessibility record](ACCESSIBILITY_REPORT.md) |
+| Operations | An evidence-backed earlier deployment and fallback selection criteria are recorded. Eligibility read returned HTTP 403. No monitored recipient, delivery receipt, registrar recovery or account walkthrough was evidenced. | Platform owner verifies rollback permission/target, names alert recipients privately, performs an authorized notification test and records access recovery. [Operational record](PHASE_A_1_OPERATIONAL_READINESS.md) |
+| Search Console | DNS ownership and submission were previously stakeholder-reported. Current sitemap processing, indexing and field Web Vitals are uninspected. | Account owner supplies dated redacted property evidence. Record insufficient field traffic as unavailable. [Operational record](PHASE_A_1_OPERATIONAL_READINESS.md) |
+| Release | PR #27 remains a draft without an approving review. Its candidate has not been promoted. | Stakeholder release authorization is required after mandatory gates close. Run the [post-deployment and recovery checklists](PHASE_A_1_RELEASE_READINESS.md) after an authorized release. |
+
+The independent technical reviewer confirmed the PR merge base, passing CI, effective zero-approval rule, clean diff and pending human accessibility gate. A GitHub approving review remains outstanding. Phase B is not authorized.
