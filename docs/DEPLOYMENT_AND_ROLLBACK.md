@@ -17,3 +17,7 @@ Silent Ledger runs on Vercel as a static Astro project. The production Git branc
 4. Correct the source on a reviewed branch and run full CI. Resume production promotion only after separate release authorization. Preserve repository history.
 
 The project owner must verify current access and eligibility before an incident. The technical audit records the limits of the read-only inspection. [Vercel rollback procedure](https://vercel.com/docs/instant-rollback)
+
+## Phase A.1 pre-release tabletop
+
+Before approving a release, record the canonical hostname's current deployment ID and Git SHA, match its CI result and public smoke checks, and ask the intended operator to inspect the eligible rollback targets without confirming a rollback. After an authorized release, confirm the recorded deployment remains selectable. Record the operator and evidence privately. During recovery, verify RSS media type, favicon, security headers, Data Vault attribution, public routes and publication boundaries as well as the restored SHA. The [operational readiness record](website-completion/PHASE_A_1_OPERATIONAL_READINESS.md) identifies the observed fallback, failed predecessor and permission gap.
