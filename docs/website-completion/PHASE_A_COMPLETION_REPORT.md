@@ -1,68 +1,59 @@
 # Phase A Completion Report
 
-**Decision: NO-GO.** PR #21 is merged and the contrast correction is now verified on production. Remaining launch blockers are production security headers, repository safeguards requiring administrator action, and incomplete manual screen-reader validation.
+**Decision: NO-GO for formal Phase A closure.** Corrected 11 December 2026 using repository, CI and production evidence after PR #25. The Phase B branch does not change production state.
 
-## Main, merge, and CI
+## Main, merge and CI evidence
 
-- PR #21, “Phase A: resolve accessibility and audit blockers,” was merged on 2026-12-11 at 10:01:49 UTC.
-- Merge commit and current main candidate: `c82cb5946614a58c0e37916ad0df12219a28d6d0`.
-- [PR #21](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/21) is closed and merged. No subsequent PR was merged by this audit.
-- [Ubuntu CI run #102](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48759717502) passed on the merge commit. It passed npm and Python dependency audits, typecheck, Astro check, lint, formatting, Vitest, Python tests, build, E2E, GA4 readiness, visual regression, production crawl, and Lighthouse capture.
-- Run #101 also passed all checks on the PR candidate. Earlier, the three-consecutive-run gate passed on main SHA `0e9014c7aa6cf3e69ba3da5c24370250de52bd26`; no application code changed after the candidate validation before merge.
-- npm audit reported 0 vulnerabilities; `pip-audit` reported no known vulnerabilities.
+- Current main at the latest verified check: `d9572029aa03ff94bf24677964b1893808ca3adc`, merge commit for [PR #25](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/pull/25).
+- [Ubuntu CI run #114](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48779005499) passed on that merge commit. It completed npm/Python dependency audits, typecheck, Astro check, lint/format, Vitest, Python unit tests, production build, E2E, GA4 readiness, visual regression, production crawl and Lighthouse capture.
+- [Ubuntu CI run #113](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48778780335) passed on PR #25's preceding candidate commit `6aacf0eb1154f81a19718e4ca5795ba2e4980845`.
+- Three consecutive successful CI runs on the exact final candidate SHA are **not established by these post-merge runs**: #113 and #114 ran on different commits. A three-run sequence on `0e9014c7aa6cf3e69ba3da5c24370250de52bd26` is historical and does not satisfy a current-candidate gate.
+- [Run #114 audit artifacts](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48779005499) include the crawl, Lighthouse outputs and browser screenshots (`phase-a-validation-d9572029aa03ff94bf24677964b1893808ca3adc`, artifact ID 16520590023).
 
-## Contrast and accessibility
+## Fresh production headers
 
-The approved brand token correction changed the light-theme muted gold from `#8d6b2f` to `#7b5d24` in `src/styles/global.css`. Dark-theme brand colors were unchanged. The post-merge production Lighthouse reports now show no color-contrast failures in either form factor:
-
-| Form factor | Performance | Accessibility | Best Practices | SEO | Contrast failures |
-| ----------- | ----------: | ------------: | -------------: | --: | ----------------: |
-| Desktop     |         100 |           100 |             96 | 100 |                 0 |
-| Mobile      |         100 |           100 |             96 | 100 |                 0 |
-
-The candidate axe suite passed across the configured public routes in both themes. Keyboard E2E checks passed for the skip link, map selection, chart history control, and consent control. Homepage layout/screenshot checks passed at 375, 768, 1024 and 1440 pixels in both themes. **A human screen-reader session and full manual WCAG review have not been completed.**
-
-## Fresh production crawl
-
-The post-merge Ubuntu crawl ran at `2026-12-11T10:03:56Z`. It found 45 public routes; every route returned HTTP 200 with a title, meta description, and canonical URL. No redirects or route errors were reported. All 35 internal links/assets checked returned successful responses. `robots.txt` and RSS returned 200, the unknown test route returned 404, and no browser console errors or analytics network requests before consent were observed.
-
-The crawler found 10 external links and reported no crawl findings. Direct HEAD checks can be challenged or unsupported by external hosts; prior 401/404 HEAD responses were not treated as proof a link is dead. Browser/search retrieval confirmed sampled Unsplash, Baltic Exchange, and Google Analytics help pages were accessible. Production consent acceptance, rejection, dismissal, and withdrawal tests passed without activating GA4.
-
-The crawler did not enumerate unpublished slugs. Existing build and route tests ensure restricted/unpublished entries are not included in public route inventories. No restricted content was published.
-
-## Lighthouse, screenshots, and audit evidence
-
-Run #102’s production Lighthouse audit was captured after merge and verified contrast at 0 failures for desktop and mobile. Its [audit and screenshot artifacts](https://github.com/vaibhavs1997/Silent-Ledger-OSINT/actions/runs/48759717502/artifacts/16510731881) contain Lighthouse HTML/JSON, crawl JSON, and browser screenshots. The checked visual snapshots remain under `tests/e2e/visual-baselines/`.
-
-## Production response headers
-
-The live homepage returned `Strict-Transport-Security: max-age=63072000`. These six headers were absent in the post-merge production crawl:
+A read-only production HEAD request to `https://www.silentledger.co.in/` returned HTTP 200. The response included all seven reviewed headers:
 
 - `Content-Security-Policy`
-- `X-Content-Type-Options`
-- `X-Frame-Options`
-- `Referrer-Policy`
-- `Permissions-Policy`
-- `Cross-Origin-Opener-Policy`
+- `Cross-Origin-Opener-Policy: same-origin`
+- `Permissions-Policy` (camera, microphone, geolocation, payment and USB disabled)
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Strict-Transport-Security: max-age=63072000`
+- `X-Content-Type-Options: nosniff`
+- `X-Frame-Options: DENY`
 
-No header policy was changed. A platform/repository owner should review and configure an appropriate production header policy without breaking the static site.
+This verifies the homepage response at check time; it does not prove every CDN error or edge response has identical headers. CI run #114 also completed its production crawl and Lighthouse capture successfully.
 
-## Repository safeguards
+## Repository safeguards and dependency monitoring
 
-Read-only review of repository settings found no branch rulesets or classic branch-protection rules. Dependabot alerts and security updates are off, and no repository Dependabot configuration exists. The GitHub integration lacked administrator permission for the branch-protection REST endpoint; the settings UI showed no configured rules. An administrator must decide and configure review approvals, required CI, protected-branch/force-push controls, and dependency-alert settings. No safeguards were changed; automatic merging was not enabled.
+Fresh read-only GitHub REST checks found:
+
+- `main` has no classic branch protection (protection endpoint returns HTTP 404, “Branch not protected”). Automatic merge is disabled (`allow_auto_merge: false`).
+- Dependabot vulnerability alerts are enabled (REST response 204); automated security fixes are enabled and not paused.
+- Main branch ruleset configuration was not independently confirmed in this latest check; classic protection absence is verified. The owner should inspect rulesets and configure a review/required-check policy appropriate for a sole maintainer.
+
+**Owner action remains:** configure and verify main's branch rules or protection, required CI checks, force-push/deletion restrictions and a review policy consistent with the sole-maintainer setup. No setting was changed by this audit.
+
+## Accessibility and visual validation
+
+- The prior Phase A pipeline reported Lighthouse desktop/mobile accessibility 100 and zero contrast failures after the muted-gold token correction. CI includes automated axe and screenshot checks for configured routes/themes and viewport sizes.
+- **Human screen-reader validation and a full manual WCAG review remain incomplete.** Automated checks do not substitute for that review.
+- Current screenshots and Lighthouse/crawl evidence are retained in the run #114 artifact linked above. This report does not claim a new manual review of those images.
+
+## Analytics, content and security restrictions
+
+CI run #114 passed GA4 readiness and production crawl checks; prior production verification reported no analytics collection before consent. GA4 remains inactive. No new analytics, newsletter, advertising, payment or data provider integration was activated. Unpublished content remains excluded, and legal/publication holds remain in force.
 
 ## Remaining findings
 
-| Severity | Finding                                                                                        | Closure required                                                                                         |
-| -------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| High     | No branch rulesets/classic protections; Dependabot alerts and security updates are disabled.   | Repository administrator configures review/CI/branch protections and approved dependency-alert settings. |
-| High     | Six production security headers are absent.                                                    | Platform owner reviews and configures production headers.                                                |
-| Medium   | Manual screen-reader validation and full WCAG review remain incomplete.                        | Complete human screen-reader and accessibility review across representative routes and themes.           |
-| Low      | Some external sites may challenge automated HEAD checks.                                       | Manually review external references when needed; no links were changed based only on HEAD results.       |
-| Low      | Windows Astro build is blocked by Windows Application Control for the native compiler binding. | No restriction bypass was attempted; successful Ubuntu CI provides build evidence.                       |
+| Severity | Finding | Evidence / closure |
+| --- | --- | --- |
+| High | Main classic branch protection is absent; no protection configuration was changed. | Fresh GitHub settings API check; owner must configure and verify safeguards. |
+| Medium | Three successful runs on the exact final candidate commit are not evidenced by post-merge runs #113/#114. | Rerun full CI three times on one fixed candidate SHA if retaining this gate. |
+| Medium | Human screen-reader and complete manual WCAG review are outstanding. | Conduct and record a manual review across representative public pages and themes. |
+| Low | Windows native compiler binding remains blocked by Windows Application Control locally. | Do not bypass; use successful Ubuntu CI build evidence. Retain the exact local error from the Windows build log if a repeat attempt is made. |
+| Low | Header verification was a homepage response check, not every edge/error response. | Extend production checks to representative routes and error responses if full edge coverage is required. |
 
-## Safeguards and final decision
+## Final assessment
 
-PR #21 is merged as reported by the repository. No additional merge, deployment promotion, publication, or setting change was performed in this closeout. Legal and publication holds remain in force. No unapproved article was released; no data provider, GA4, newsletter, advertising, or payment integration was activated.
-
-**Final assessment: NO-GO for Phase A closure and launch readiness.** Production contrast now passes, the fresh crawl and full Ubuntu CI pass, and dependency audits show no known vulnerabilities. Missing security headers, repository safeguards requiring administrator action, and the incomplete manual screen-reader review still prevent Phase A acceptance. Do not begin Phase B until these blockers are resolved and approval is given.
+Production response headers are present on the checked homepage; vulnerability alerts and automated security fixes are enabled; PR #25's full Ubuntu CI passed on current main. Formal Phase A closure remains **NO-GO** until repository safeguards are configured/verified, a manual screen-reader review is recorded, and the same-candidate three-run requirement is satisfied or explicitly retired by the project owner. No publication or deployment hold was lifted.
