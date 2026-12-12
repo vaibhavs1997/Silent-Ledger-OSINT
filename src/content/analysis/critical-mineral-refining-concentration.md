@@ -1,8 +1,8 @@
 ---
 title: "Critical Minerals: Refining Concentration Is a Separate Supply-Chain Risk"
 contentType: strategic-analysis
-summary: "The IEA's 2025 executive summary reports rising geographic concentration in refining of key energy minerals; the finding is separate from mining and does not quantify any buyer's exposure."
-executiveSummary: "Critical-mineral supply chains are not a single market: extraction, beneficiation, refining, chemical conversion, component production, and recycling each create distinct dependencies. The IEA's 2020–24 summary comparison reports a higher average top-three refining-country share for key energy minerals, alongside growth concentrated in leading suppliers. These aggregate findings are not a buyer-specific exposure estimate."
+summary: "The IEA's 2026 outlook says the average share of the top refined supplier reached 70% in 2025; this supplier-level measure is not the older top-three statistic and does not quantify buyer exposure."
+executiveSummary: "Critical-mineral supply chains are not a single market: extraction, beneficiation, refining, chemical conversion, component production, and recycling each create distinct dependencies. The IEA's 2026 overview reports that the average share of the leading refined supplier reached 70% in 2025, up from 68% in 2020, and that dominant suppliers accounted for more than three-quarters of supply growth from 2023 to 2025. These are aggregate findings, not buyer-specific exposure estimates, and they must not be conflated with the IEA's different top-three measure published in 2025."
 category: "Technology & Strategic Resources"
 tags: ["critical minerals", "refining", "supply chains", "energy transition"]
 author: "Editorial Desk"
@@ -12,20 +12,24 @@ readingTimeMinutes: 6
 confidenceLevel: moderate
 keyFindings:
   - "Refining concentration should not be conflated with mining concentration, reserves, or ownership of finished products."
-  - "The IEA's 2020–24 comparison reports that the average top-three refining-country share for key energy minerals rose from about 82% to 86%."
-  - "The IEA attributes about 90% of refined-supply growth to the leading supplier for the named materials: Indonesia for nickel and China for cobalt, graphite, and rare earths. This does not establish a buyer's disruption probability or exposure."
+  - "The IEA's 2026 overview reports the average share of the top refined supplier reached 70% in 2025, compared with 68% in 2020. This is a top-one measure, not the top-three measure in the IEA's 2025 outlook."
+  - "The IEA says Indonesia for nickel and China for most other key energy minerals accounted for more than three-quarters of refined-supply growth from 2023 to 2025; rare earths are an identified exception to this concentration pattern."
 researchLimitations:
-  - "The public executive summary was checked directly, but the full report PDF and underlying data were not independently reanalyzed; this draft stays within the summary's stated scope."
-  - "The reported top-three average is an aggregate measure and does not establish a particular buyer's exposure or the likelihood of disruption."
+  - "The public market-overview page was checked directly, but the full report and underlying data were not independently reanalyzed; this draft stays within the page's stated scope."
+  - "The reported top-supplier average is an aggregate measure and does not establish a particular buyer's exposure or the likelihood of disruption."
   - "This draft does not compare the IEA finding with company-level capacity, trade flows, recycling, inventories, or alternative processing routes."
 sources:
-  - id: iea-critical-minerals-outlook-2025
-    title: "Global Critical Minerals Outlook 2025: Executive summary"
+  - id: iea-critical-minerals-outlook-2026
+    title: "Global Critical Minerals Outlook 2026: Market overview"
     publisher: "International Energy Agency"
-    url: "https://www.iea.org/reports/global-critical-minerals-outlook-2025/executive-summary"
-    accessedAt: 2026-12-09
+    url: "https://www.iea.org/reports/global-critical-minerals-outlook-2026/market-overview"
+    accessedAt: 2026-12-11
     sourceType: secondary
-    license: "The executive-summary page was accessed 2026-12-09 and its visible charts carry an IEA CC BY 4.0 notice. This draft paraphrases summary findings, reproduces no chart or extended text, gives attribution, and includes the required non-endorsement disclaimer; any third-party components remain excluded."
+    license: "The market-overview page was accessed 2026-12-11 and identifies CC BY 4.0 licensing for IEA material, subject to attribution and non-endorsement language; third-party components remain excluded. This draft paraphrases findings and reproduces no chart or extended text."
+revisionHistory:
+  - date: 2026-12-11
+    type: editorial-update
+    summary: "Replaced superseded 2025 top-three metric with the IEA 2026 top-supplier measure; preserved its distinct denominator and scope."
 status: draft
 workflowStage: approval
 access: free
@@ -39,7 +43,7 @@ isFeatured: false
 
 That distinction is important for measuring strategic exposure. Mine production, reserves, refining output, processing capacity, and trade in intermediate products are not interchangeable statistics. A chart of mineral reserves cannot establish where refined chemicals are produced, and a chart of mine output cannot reveal which facilities produce battery-grade material.
 
-The International Energy Agency's *Global Critical Minerals Outlook 2025* executive summary, published 21 May 2025, compares refined production in 2020 and 2024 [1](#source-iea-critical-minerals-outlook-2025). It reports that the average share held by the three leading refining countries for key energy minerals rose from about 82% to 86%. The summary also attributes roughly 90% of refined-supply growth to one leading supplier for the specific materials it discusses: Indonesia for nickel and China for cobalt, graphite, and rare earths [1](#source-iea-critical-minerals-outlook-2025). These are the IEA's aggregate findings, not an independent calculation or a buyer-specific risk estimate. This article does not reproduce the accompanying chart.
+The International Energy Agency's *Global Critical Minerals Outlook 2026* market overview reports that the average share of the leading refined supplier reached 70% in 2025, compared with 68% in 2020 [1](#source-iea-critical-minerals-outlook-2026). It also says that dominant refiners Indonesia (nickel) and China (most other key energy minerals) contributed more than three-quarters of supply growth from 2023 to 2025. In several markets, including manganese, nickel, and graphite, almost all growth came from the leading supplier; rare earths are an exception, with growth from US projects and Malaysian production and a modest decline in concentration [1](#source-iea-critical-minerals-outlook-2026). These are the IEA's aggregate findings, not an independent calculation or a buyer-specific risk estimate. The 2026 average top-supplier share is not the same statistic as the 2025 outlook's average top-three share, so the two should not be presented as a continuous series. This article does not reproduce IEA charts.
 
 ## Why refining can matter as much as extraction
 
@@ -69,10 +73,10 @@ Finally, any proposal to diversify should be assessed against cost, environmenta
 
 ## Assessment and confidence
 
-**Verified source finding:** the IEA summary reports a rise in average top-three refining-country share from about 82% in 2020 to 86% in 2024, and attributes most of the reported supply growth to leading suppliers in several named materials [1](#source-iea-critical-minerals-outlook-2025). **Analytical assessment:** refining should be measured separately from mining and downstream manufacturing, and concentration should be treated as a vulnerability indicator rather than a prediction. The source finding does not quantify a specific buyer's exposure.
+**Verified source finding:** the IEA's 2026 overview reports a 70% average top refined-supplier share in 2025 versus 68% in 2020, and more than three-quarters of 2023–25 refined-supply growth attributable to dominant suppliers, with a noted rare-earth exception [1](#source-iea-critical-minerals-outlook-2026). **Analytical assessment:** refining should be measured separately from mining and downstream manufacturing, and concentration should be treated as a vulnerability indicator rather than a prediction. The source finding does not quantify a specific buyer's exposure.
 
-Confidence is moderate for the IEA's stated aggregate and low for any inference about facility-level resilience or buyer exposure. The public executive summary was reviewed directly; the full report PDF and underlying datasets were not independently reanalyzed. The assessment should be revisited if a commodity-specific analysis is added or the IEA revises its underlying series.
+Confidence is moderate for the IEA's stated aggregate and low for any inference about facility-level resilience or buyer exposure. The public market-overview page was reviewed directly; the full report and underlying datasets were not independently reanalyzed. The assessment should be revisited if a commodity-specific analysis is added or the IEA revises its underlying series.
 
 ## Source and reuse note
 
-The IEA executive-summary URL is an official publisher page [1](#source-iea-critical-minerals-outlook-2025). Its visible charts carry a CC BY 4.0 notice; the IEA's terms require attribution and prohibit implying endorsement, and they exclude third-party components from that license. This draft includes no reproduced chart or extended quotation. It attributes the source and uses the following disclaimer: This is a work derived by Silent Ledger from IEA material; Silent Ledger is solely responsible for this work, which is not endorsed by the IEA or its Member countries.
+The IEA market-overview URL is an official publisher page [1](#source-iea-critical-minerals-outlook-2026). The IEA identifies CC BY 4.0 licensing for its material; its terms require attribution and prohibit implying endorsement, and they exclude third-party components from that license. This draft includes no reproduced chart or extended quotation. It attributes the source and uses the following disclaimer: This is a work derived by Silent Ledger from IEA material; Silent Ledger is solely responsible for this work, which is not endorsed by the IEA or its Member countries.

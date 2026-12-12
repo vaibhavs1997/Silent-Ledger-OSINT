@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" role="img" aria-labelledby="title desc">
+  <title id="title">India annual consumer price inflation, 2020–2025</title>
+  <desc id="desc">Six World Bank annual observations: 6.62, 5.13, 6.70, 5.65, 4.95 and 2.40 percent. The vertical axis is percent.</desc>
+  <rect width="720" height="420" fill="#101418"/><g fill="#e8e5dc" font-family="sans-serif"><text x="72" y="35" font-size="20">India · annual CPI inflation</text><text x="24" y="64" font-size="12">Percent</text></g>
+  <g stroke="#66717c" stroke-width="1" fill="none"><path d="M78 80V330H670"/><path d="M78 80H670M78 142.5H670M78 205H670M78 267.5H670M78 330H670" stroke-dasharray="3 5"/></g>
+  <g fill="#a9b2ba" font-family="monospace" font-size="12"><text x="52" y="334">0</text><text x="52" y="271">2</text><text x="52" y="209">4</text><text x="52" y="146">6</text><text x="52" y="84">8</text></g>
+  <path d="M120 123L225 170L330 121L435 153L540 175L645 255" fill="none" stroke="#d6ad62" stroke-width="3"/>
+  <g fill="#d6ad62" stroke="#101418" stroke-width="2"><circle cx="120" cy="123" r="6"/><circle cx="225" cy="170" r="6"/><circle cx="330" cy="121" r="6"/><circle cx="435" cy="153" r="6"/><circle cx="540" cy="175" r="6"/><circle cx="645" cy="255" r="6"/></g>
+  <g fill="#e8e5dc" font-family="monospace" font-size="11"><text x="99" y="109">6.62%</text><text x="204" y="190">5.13%</text><text x="309" y="107">6.70%</text><text x="414" y="173">5.65%</text><text x="519" y="195">4.95%</text><text x="624" y="275">2.40%</text></g>
+  <g fill="#e8e5dc" font-family="monospace" font-size="12"><text x="105" y="355">2020</text><text x="210" y="355">2021</text><text x="315" y="355">2022</text><text x="420" y="355">2023</text><text x="525" y="355">2024</text><text x="630" y="355">2025</text></g>
+  <text x="78" y="395" fill="#9aa4ae" font-family="monospace" font-size="11">Source: World Bank WDI FP.CPI.TOTL.ZG · retrieved 2026-12-11 · annual data, not monthly</text>
+</svg>
